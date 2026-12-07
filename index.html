@@ -1,0 +1,3743 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="https://imagedelivery.net/2ZL3d_G6ngzAGm3bokMO6A/c433ad0e-b967-49dd-df01-a73622a79500/public">
+<title>達康找片｜搜尋與互動平台</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f8fafc;
+  --bg-elev:#ffffff;
+  --panel:#eff4fa;
+  --panel2:#e6eef8;
+  --panel3:#dce6f4;
+  --line:rgba(15,23,42,.08);
+  --line-strong:rgba(15,23,42,.15);
+  --ink:#0f172a;
+  --mute:#475569;
+  --dim:#64748b;
+  --red:#e11d48;
+  --red-hover:#be123c;
+  --red-ink:#ffffff;
+  --blue:#2563eb;
+  --gold:#e11d48;
+  --green:#059669;
+  --header-bg:rgba(248,250,252,.86);
+  --shadow-card:0 6px 20px rgba(15,23,42,.05);
+  --shadow-hover:0 14px 30px rgba(15,23,42,.09);
+  --ease:cubic-bezier(.22,1,.36,1);
+  --spring:cubic-bezier(.34,1.56,.64,1);
+  --radius-sm:12px;
+  --radius-md:16px;
+  --radius-lg:20px;
+}
+
+[data-theme="dark"]{
+  --bg:#111827;
+  --bg-elev:#182132;
+  --panel:#1e293b;
+  --panel2:#263348;
+  --panel3:#314059;
+  --line:rgba(255,255,255,.08);
+  --line-strong:rgba(255,255,255,.16);
+  --ink:#f8fafc;
+  --mute:#94a3b8;
+  --dim:#64748b;
+  --red:#fb7185;
+  --red-hover:#f43f5e;
+  --red-ink:#111827;
+  --blue:#60a5fa;
+  --gold:#fb7185;
+  --green:#34d399;
+  --header-bg:rgba(17,24,39,.86);
+  --shadow-card:0 8px 24px rgba(0,0,0,.28);
+  --shadow-hover:0 16px 36px rgba(0,0,0,.4);
+}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  min-height:100vh;
+  display:flex;
+  flex-direction:column;
+  color:var(--ink);
+  font-family:'Inter','Noto Sans TC',-apple-system,BlinkMacSystemFont,sans-serif;
+  background:var(--bg);
+  line-height:1.55;
+  transition:background .25s ease,color .25s ease;
+  -webkit-font-smoothing:antialiased;
+}
+.display{font-family:'Inter','Noto Sans TC',sans-serif;font-weight:800;letter-spacing:-.01em}
+a{color:inherit;text-decoration:none}
+button{font:inherit;cursor:pointer;border:0;color:inherit;background:none}
+input{font:inherit;color:inherit}
+.hidden{display:none!important}
+
+/* Focus visibility for keyboard navigation */
+:focus-visible{
+  outline:2px solid var(--blue);
+  outline-offset:2px;
+}
+
+/* ===== Top Navigation (Layer 1) ===== */
+header{
+  position:sticky;
+  top:0;
+  z-index:45;
+  background:var(--header-bg);
+  backdrop-filter:blur(18px);
+  -webkit-backdrop-filter:blur(18px);
+  border-bottom:1px solid var(--line);
+}
+.nav-inner{
+  max-width:1360px;
+  margin:0 auto;
+  padding:12px 20px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:16px;
+}
+.brand{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  flex:none;
+  white-space:nowrap;
+}
+.brand-logo{
+  width:42px;
+  height:42px;
+  border-radius:13px;
+  background:#fff;
+  padding:2px;
+  object-fit:contain;
+  border:1.5px solid var(--line-strong);
+  box-shadow:var(--shadow-card);
+  transition:transform .35s var(--spring);
+  flex:none;
+}
+.brand-logo:hover{transform:rotate(-5deg) scale(1.06)}
+.brand-text h1{
+  margin:0;
+  font-size:1.28rem;
+  letter-spacing:.04em;
+  line-height:1.1;
+  display:flex;
+  align-items:center;
+  gap:6px;
+}
+.brand-text h1 b{color:var(--red)}
+.ver-pill{
+  font-size:.65rem;
+  font-weight:700;
+  padding:2px 7px;
+  border-radius:999px;
+  background:var(--panel2);
+  color:var(--red);
+  border:1px solid var(--line);
+  letter-spacing:.05em;
+}
+.brand-text small{
+  display:block;
+  font-size:.7rem;
+  color:var(--mute);
+  margin-top:2px;
+}
+
+.top-nav{
+  display:flex;
+  align-items:center;
+  gap:4px;
+  background:var(--panel);
+  border:1px solid var(--line);
+  padding:4px;
+  border-radius:999px;
+  flex-shrink:0;
+}
+.top-nav button{
+  display:inline-flex;
+  align-items:center;
+  gap:7px;
+  padding:8px 15px;
+  border-radius:999px;
+  font-size:.84rem;
+  font-weight:700;
+  color:var(--mute);
+  transition:background .2s var(--ease),color .2s var(--ease),transform .2s var(--spring);
+  white-space:nowrap;
+}
+.top-nav button:hover{color:var(--ink);background:rgba(255,255,255,.04)}
+.top-nav button.on{
+  background:var(--panel3);
+  color:var(--ink);
+  box-shadow:inset 0 0 0 1px var(--line-strong);
+}
+.top-nav button.on i{color:var(--gold)}
+.nav-badge{
+  font-size:.68rem;
+  padding:1px 6px;
+  border-radius:999px;
+  background:var(--panel2);
+  color:var(--ink);
+}
+
+.nav-actions{
+  display:flex;
+  align-items:center;
+  gap:8px;
+}
+.status-pill{
+  display:inline-flex;
+  align-items:center;
+  gap:7px;
+  padding:7px 13px;
+  border-radius:999px;
+  background:var(--panel);
+  border:1px solid var(--line);
+  font-size:.76rem;
+  font-weight:700;
+  color:var(--mute);
+  transition:border-color .2s,background .2s,color .2s;
+  white-space:nowrap;
+}
+.status-pill:hover{border-color:var(--line-strong);color:var(--ink)}
+.status-dot{
+  width:8px;
+  height:8px;
+  border-radius:50%;
+  background:var(--mute);
+  flex:none;
+}
+.status-pill.ok .status-dot{background:var(--green);box-shadow:0 0 8px var(--green)}
+.status-pill.ok{color:var(--ink)}
+.status-pill.loading .status-dot{background:var(--gold);animation:pulseDot 1s infinite}
+.status-pill.err .status-dot{background:var(--red);box-shadow:0 0 8px var(--red)}
+.status-pill.err{border-color:rgba(255,77,94,.45);color:var(--red)}
+@keyframes pulseDot{0%,100%{opacity:.4;transform:scale(.85)}50%{opacity:1;transform:scale(1.15)}}
+
+.icon-btn{
+  width:38px;
+  height:38px;
+  border-radius:50%;
+  display:grid;
+  place-items:center;
+  background:var(--panel);
+  border:1px solid var(--line);
+  color:var(--mute);
+  transition:all .2s var(--ease);
+}
+.icon-btn:hover{color:var(--ink);border-color:var(--line-strong);background:var(--panel2)}
+
+.burger{display:none}
+
+
+/* ===== Top Announcement Marquee (Below Header) ===== */
+.marquee-bar{
+  background:var(--panel);
+  border-bottom:1px solid var(--line);
+  font-size:.8rem;
+}
+.marquee-inner{
+  max-width:1360px;
+  margin:0 auto;
+  padding:7px 20px;
+  display:flex;
+  align-items:center;
+  gap:12px;
+}
+.marquee-badge{
+  flex:none;
+  font-size:.7rem;
+  font-weight:700;
+  padding:2px 9px;
+  border-radius:999px;
+  background:var(--red);
+  color:var(--red-ink);
+}
+.marquee-viewport{
+  flex:1;
+  min-width:0;
+  overflow:hidden;
+  cursor:pointer;
+  mask-image:linear-gradient(90deg,transparent,#000 3%,#000 97%,transparent);
+  -webkit-mask-image:linear-gradient(90deg,transparent,#000 3%,#000 97%,transparent);
+}
+.marquee-track{
+  display:inline-flex;
+  align-items:center;
+  white-space:nowrap;
+  width:max-content;
+  animation:marqueeRTL 64s linear infinite;
+}
+.marquee-viewport:hover .marquee-track{animation-play-state:paused}
+@keyframes marqueeRTL{
+  0%{transform:translateX(0)}
+  100%{transform:translateX(-50%)}
+}
+.marquee-item{
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  padding-right:42px;
+  color:var(--mute);
+  font-weight:500;
+}
+.marquee-item b{color:var(--ink)}
+.marquee-more{
+  flex:none;
+  font-size:.74rem;
+  font-weight:700;
+  color:var(--ink);
+  padding:3px 10px;
+  border-radius:999px;
+  background:var(--panel2);
+  white-space:nowrap;
+}
+.marquee-more:hover{background:var(--panel3)}
+
+/* ===== Quick Portal Bar (Below Search Bar, Distinct from Category Chips) ===== */
+.quick-portal-bar{
+  max-width:760px;
+  margin:0 auto 22px;
+  padding-bottom:16px;
+  border-bottom:1px dashed var(--line);
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  justify-content:center;
+  gap:10px 20px;
+}
+.portal-pill{
+  display:inline-flex;
+  align-items:center;
+  gap:7px;
+  padding:5px 11px;
+  border-radius:9px;
+  background:transparent;
+  border:1.5px solid var(--line-strong);
+  font-size:.78rem;
+  font-weight:700;
+  color:var(--ink);
+  transition:all .2s var(--ease);
+}
+.portal-pill .ext-ico{
+  font-size:.66rem;
+  color:var(--dim);
+  margin-left:1px;
+}
+.portal-pill:hover{
+  border-color:var(--red);
+  background:var(--panel);
+  transform:translateY(-1px);
+}
+
+/* ===== Main Container ===== */
+main{
+  flex:1;
+  width:100%;
+  max-width:1360px;
+  margin:0 auto;
+  padding:24px 20px 48px;
+}
+
+/* View switching */
+.view-pane{display:none;animation:fadeUp .3s var(--ease) both}
+.view-pane.active{display:block}
+@keyframes fadeUp{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+/* ===== Search Hero (Layer 2) ===== */
+.search-hero{
+  max-width:760px;
+  margin:4px auto 16px;
+  text-align:center;
+}
+.hero-kicker{
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  font-size:.76rem;
+  font-weight:700;
+  color:var(--gold);
+  letter-spacing:.1em;
+  text-transform:uppercase;
+  margin-bottom:8px;
+}
+.hero-kicker::before{
+  content:"";
+  width:18px;
+  height:2px;
+  background:var(--gold);
+  border-radius:2px;
+}
+.search-hero h2{
+  margin:0 0 14px;
+  font-size:clamp(1.35rem,2.8vw,1.85rem);
+  font-weight:800;
+  letter-spacing:-.01em;
+}
+.search-hero h2 span{
+  background:linear-gradient(95deg,var(--red),#f97316);
+  -webkit-background-clip:text;
+  background-clip:text;
+  color:transparent;
+}
+
+.search-box-wrap{
+  position:relative;
+  display:flex;
+  align-items:center;
+  background:var(--panel);
+  border:1.5px solid var(--line-strong);
+  border-radius:999px;
+  padding:6px 6px 6px 20px;
+  box-shadow:var(--shadow-card);
+  transition:border-color .25s,box-shadow .25s;
+}
+.search-box-wrap:focus-within{
+  border-color:var(--blue);
+  box-shadow:0 0 0 4px rgba(77,163,255,.16),0 16px 40px rgba(0,0,0,.45);
+}
+.search-box-wrap > i{
+  color:var(--mute);
+  font-size:1rem;
+  margin-right:12px;
+}
+.search-box-wrap input{
+  flex:1;
+  min-width:0;
+  background:transparent;
+  border:0;
+  outline:0;
+  font-size:.98rem;
+  padding:10px 6px;
+  color:var(--ink);
+}
+.search-box-wrap input::placeholder{color:var(--dim)}
+.clear-q{
+  width:32px;
+  height:32px;
+  border-radius:50%;
+  display:grid;
+  place-items:center;
+  color:var(--mute);
+  margin-right:6px;
+  transition:background .2s,color .2s;
+}
+.clear-q:hover{background:var(--panel2);color:var(--ink)}
+.dice-btn{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  padding:11px 20px;
+  border-radius:999px;
+  background:var(--red);
+  color:var(--red-ink);
+  font-weight:700;
+  font-size:.88rem;
+  box-shadow:0 4px 14px rgba(225,29,72,.22);
+  transition:transform .22s var(--spring),box-shadow .22s,opacity .2s;
+  white-space:nowrap;
+}
+.dice-btn:hover:not(:disabled){transform:translateY(-2px);background:var(--red-hover);box-shadow:0 8px 20px rgba(225,29,72,.3)}
+.dice-btn:active:not(:disabled){transform:scale(.95)}
+.dice-btn:disabled{opacity:.48;cursor:not-allowed;box-shadow:none}
+.dice-btn .pool-num{
+  font-size:.74rem;
+  padding:2px 8px;
+  border-radius:999px;
+  background:rgba(0,0,0,.22);
+}
+
+.hero-subbar{
+  margin-top:14px;
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  justify-content:center;
+  gap:10px 14px;
+}
+.quick-group{
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  flex-wrap:wrap;
+  justify-content:center;
+}
+.quick-label{
+  font-size:.76rem;
+  color:var(--dim);
+  margin-right:2px;
+}
+.q-chip{
+  padding:5px 12px;
+  border-radius:999px;
+  font-size:.76rem;
+  font-weight:700;
+  color:var(--mute);
+  background:var(--panel);
+  border:1px solid var(--line);
+  transition:all .2s var(--ease);
+}
+.q-chip:hover{color:var(--ink);border-color:var(--line-strong);transform:translateY(-1px)}
+.q-chip.on{background:rgba(77,163,255,.15);border-color:rgba(77,163,255,.5);color:var(--blue)}
+
+.adv-toggle{
+  display:inline-flex;
+  align-items:center;
+  gap:7px;
+  padding:6px 14px;
+  border-radius:999px;
+  font-size:.78rem;
+  font-weight:700;
+  color:var(--ink);
+  background:var(--panel2);
+  border:1px solid var(--line-strong);
+  transition:all .2s var(--ease);
+}
+.adv-toggle:hover{border-color:var(--gold);color:var(--gold)}
+.adv-toggle.open{background:rgba(255,200,87,.12);border-color:var(--gold);color:var(--gold)}
+.adv-badge{
+  background:var(--gold);
+  color:var(--red-ink);
+  font-size:.68rem;
+  padding:1px 6px;
+  border-radius:999px;
+}
+
+/* ===== LNG-Inspired Bento Portal & Next Event Spotlight ===== */
+.portal-wrap{
+  max-width:1080px;
+  margin:0 auto 24px;
+  display:flex;
+  flex-direction:column;
+  gap:14px;
+}
+.spotlight-banner{
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  padding:14px 20px;
+  background:var(--panel);
+  border:1px solid var(--line);
+  border-radius:var(--radius-md);
+}
+.spotlight-left{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  min-width:0;
+  flex:1;
+}
+.spotlight-badge{
+  flex:none;
+  font-size:.72rem;
+  font-weight:700;
+  padding:4px 10px;
+  border-radius:999px;
+  background:var(--red);
+  color:var(--red-ink);
+}
+.spotlight-text{
+  min-width:0;
+  font-size:.88rem;
+  font-weight:700;
+  color:var(--ink);
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+}
+.spotlight-date{
+  font-size:.78rem;
+  color:var(--gold);
+  margin-right:8px;
+}
+.spotlight-actions{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  flex:none;
+}
+.bento-grid{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:12px;
+}
+@media(max-width:900px){.bento-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:480px){.bento-grid{grid-template-columns:1fr}}
+.bento-card{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  padding:14px 16px;
+  background:var(--panel);
+  border:1px solid var(--line);
+  border-radius:var(--radius-md);
+  text-align:left;
+  transition:transform .24s var(--ease),border-color .24s,background .24s;
+}
+.bento-card:hover{
+  transform:translateY(-3px);
+  border-color:var(--line-strong);
+  background:var(--panel2);
+}
+.bento-ico{
+  width:42px;
+  height:42px;
+  border-radius:12px;
+  display:grid;
+  place-items:center;
+  font-size:1.1rem;
+  flex:none;
+}
+.bento-ico.blue{background:rgba(77,163,255,.14);color:var(--blue)}
+.bento-ico.red{background:rgba(255,77,94,.14);color:var(--red)}
+.bento-ico.green{background:rgba(93,224,176,.14);color:var(--green)}
+.bento-ico.gold{background:rgba(255,200,87,.14);color:var(--gold)}
+.bento-meta{min-width:0}
+.bento-meta b{display:block;font-size:.88rem;color:var(--ink);line-height:1.3}
+.bento-meta span{display:block;font-size:.74rem;color:var(--mute);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+/* ===== About Section (Bottom of Home) ===== */
+.about-section{
+  margin-top:42px;
+  padding-top:28px;
+  border-top:1px solid var(--line);
+  display:grid;
+  grid-template-columns:1fr;
+  gap:16px;
+}
+@media(max-width:820px){.about-section{grid-template-columns:1fr}}
+.about-card{
+  background:var(--panel);
+  border:1px solid var(--line);
+  border-radius:var(--radius-lg);
+  padding:20px 22px;
+}
+.about-card h3{
+  margin:0 0 10px;
+  font-size:1.08rem;
+  font-weight:700;
+  display:flex;
+  align-items:center;
+  gap:8px;
+}
+.about-card h3 i{color:var(--gold)}
+.about-card p{
+  margin:0;
+  font-size:.83rem;
+  color:var(--mute);
+  line-height:1.75;
+}
+.about-links{
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px;
+  margin-top:14px;
+}
+
+
+.search-filter-btn{
+  position:relative;
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  height:36px;
+  padding:0 12px;
+  border-radius:999px;
+  font-size:.78rem;
+  font-weight:700;
+  color:var(--mute);
+  background:var(--panel2);
+  margin-right:6px;
+  transition:all .2s var(--ease);
+  white-space:nowrap;
+}
+.search-filter-btn:hover,.search-filter-btn.open{
+  color:var(--ink);
+  background:var(--panel3);
+}
+.search-filter-btn.open{
+  box-shadow:inset 0 0 0 1px var(--line-strong);
+}
+.mini-notice{
+  max-width:760px;
+  margin:0 auto 14px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  padding:8px 14px;
+  background:var(--panel);
+  border:1px solid var(--line);
+  border-radius:999px;
+  font-size:.78rem;
+}
+.mini-notice-left{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  min-width:0;
+  flex:1;
+}
+.mini-notice-badge{
+  flex:none;
+  font-size:.68rem;
+  font-weight:700;
+  padding:2px 8px;
+  border-radius:999px;
+  background:var(--red);
+  color:var(--red-ink);
+}
+.mini-notice-text{
+  min-width:0;
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+  color:var(--mute);
+}
+.mini-notice-link{
+  flex:none;
+  font-size:.74rem;
+  font-weight:700;
+  color:var(--ink);
+  padding:3px 10px;
+  border-radius:999px;
+  background:var(--panel2);
+}
+.mini-notice-link:hover{background:var(--panel3)}
+
+/* ===== Advanced Filter Panel ===== */
+.adv-panel{
+  max-width:980px;
+  margin:0 auto 18px;
+  background:var(--panel);
+  border:1px solid var(--line-strong);
+  border-radius:var(--radius-lg);
+  padding:18px 20px;
+  box-shadow:var(--shadow-card);
+  display:none;
+  animation:fadeUp .25s var(--ease);
+}
+.adv-panel.open{display:block}
+.adv-grid{
+  display:grid;
+  grid-template-columns:1fr;
+  gap:18px;
+}
+@media(min-width:768px){.adv-grid{grid-template-columns:1.25fr 1fr}}
+.adv-block{
+  background:var(--bg-elev);
+  border:1px solid var(--line);
+  border-radius:var(--radius-md);
+  padding:14px 16px;
+}
+.adv-title{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  font-size:.82rem;
+  font-weight:700;
+  color:var(--ink);
+  margin-bottom:10px;
+}
+.adv-title i{color:var(--gold);margin-right:6px}
+.seg-pills{
+  display:flex;
+  flex-wrap:wrap;
+  gap:6px;
+}
+.seg-pills button{
+  padding:6px 13px;
+  border-radius:999px;
+  font-size:.78rem;
+  font-weight:700;
+  color:var(--mute);
+  background:var(--panel2);
+  border:1px solid var(--line);
+  transition:all .2s;
+}
+.seg-pills button:hover{color:var(--ink)}
+.seg-pills button.on{
+  background:var(--blue);
+  color:#ffffff;
+  border-color:var(--blue);
+}
+.custom-dates{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:10px;
+  margin-top:12px;
+}
+.date-field label{
+  display:block;
+  font-size:.72rem;
+  color:var(--mute);
+  margin-bottom:4px;
+}
+.date-field input{
+  width:100%;
+  background:var(--panel);
+  border:1px solid var(--line-strong);
+  border-radius:10px;
+  padding:7px 10px;
+  font-size:.8rem;
+  color:var(--ink);
+}
+.date-err{
+  margin-top:8px;
+  font-size:.75rem;
+  color:var(--red);
+  display:flex;
+  align-items:center;
+  gap:6px;
+}
+.chk-row{
+  display:flex;
+  align-items:center;
+  gap:9px;
+  margin-top:12px;
+  font-size:.8rem;
+  color:var(--mute);
+  cursor:pointer;
+  user-select:none;
+}
+.chk-row input{accent-color:var(--gold);width:16px;height:16px;cursor:pointer}
+.chk-hint{font-size:.72rem;color:var(--dim);margin-left:auto}
+
+.guest-list{
+  display:flex;
+  flex-wrap:wrap;
+  gap:6px;
+  max-height:116px;
+  overflow-y:auto;
+  padding-right:4px;
+}
+.guest-chip{
+  padding:5px 11px;
+  border-radius:999px;
+  font-size:.76rem;
+  font-weight:700;
+  color:var(--mute);
+  background:var(--panel2);
+  border:1px solid var(--line);
+  transition:all .2s;
+}
+.guest-chip.on{
+  background:rgba(255,200,87,.15);
+  border-color:var(--gold);
+  color:var(--gold);
+}
+.guest-empty{
+  font-size:.78rem;
+  color:var(--dim);
+  line-height:1.6;
+  background:rgba(255,200,87,.05);
+  border:1px dashed rgba(255,200,87,.25);
+  border-radius:10px;
+  padding:10px 12px;
+}
+.adv-foot{
+  margin-top:14px;
+  padding-top:12px;
+  border-top:1px solid var(--line);
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  flex-wrap:wrap;
+  gap:10px;
+}
+.btn-subtle{
+  padding:7px 14px;
+  border-radius:999px;
+  font-size:.78rem;
+  font-weight:700;
+  color:var(--mute);
+  background:var(--panel2);
+  border:1px solid var(--line);
+  transition:all .2s;
+}
+.btn-subtle:hover{color:var(--ink);border-color:var(--line-strong)}
+.btn-primary-sm{
+  padding:7px 16px;
+  border-radius:999px;
+  font-size:.78rem;
+  font-weight:700;
+  background:var(--gold);
+  color:var(--red-ink);
+}
+.btn-primary-sm:disabled{opacity:.45;cursor:not-allowed}
+
+/* ===== Category Chip Row (Layer 3) ===== */
+.cat-section{
+  position:relative;
+  margin-bottom:14px;
+}
+.cat-scroll-wrap{
+  position:relative;
+}
+.cat-row{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  overflow-x:auto;
+  padding:4px 28px 8px 2px;
+  scrollbar-width:thin;
+  scrollbar-color:var(--panel3) transparent;
+}
+.cat-row.expanded{
+  flex-wrap:wrap;
+  overflow-x:visible;
+  padding-right:2px;
+}
+.cat-row::-webkit-scrollbar{height:5px}
+.cat-row::-webkit-scrollbar-thumb{background:var(--panel3);border-radius:5px}
+.cat-fade{
+  position:absolute;
+  top:0;
+  right:0;
+  bottom:8px;
+  width:42px;
+  pointer-events:none;
+  background:linear-gradient(90deg,transparent,var(--bg));
+}
+.cat-row.expanded + .cat-fade{display:none}
+.cat-chip{
+  flex:none;
+  height:40px;
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  padding:0 16px;
+  border-radius:999px;
+  background:var(--panel);
+  border:1px solid var(--line);
+  font-size:.84rem;
+  font-weight:500;
+  color:var(--mute);
+  transition:all .22s var(--ease);
+  white-space:nowrap;
+}
+.cat-chip:hover{color:var(--ink);border-color:var(--line-strong);transform:translateY(-1px)}
+.cat-chip.on{
+  background:var(--red);
+  color:var(--red-ink);
+  border-color:transparent;
+  font-weight:700;
+  box-shadow:0 4px 12px rgba(225,29,72,.2);
+}
+.cat-chip .cnt{
+  font-size:.72rem;
+  padding:2px 7px;
+  border-radius:999px;
+  background:rgba(255,255,255,.07);
+  color:var(--mute);
+}
+.cat-chip.on .cnt{
+  background:rgba(0,0,0,.16);
+  color:var(--red-ink);
+}
+.cat-more-btn{
+  flex:none;
+  height:40px;
+  padding:0 14px;
+  border-radius:999px;
+  border:1px dashed var(--line-strong);
+  color:var(--mute);
+  font-size:.8rem;
+  font-weight:700;
+}
+.cat-more-btn:hover{color:var(--ink);border-color:var(--gold)}
+
+/* ===== Active Conditions & Results Bar (Layer 4) ===== */
+.status-toolbar{
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+  padding:4px 2px 12px;
+  margin-bottom:14px;
+  border-bottom:1px solid var(--line);
+}
+.cond-row{
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  gap:8px;
+  padding-bottom:10px;
+  border-bottom:1px solid var(--line);
+}
+.cond-label{
+  font-size:.76rem;
+  font-weight:700;
+  color:var(--mute);
+}
+.cond-tag{
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  padding:4px 10px;
+  border-radius:999px;
+  background:var(--panel2);
+  border:1px solid var(--line-strong);
+  color:var(--gold);
+  font-size:.76rem;
+  font-weight:700;
+}
+.cond-tag button{
+  width:18px;
+  height:18px;
+  border-radius:50%;
+  display:grid;
+  place-items:center;
+  font-size:.7rem;
+  color:var(--gold);
+}
+.cond-tag button:hover{background:rgba(255,200,87,.25)}
+.clear-all-link{
+  margin-left:auto;
+  font-size:.76rem;
+  font-weight:700;
+  color:var(--red);
+  padding:4px 8px;
+  border-radius:8px;
+}
+.clear-all-link:hover{background:rgba(255,77,94,.12)}
+
+.meta-row{
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+}
+.result-summary{
+  font-size:.86rem;
+  color:var(--mute);
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  gap:8px;
+}
+.result-summary b{color:var(--ink);font-size:.98rem}
+.result-note{
+  font-size:.74rem;
+  color:var(--dim);
+}
+.sort-seg{
+  display:inline-flex;
+  background:var(--bg-elev);
+  border:1px solid var(--line);
+  border-radius:999px;
+  padding:3px;
+  gap:2px;
+}
+.sort-seg button{
+  padding:6px 13px;
+  border-radius:999px;
+  font-size:.78rem;
+  font-weight:700;
+  color:var(--mute);
+  transition:all .2s;
+}
+.sort-seg button:hover{color:var(--ink)}
+.sort-seg button.on{background:var(--blue);color:#061322}
+
+/* ===== Video Grid (Layer 5) ===== */
+.video-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(272px,1fr));
+  gap:20px;
+  transition:opacity .16s ease,transform .16s ease;
+}
+.video-grid.leaving{opacity:0;transform:translateY(6px)}
+
+.card{
+  position:relative;
+  display:flex;
+  flex-direction:column;
+  background:var(--panel);
+  border:1px solid var(--line);
+  border-radius:var(--radius-lg);
+  overflow:hidden;
+  transition:transform .28s var(--ease),border-color .28s,box-shadow .28s;
+  animation:cardIn .42s var(--ease) both;
+  animation-delay:calc(min(var(--i),12)*35ms);
+}
+@keyframes cardIn{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+.card:hover{
+  transform:translateY(-5px);
+  border-color:var(--red);
+  box-shadow:var(--shadow-hover);
+}
+.thumb-wrap{
+  position:relative;
+  aspect-ratio:16/9;
+  background:#09080d;
+  overflow:hidden;
+  margin:10px 10px 0;
+  border-radius:16px;
+}
+.thumb-wrap img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  display:block;
+  transition:transform .5s var(--ease);
+}
+.card:hover .thumb-wrap img{transform:scale(1.06)}
+.ph{
+  position:absolute;
+  inset:0;
+  background:var(--panel2);
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:6px;
+  color:var(--mute);
+  font-size:.74rem;
+}
+.ph i{font-size:1.6rem;color:var(--dim)}
+
+.card-badges{
+  position:absolute;
+  top:8px;
+  left:8px;
+  right:8px;
+  display:flex;
+  justify-content:space-between;
+  align-items:flex-start;
+  pointer-events:none;
+  z-index:2;
+}
+.badge-member{
+  background:var(--red);
+  color:var(--red-ink);
+  font-weight:900;
+  font-size:.68rem;
+  padding:3px 9px;
+  border-radius:999px;
+  box-shadow:0 3px 10px rgba(0,0,0,.35);
+}
+.badge-nolink{
+  background:rgba(15,13,22,.86);
+  color:var(--red);
+  border:1px solid rgba(255,77,94,.45);
+  font-weight:700;
+  font-size:.68rem;
+  padding:3px 9px;
+  border-radius:999px;
+}
+
+.fav-btn{
+  position:absolute;
+  bottom:8px;
+  right:8px;
+  z-index:3;
+  height:28px;
+  padding:0 10px;
+  border-radius:999px;
+  background:rgba(255,255,255,.94);
+  border:1.5px solid rgba(15,23,42,.18);
+  color:#e11d48;
+  display:inline-flex;
+  align-items:center;
+  gap:5px;
+  font-size:.72rem;
+  font-weight:700;
+  box-shadow:0 3px 10px rgba(0,0,0,.28);
+  transition:transform .25s var(--spring),background .2s,color .2s,box-shadow .2s;
+}
+.fav-btn:hover{transform:scale(1.06);background:#ffffff;box-shadow:0 5px 14px rgba(0,0,0,.35)}
+.fav-btn.saved{background:#e11d48;color:#ffffff;border-color:#e11d48}
+.fav-btn.saved:hover{background:#be123c}
+
+.card-body{
+  padding:14px 16px 16px;
+  display:flex;
+  flex-direction:column;
+  flex:1;
+  gap:10px;
+}
+.card-body h4{
+  margin:0;
+  font-size:.92rem;
+  line-height:1.5;
+  font-weight:700;
+  display:-webkit-box;
+  -webkit-line-clamp:2;
+  -webkit-box-orient:vertical;
+  overflow:hidden;
+}
+.card-body h4 a:hover{color:var(--gold)}
+.card-foot{
+  margin-top:auto;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:8px;
+  font-size:.74rem;
+  color:var(--mute);
+}
+.card-date{display:inline-flex;align-items:center;gap:5px}
+.card-date i{color:var(--red)}
+.card-cat{
+  font-size:.68rem;
+  padding:2px 8px;
+  border-radius:999px;
+  background:var(--panel2);
+  color:var(--mute);
+  max-width:120px;
+  overflow:hidden;
+  text-overflow:ellipsis;
+  white-space:nowrap;
+}
+
+/* ===== Empty / Error / Loading States ===== */
+.state-box{
+  grid-column:1/-1;
+  background:var(--panel);
+  border:1px solid var(--line);
+  border-radius:var(--radius-lg);
+  padding:48px 20px;
+  text-align:center;
+}
+.state-icon{font-size:2.4rem;margin-bottom:10px;display:block}
+.state-box h3{margin:0 0 8px;font-size:1.15rem;font-weight:700}
+.state-box p{margin:0 auto 18px;max-width:460px;font-size:.86rem;color:var(--mute);line-height:1.7}
+.state-actions{display:flex;justify-content:center;gap:10px;flex-wrap:wrap}
+
+.skel{
+  height:275px;
+  border-radius:var(--radius-lg);
+  border:1px solid var(--line);
+  background:linear-gradient(100deg,var(--panel) 30%,var(--panel2) 50%,var(--panel) 70%);
+  background-size:250% 100%;
+  animation:shimmer 1.3s ease-in-out infinite;
+}
+@keyframes shimmer{0%{background-position:100% 0}100%{background-position:-100% 0}}
+
+/* ===== Secondary Views (Calendar / Music / Bowl / Favorites) ===== */
+.section-head{
+  display:flex;
+  flex-wrap:wrap;
+  align-items:flex-end;
+  justify-content:space-between;
+  gap:14px;
+  margin-bottom:22px;
+  padding-bottom:14px;
+  border-bottom:1px solid var(--line);
+}
+.section-head h2{margin:0;font-size:1.6rem;font-weight:400;display:flex;align-items:center;gap:10px}
+.section-head h2 i{color:var(--gold)}
+.section-head p{margin:4px 0 0;font-size:.84rem;color:var(--mute)}
+
+.cal-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(300px,1fr));
+  gap:16px;
+}
+.cal-card{
+  background:var(--panel);
+  border:1px solid var(--line);
+  border-left:4px solid var(--gold);
+  border-radius:var(--radius-md);
+  padding:16px 18px;
+  transition:transform .25s var(--ease);
+}
+.cal-card:nth-child(even){border-left-color:var(--red)}
+.cal-card:hover{transform:translateY(-3px)}
+.cal-date{font-size:.76rem;font-weight:700;color:var(--gold);margin-bottom:6px;display:flex;align-items:center;gap:6px}
+.cal-card h4{margin:0;font-size:.96rem;line-height:1.55}
+.cal-card-top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px}
+.cal-card-top .cal-date{margin-bottom:0}
+.ticket-badge{font-size:.7rem;font-weight:700;padding:2px 9px;border-radius:999px;white-space:nowrap}
+.ticket-badge.avail{background:rgba(5,150,105,.14);color:var(--green);border:1px solid rgba(5,150,105,.3)}
+.ticket-badge.sold{background:rgba(225,29,72,.12);color:var(--red);border:1px solid rgba(225,29,72,.28)}
+.cal-venue{margin-top:8px;font-size:.8rem;color:var(--ink);display:flex;align-items:center;gap:6px;font-weight:500}
+.cal-venue i{color:var(--red);font-size:.78rem}
+.cal-card p{margin:10px 0 0;padding-top:10px;border-top:1px dashed var(--line);font-size:.8rem;color:var(--mute);line-height:1.6}
+.cal-foot{margin-top:12px;display:flex;flex-wrap:wrap;gap:8px}
+.cal-ticket-btn{display:inline-flex;align-items:center;gap:6px;padding:7px 14px;border-radius:999px;font-size:.78rem;font-weight:700;background:var(--red);color:var(--red-ink);transition:transform .2s var(--spring),background .2s}
+.cal-ticket-btn:hover{transform:translateY(-1px);background:var(--red-hover)}
+.cal-ticket-btn.sold{background:var(--panel2);color:var(--mute);border:1px solid var(--line-strong)}
+.cal-ticket-btn.sold:hover{background:var(--panel3);color:var(--ink)}
+
+.music-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(300px,1fr));
+  gap:16px;
+}
+.ep-card{
+  background:var(--panel);
+  border:1px solid var(--line);
+  border-top:3px solid var(--green);
+  border-radius:var(--radius-md);
+  padding:18px;
+  display:flex;
+  flex-direction:column;
+  gap:12px;
+}
+.ep-lab{font-size:.74rem;font-weight:700;color:var(--green)}
+.ep-card h4{margin:0;font-size:1rem;line-height:1.45}
+.ep-links{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto}
+.pill{
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  font-size:.76rem;
+  font-weight:700;
+  padding:7px 14px;
+  border-radius:999px;
+  color:#fff;
+  transition:transform .2s var(--spring),opacity .2s;
+}
+.pill:hover:not(.off){transform:translateY(-2px)}
+.pill.sp{background:#1db954;color:#04200d}
+.pill.ym{background:#e8312f}
+.pill.ly{background:var(--panel2);color:var(--ink);border:1px solid var(--line-strong)}
+.pill.off{opacity:.4;pointer-events:none}
+
+.bowl-stage{
+  max-width:520px;
+  margin:20px auto;
+  text-align:center;
+  background:var(--panel);
+  border:1px solid var(--line);
+  border-radius:30px;
+  padding:36px 24px;
+  box-shadow:0 24px 60px rgba(0,0,0,.45);
+}
+.bowl-tag{
+  display:inline-block;
+  font-size:.74rem;
+  font-weight:700;
+  padding:4px 14px;
+  border-radius:999px;
+  background:var(--panel2);
+  color:var(--red);
+  border:1px solid var(--line);
+}
+.bowl-stage h3{margin:14px 0 6px;font-size:1.7rem;font-weight:400}
+.bowl-stage p{margin:0 0 22px;font-size:.88rem;color:var(--mute)}
+#bowlBtn{
+  width:104px;
+  height:104px;
+  border-radius:50%;
+  font-size:2.8rem;
+  background:var(--bg-elev);
+  border:2px solid var(--red);
+  box-shadow:0 6px 0 var(--red-hover),var(--shadow-card);
+  transition:transform .2s var(--spring),box-shadow .15s;
+}
+#bowlBtn:hover{transform:translateY(-3px)}
+#bowlBtn:active{transform:translateY(4px);box-shadow:0 2px 0 var(--red-hover)}
+#bowlBtn.hit{animation:bonk .38s var(--spring)}
+@keyframes bonk{0%{transform:scale(1)}30%{transform:scale(.82) rotate(-12deg)}65%{transform:scale(1.16) rotate(8deg)}100%{transform:none}}
+.bowl-counter{
+  margin-top:24px;
+  background:var(--bg);
+  border:1px solid var(--line);
+  border-radius:18px;
+  padding:14px;
+}
+.bowl-counter small{display:block;font-size:.74rem;color:var(--mute)}
+.bowl-counter b{font-size:2.2rem;color:var(--gold)}
+.bowl-submit-card{
+  max-width:520px;
+  margin:16px auto 0;
+  background:var(--panel);
+  border:1px solid var(--line);
+  border-radius:22px;
+  padding:20px;
+  text-align:left;
+}
+.bowl-submit-card h4{margin:0 0 6px;font-size:.95rem;display:flex;align-items:center;gap:8px}
+.bowl-submit-card h4 i{color:var(--red)}
+.bowl-submit-card p{margin:0 0 12px;font-size:.78rem;color:var(--mute)}
+.bowl-submit-row{display:flex;gap:8px}
+.bowl-submit-row input{
+  flex:1;
+  min-width:0;
+  background:var(--bg-elev);
+  border:1px solid var(--line-strong);
+  border-radius:999px;
+  padding:9px 16px;
+  font-size:.84rem;
+  color:var(--ink);
+  outline:0;
+}
+.bowl-submit-row input:focus{border-color:var(--blue)}
+.bowl-submit-meta{
+  margin-top:10px;
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  gap:6px;
+  font-size:.74rem;
+  color:var(--mute);
+}
+.bowl-user-chip{
+  display:inline-flex;
+  align-items:center;
+  gap:5px;
+  padding:3px 9px;
+  border-radius:999px;
+  background:var(--panel2);
+  border:1px solid var(--line);
+  color:var(--ink);
+  font-size:.72rem;
+}
+.bowl-user-chip button{color:var(--mute);font-size:.7rem;padding:0 2px}
+.bowl-user-chip button:hover{color:var(--red)}
+.bowl-float-quote{
+  position:fixed;
+  bottom:90px;
+  left:50%;
+  z-index:140;
+  pointer-events:none;
+  max-width:min(86vw,420px);
+  padding:10px 18px;
+  border-radius:999px;
+  background:var(--ink);
+  color:var(--bg);
+  font-size:.9rem;
+  font-weight:700;
+  text-align:center;
+  line-height:1.45;
+  box-shadow:0 12px 30px rgba(15,23,42,.26);
+  animation:bowlFloatUp 2.8s cubic-bezier(.22,1,.36,1) forwards;
+}
+@keyframes bowlFloatUp{
+  0%{opacity:0;transform:translate(calc(-50% + var(--dx,0px)),24px) scale(.92)}
+  14%{opacity:1;transform:translate(calc(-50% + var(--dx,0px)),-18px) scale(1)}
+  75%{opacity:.95;transform:translate(calc(-50% + var(--dx,0px)),-190px) scale(1)}
+  100%{opacity:0;transform:translate(calc(-50% + var(--dx,0px)),-280px) scale(.96)}
+}
+
+
+/* ===== Visual Guide Cards (Changelog & Welcome Modals) ===== */
+.v-grid{
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:10px;
+}
+@media(max-width:480px){.v-grid{grid-template-columns:1fr}}
+.v-card{
+  background:var(--bg-elev);
+  border:1px solid var(--line);
+  border-radius:14px;
+  padding:11px 12px;
+  display:flex;
+  flex-direction:column;
+  gap:8px;
+}
+.v-preview{
+  height:42px;
+  border-radius:10px;
+  background:var(--panel);
+  border:1px solid var(--line);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:6px;
+  padding:0 8px;
+  overflow:hidden;
+}
+.v-mini-pill{
+  font-size:.68rem;
+  font-weight:700;
+  padding:3px 8px;
+  border-radius:999px;
+  background:var(--panel2);
+  color:var(--ink);
+  border:1px solid var(--line);
+  white-space:nowrap;
+}
+.v-mini-pill.red{background:var(--red);color:var(--red-ink);border-color:transparent}
+.v-mini-pill.green{background:rgba(5,150,105,.15);color:var(--green);border-color:rgba(5,150,105,.3)}
+.v-card-label{
+  font-size:.8rem;
+  font-weight:700;
+  color:var(--ink);
+  display:flex;
+  align-items:center;
+  gap:6px;
+}
+.v-card-label span.num{
+  width:18px;
+  height:18px;
+  border-radius:50%;
+  background:var(--panel2);
+  color:var(--red);
+  font-size:.68rem;
+  display:grid;
+  place-items:center;
+  flex:none;
+}
+.u-tile-grid{
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:8px;
+}
+.u-tile{
+  background:var(--bg-elev);
+  border:1px solid var(--line);
+  border-radius:12px;
+  padding:10px 11px;
+  display:flex;
+  align-items:center;
+  gap:10px;
+}
+.u-ico{
+  width:34px;
+  height:34px;
+  border-radius:10px;
+  background:var(--panel);
+  border:1px solid var(--line);
+  display:grid;
+  place-items:center;
+  font-size:.95rem;
+  color:var(--red);
+  flex:none;
+}
+.u-tile b{display:block;font-size:.82rem;color:var(--ink);line-height:1.2}
+.u-tile small{display:block;font-size:.7rem;color:var(--mute);margin-top:2px}
+.u-filter-list{
+  display:flex;
+  flex-direction:column;
+  gap:7px;
+}
+.u-filter-row{
+  background:var(--bg-elev);
+  border:1px solid var(--line);
+  border-radius:12px;
+  padding:8px 12px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  font-size:.8rem;
+}
+.u-filter-left{display:flex;align-items:center;gap:8px;font-weight:700;color:var(--ink)}
+.u-filter-left i{color:var(--red);width:16px;text-align:center}
+.u-filter-right{font-size:.72rem;color:var(--mute);text-align:right}
+
+/* ===== Modals (Draw / Settings / Welcome / Lyrics) ===== */
+.modal-backdrop{
+  position:fixed;
+  inset:0;
+  z-index:100;
+  display:none;
+  align-items:center;
+  justify-content:center;
+  padding:16px;
+  background:rgba(15,23,42,.65);
+  backdrop-filter:blur(8px);
+}
+.modal-backdrop.show{display:flex;animation:fadeIn .22s ease-out}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+
+.modal-card{
+  position:relative;
+  width:100%;
+  max-width:460px;
+  max-height:90vh;
+  overflow-y:auto;
+  background:var(--panel);
+  border:1px solid var(--line-strong);
+  border-radius:28px;
+  padding:24px;
+  box-shadow:0 28px 80px rgba(0,0,0,.65);
+  animation:popIn .32s var(--spring);
+}
+@keyframes popIn{from{opacity:0;transform:scale(.92) translateY(14px)}to{opacity:1;transform:none}}
+.modal-close{
+  position:absolute;
+  top:14px;
+  right:14px;
+  width:36px;
+  height:36px;
+  border-radius:50%;
+  background:var(--panel2);
+  border:1px solid var(--line);
+  color:var(--mute);
+  display:grid;
+  place-items:center;
+}
+.modal-close:hover{background:var(--red);color:var(--red-ink);border-color:var(--red)}
+
+.draw-card{text-align:center}
+.draw-tag{
+  display:inline-block;
+  background:var(--red);
+  color:var(--red-ink);
+  font-size:.76rem;
+  font-weight:700;
+  padding:4px 14px;
+  border-radius:999px;
+  margin-bottom:10px;
+}
+.draw-scope{
+  font-size:.76rem;
+  color:var(--mute);
+  margin-bottom:12px;
+}
+.draw-card h3{margin:0 0 14px;font-size:1.08rem;line-height:1.5}
+.mcover{
+  position:relative;
+  aspect-ratio:16/9;
+  border-radius:16px;
+  overflow:hidden;
+  background:#000;
+  margin-bottom:14px;
+}
+.mcover img{width:100%;height:100%;object-fit:cover;display:block}
+.draw-meta{font-size:.76rem;color:var(--mute);margin-bottom:16px}
+.draw-actions{display:flex;justify-content:center;gap:8px;flex-wrap:wrap}
+.btn-action{
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  padding:10px 18px;
+  border-radius:999px;
+  font-size:.84rem;
+  font-weight:700;
+  transition:transform .2s var(--spring),opacity .2s;
+}
+.btn-action:hover:not(:disabled){transform:translateY(-2px)}
+.btn-action:disabled{opacity:.42;cursor:not-allowed}
+.btn-go{background:var(--red);color:var(--red-ink)}
+.btn-reroll{background:var(--panel2);color:var(--ink);border:1px solid var(--line-strong)}
+.btn-fav{background:var(--panel2);color:var(--gold);border:1px solid rgba(255,200,87,.35)}
+
+/* Lyrics overlay */
+#lyricsView{
+  position:fixed;
+  inset:0;
+  z-index:110;
+  background:var(--bg);
+  overflow-y:auto;
+  transform:translateY(100%);
+  visibility:hidden;
+  transition:transform .35s var(--ease),visibility 0s .35s;
+}
+#lyricsView.show{transform:none;visibility:visible;transition:transform .35s var(--ease)}
+.lv-bar{
+  position:sticky;
+  top:0;
+  padding:12px 20px;
+  background:var(--header-bg);
+  backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--line);
+}
+.lv-body{max-width:640px;margin:0 auto;padding:28px 20px 64px}
+.lv-body .lab{font-size:.8rem;font-weight:700;color:var(--green)}
+.lv-body h2{margin:6px 0 14px;font-size:1.6rem;font-weight:400}
+.lv-body .row{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}
+#lvText{
+  white-space:pre-line;
+  line-height:2.05;
+  font-size:.98rem;
+  background:var(--panel);
+  border:1px solid var(--line);
+  border-radius:var(--radius-lg);
+  padding:24px;
+}
+#lvText.none{color:var(--mute);text-align:center}
+
+/* Settings Modal */
+.settings-input{
+  width:100%;
+  background:var(--bg-elev);
+  border:1px solid var(--line-strong);
+  border-radius:12px;
+  padding:10px 12px;
+  font-size:.82rem;
+  margin:10px 0 14px;
+}
+
+/* Welcome Modal */
+.w-menu{
+  margin-top:16px;
+  background:var(--bg-elev);
+  border:1px solid var(--line);
+  border-radius:18px;
+  padding:14px 16px;
+  text-align:left;
+}
+.w-menu b{display:block;font-size:.84rem;color:var(--gold);margin-bottom:8px}
+.w-menu ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.w-menu li{display:flex;align-items:center;gap:8px;font-size:.8rem;background:var(--panel2);padding:8px 10px;border-radius:10px}
+.w-menu li i{color:var(--gold)}
+
+/* Toast */
+#toast{
+  position:fixed;
+  bottom:28px;
+  left:50%;
+  transform:translateX(-50%) translateY(20px);
+  z-index:150;
+  background:var(--ink);
+  border:1px solid var(--line-strong);
+  color:var(--bg);
+  padding:11px 20px;
+  border-radius:999px;
+  font-size:.86rem;
+  font-weight:700;
+  box-shadow:0 14px 34px rgba(15,23,42,.28);
+  opacity:0;
+  pointer-events:none;
+  max-width:90vw;
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+  transition:opacity .25s,transform .25s var(--ease);
+}
+#toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+/* Mobile Drawer */
+#overlay{
+  display:none;
+  position:fixed;
+  inset:0;
+  z-index:80;
+  background:rgba(0,0,0,.65);
+  backdrop-filter:blur(3px);
+}
+#overlay.show{display:block}
+#navDrawer{
+  position:fixed;
+  top:0;
+  left:0;
+  bottom:0;
+  width:min(82vw,310px);
+  z-index:85;
+  background:var(--panel);
+  border-right:1px solid var(--line);
+  padding:20px;
+  display:flex;
+  flex-direction:column;
+  gap:8px;
+  transform:translateX(-105%);
+  transition:transform .32s var(--ease);
+}
+#navDrawer.open{transform:none}
+.drawer-item{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  padding:13px 15px;
+  border-radius:14px;
+  background:var(--panel2);
+  font-size:.92rem;
+  font-weight:700;
+  text-align:left;
+}
+.drawer-item i{width:20px;text-align:center;color:var(--gold)}
+.drawer-item.on{background:rgba(255,200,87,.14);border:1px solid rgba(255,200,87,.4);color:var(--gold)}
+
+/* Footer */
+footer{
+  margin-top:auto;
+  padding:24px 20px 30px;
+  border-top:1px solid var(--line);
+  text-align:center;
+  font-size:.8rem;
+  color:var(--mute);
+  line-height:1.9;
+}
+footer b{color:var(--ink)}
+footer #latestDate{color:var(--blue);font-weight:700}
+.footer-links{display:flex;justify-content:center;gap:14px;flex-wrap:wrap;margin-top:4px}
+.footer-links button,.footer-links a{color:var(--mute);text-decoration:underline;text-underline-offset:3px;font-size:.76rem}
+.footer-links button:hover,.footer-links a:hover{color:var(--ink)}
+footer .tiny{font-size:.66rem;color:#4a435e;letter-spacing:.22em;margin-top:6px;user-select:none}
+
+@media(max-width:1080px){
+  .top-nav{display:none}
+  .burger{display:grid}
+  .status-text{display:none}
+}
+@media(max-width:600px){
+  .search-box-wrap{padding:5px 5px 5px 14px}
+  .dice-btn span.btn-txt{display:none}
+  .custom-dates{grid-template-columns:1fr}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="nav-inner">
+    <div class="brand">
+      <button class="icon-btn burger" aria-label="開啟選單" onclick="toggleDrawer(true)"><i class="fa-solid fa-bars"></i></button>
+      <a href="https://www.youtube.com/@dacondacome" target="_blank" rel="noopener" title="前往達康.come笑Tube" style="display:flex">
+        <img class="brand-logo" src="https://imagedelivery.net/2ZL3d_G6ngzAGm3bokMO6A/c433ad0e-b967-49dd-df01-a73622a79500/public" alt="達康.come">
+      </a>
+      <div class="brand-text">
+        <h1 class="display"><b>達康</b>找片</h1>
+        <small>翻箱倒櫃找片中</small>
+      </div>
+    </div>
+
+    <nav class="top-nav" aria-label="主要導覽">
+      <button class="on" data-view="home" onclick="goView('home')"><i class="fa-solid fa-magnifying-glass"></i>找片首頁</button>
+      <button data-view="calendar" onclick="goView('calendar')"><i class="fa-solid fa-ticket"></i>演出公告 <span id="navCalBadge" class="nav-badge hidden">0</span></button>
+      <button data-view="music" onclick="goView('music')"><i class="fa-solid fa-music"></i>音樂 EP</button>
+      <button data-view="bowl" onclick="goView('bowl')"><i class="fa-solid fa-bowl-food"></i>敲碗</button>
+      <button data-view="favorites" onclick="goView('favorites')"><i class="fa-solid fa-heart"></i>收藏 <span id="navFavBadge" class="nav-badge">0</span></button>
+    </nav>
+
+    <div class="nav-actions">
+      <button id="themeToggleBtn" class="icon-btn" onclick="toggleTheme()" title="切換深色／淺色模式" aria-label="切換深色／淺色模式"><i class="fa-regular fa-moon"></i></button>
+      <button id="statusPill" class="status-pill loading" onclick="openSettings()" title="查看或修改資料庫連線">
+        <span class="status-dot"></span>
+        <span class="status-text" id="statusText">連線中...</span>
+      </button>
+      <a class="icon-btn" href="https://docs.google.com/spreadsheets/d/1Va3cEGJC4aDSO8acVAa8DY3MUm9d6p8HwjadrZqmQz4/edit?usp=sharing" target="_blank" rel="noopener" title="開啟共享資料庫試算表"><i class="fa-solid fa-table"></i></a>
+      <button class="icon-btn" onclick="openWelcome()" title="使用說明"><i class="fa-regular fa-circle-question"></i></button>
+    </div>
+  </div>
+</header>
+
+<div class="marquee-bar" role="region" aria-label="演出與最新公告跑馬燈">
+  <div class="marquee-inner">
+    <span class="marquee-badge"><i class="fa-solid fa-bullhorn"></i> 最新公告</span>
+    <div class="marquee-viewport" onclick="goView('calendar')" title="點擊查看完整演出公告">
+      <div class="marquee-track" id="marqueeTrack">
+        <span class="marquee-item">正在同步近期演出與最新公告…</span>
+        <span class="marquee-item" aria-hidden="true">正在同步近期演出與最新公告…</span>
+      </div>
+    </div>
+    <button class="marquee-more" onclick="goView('calendar')">全部公告 <i class="fa-solid fa-arrow-right"></i></button>
+  </div>
+</div>
+
+<div id="overlay" onclick="toggleDrawer(false)"></div>
+<nav id="navDrawer" aria-label="手機版選單">
+  <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px">
+    <span class="display" style="font-size:1.15rem">達康找片</span>
+    <button class="icon-btn" onclick="toggleDrawer(false)" aria-label="關閉選單"><i class="fa-solid fa-xmark"></i></button>
+  </div>
+  <button class="drawer-item on" data-view="home" onclick="goView('home')"><i class="fa-solid fa-magnifying-glass"></i>找片首頁</button>
+  <button class="drawer-item" data-view="calendar" onclick="goView('calendar')"><i class="fa-solid fa-ticket"></i>演出與最新公告</button>
+  <button class="drawer-item" data-view="music" onclick="goView('music')"><i class="fa-solid fa-music"></i>達康.come 音樂 EP</button>
+  <button class="drawer-item" data-view="bowl" onclick="goView('bowl')"><i class="fa-solid fa-bowl-food"></i>敲碗專區</button>
+  <button class="drawer-item" data-view="favorites" onclick="goView('favorites')"><i class="fa-solid fa-heart"></i>我的收藏清單</button>
+  <a class="drawer-item" href="https://docs.google.com/spreadsheets/d/1Va3cEGJC4aDSO8acVAa8DY3MUm9d6p8HwjadrZqmQz4/edit?usp=sharing" target="_blank" rel="noopener"><i class="fa-solid fa-table" style="color:var(--green)"></i>共享資料庫表單</a>
+  <button class="drawer-item" onclick="toggleDrawer(false);openSettings()"><i class="fa-solid fa-database"></i>資料庫連線設定</button>
+</nav>
+
+<main>
+  <!-- View 1: Home (5-Layer Search Architecture) -->
+  <section id="view-home" class="view-pane active">
+    <!-- Layer 2: Minimalist Search Hero -->
+    <div class="search-hero">
+      <h2 class="display">今天想看哪一部？<span>找片請搜</span></h2>
+
+      <div class="search-box-wrap">
+        <i class="fa-solid fa-magnifying-glass"></i>
+        <input type="text" id="searchInput" placeholder="搜尋影片標題、關鍵字、備註...（按 / 聚焦）" autocomplete="off">
+        <button id="clearQueryBtn" class="clear-q hidden" onclick="clearQuery()" aria-label="清除搜尋字詞"><i class="fa-solid fa-xmark"></i></button>
+        <button id="advToggleBtn" class="search-filter-btn" onclick="toggleAdvPanel()" title="進階篩選（日期、會員、來賓）">
+          <i class="fa-solid fa-sliders"></i>
+          <span>篩選</span>
+          <span id="advBadge" class="adv-badge hidden">0</span>
+        </button>
+        <button id="drawBtn" class="dice-btn" onclick="drawRandomVideo()" disabled>
+          <i class="fa-solid fa-dice"></i>
+          <span class="btn-txt">隨機抽</span>
+          <span class="pool-num" id="drawPoolCount">0</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- 常用傳送門 -->
+    <div class="quick-portal-bar" aria-label="常用傳送門" style="gap:10px 16px;font-size:.8rem;color:var(--mute)">
+      <span style="display:inline-flex;align-items:center;gap:6px">
+        <span>達康.come官方頻道：</span>
+        <a class="portal-pill" href="https://www.youtube.com/@dacondacome" target="_blank" rel="noopener"><i class="fa-brands fa-youtube" style="color:var(--red)"></i> 達康.come笑Tube <i class="fa-solid fa-arrow-up-right-from-square ext-ico"></i></a>
+      </span>
+      <span style="display:inline-flex;align-items:center;gap:6px">
+        <span>公開資料庫：</span>
+        <a class="portal-pill" href="https://docs.google.com/spreadsheets/d/1Va3cEGJC4aDSO8acVAa8DY3MUm9d6p8HwjadrZqmQz4/edit?usp=sharing" target="_blank" rel="noopener"><i class="fa-solid fa-table" style="color:var(--green)"></i> 共享資料庫 <i class="fa-solid fa-arrow-up-right-from-square ext-ico"></i></a>
+      </span>
+    </div>
+
+    <!-- Advanced Filter Panel (Date, Member, Guests) -->
+    <div id="advPanel" class="adv-panel">
+      <div class="adv-grid">
+        <div class="adv-block">
+          <div class="adv-title"><span><i class="fa-regular fa-calendar"></i>影片日期區間</span></div>
+          <div class="seg-pills" id="datePresetSeg">
+            <button class="on" data-preset="all">不限</button>
+            <button data-preset="30d">最近 30 天</button>
+            <button data-preset="year">今年</button>
+            <button data-preset="custom">自訂範圍</button>
+          </div>
+          <div id="customDateWrap" class="custom-dates hidden">
+            <div class="date-field">
+              <label for="dateFromInput">起日</label>
+              <input type="date" id="dateFromInput">
+            </div>
+            <div class="date-field">
+              <label for="dateToInput">結束日</label>
+              <input type="date" id="dateToInput">
+            </div>
+          </div>
+          <div id="dateErrorMsg" class="date-err hidden"><i class="fa-solid fa-circle-exclamation"></i>起日不可晚於結束日，請調整後再套用。</div>
+          <label class="chk-row">
+            <input type="checkbox" id="includeUndatedChk">
+            <span>包含沒有完整日期的影片</span>
+            <span class="chk-hint" id="undatedHint"></span>
+          </label>
+        </div>
+
+        <div class="adv-block">
+          <div class="adv-title"><span><i class="fa-solid fa-users"></i>會員與來賓條件</span></div>
+          <label class="chk-row" style="margin-top:0;margin-bottom:12px">
+            <input type="checkbox" id="includeMemberChk">
+            <span>納入會員限定影片（列表與抽籤皆包含）</span>
+          </label>
+          <div style="font-size:.76rem;color:var(--mute);margin-bottom:6px">來賓篩選（從標題 feat. 擷取，符合任一所選）：</div>
+          <div id="guestFilterContainer"></div>
+        </div>
+      </div>
+
+      <div class="adv-foot">
+        <button class="btn-subtle" onclick="resetAdvFilters()"><i class="fa-solid fa-rotate-left"></i> 重設進階篩選</button>
+        <div style="display:flex;gap:8px">
+          <button class="btn-subtle" onclick="toggleAdvPanel(false)">收合</button>
+          <button id="applyCustomDateBtn" class="btn-primary-sm" onclick="applyFiltersAndRender()">套用條件</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Layer 3: Category Chip Row -->
+    <div class="cat-section">
+      <div class="cat-scroll-wrap">
+        <div id="tabs" class="cat-row" role="tablist" aria-label="影片分類"></div>
+        <div class="cat-fade"></div>
+      </div>
+    </div>
+
+    <!-- Layer 4: Active Conditions & Results Toolbar -->
+    <div class="status-toolbar">
+      <div id="condRow" class="cond-row hidden">
+        <span class="cond-label">目前條件：</span>
+        <div id="condTags" style="display:flex;flex-wrap:wrap;gap:6px;flex:1"></div>
+        <button class="clear-all-link" onclick="clearAllFilters()"><i class="fa-solid fa-trash-can"></i> 清除全部條件</button>
+      </div>
+      <div class="meta-row">
+        <div class="result-summary">
+          <span>找到 <b id="resultCount">0</b> 部影片</span>
+          <span class="result-note" id="resultNote"></span>
+        </div>
+        <div class="sort-seg" id="sortSeg">
+          <button class="on" data-sort="desc">由新到舊</button>
+          <button data-sort="asc">由舊到新</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Layer 5: Video Card Grid -->
+    <div id="videoGrid" class="video-grid">
+      <div class="skel"></div><div class="skel"></div><div class="skel"></div><div class="skel"></div>
+    </div>
+
+    <!-- About Section -->
+    <div class="about-section">
+      <div class="about-card">
+        <h3><i class="fa-solid fa-circle-info"></i>關於達康找片</h3>
+        <p>此網頁為個人製作之非官方平台，使用公開編輯資料庫。資料串接自公開共享 Google 試算表，方便大家依標題、關鍵字、分類、日期與來賓快速搜尋歷年精彩片段；若資料有誤歡迎至共享表單補充。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- View 2: Calendar -->
+  <section id="view-calendar" class="view-pane">
+    <div class="section-head">
+      <div>
+        <h2 class="display"><i class="fa-solid fa-ticket"></i>演出與最新公告行事曆</h2>
+        <p>同步自共享資料庫的近期演出與公告資訊</p>
+      </div>
+      <button class="btn-subtle" onclick="goView('home')"><i class="fa-solid fa-arrow-left"></i> 回到找片首頁</button>
+    </div>
+    <div id="calendarContainer" class="cal-grid"></div>
+  </section>
+
+  <!-- View 3: Music EP -->
+  <section id="view-music" class="view-pane">
+    <div class="section-head">
+      <div>
+        <h2 class="display"><i class="fa-solid fa-music" style="color:var(--green)"></i>達康.come 音樂喜劇 EP</h2>
+        <p>點擊「歌詞」即可在站內直接閱讀完整歌詞</p>
+      </div>
+      <button class="btn-subtle" onclick="goView('home')"><i class="fa-solid fa-arrow-left"></i> 回到找片首頁</button>
+    </div>
+    <div id="musicList" class="music-grid"></div>
+  </section>
+
+  <!-- View 4: Bowl -->
+  <section id="view-bowl" class="view-pane">
+    <div class="section-head">
+      <div>
+        <h2 class="display"><i class="fa-solid fa-bowl-food"></i>敲碗專區</h2>
+        <p>全站同步累計的敲碗次數</p>
+      </div>
+      <button class="btn-subtle" onclick="goView('home')"><i class="fa-solid fa-arrow-left"></i> 回到找片首頁</button>
+    </div>
+    <div class="bowl-stage">
+      <span class="bowl-tag">🥣 全站共用計數</span>
+      <h3 class="display">敲碗！</h3>
+      <p>總說敲碗可以敲出點什麼</p>
+      <button id="bowlBtn" onclick="bonk()" aria-label="敲碗">🥣</button>
+      <div class="bowl-counter">
+        <small>累計敲碗次數</small>
+        <b id="bowlCount">329</b>
+      </div>
+      <small id="bowlNote" style="display:block;margin-top:10px;font-size:.74rem;color:var(--mute)">所有人一起敲，同步計數中</small>
+    </div>
+
+    <div class="bowl-submit-card">
+      <h4><i class="fa-solid fa-comment-dots"></i>語錄投稿</h4>
+      <p>輸入你想加入的達康經典名言或段子台詞，投稿後敲碗就會隨機飄出這句！</p>
+      <div class="bowl-submit-row">
+        <input type="text" id="bowlQuoteInput" maxlength="120" placeholder="輸入投稿文句..." autocomplete="off">
+        <button class="btn-action btn-go" onclick="submitBowlQuote()"><i class="fa-solid fa-paper-plane"></i> 投稿</button>
+      </div>
+      <div class="bowl-submit-meta" id="bowlQuoteMeta"></div>
+    </div>
+  </section>
+
+  <!-- View 5: Favorites -->
+  <section id="view-favorites" class="view-pane">
+    <div class="section-head">
+      <div>
+        <h2 class="display"><i class="fa-solid fa-heart" style="color:var(--red)"></i>我的收藏清單</h2>
+        <p>儲存在目前瀏覽器中的待看影片</p>
+      </div>
+      <div style="display:flex;gap:8px">
+        <button class="btn-subtle" onclick="clearFavorites()"><i class="fa-solid fa-trash"></i> 清空收藏</button>
+        <button class="btn-subtle" onclick="goView('home')"><i class="fa-solid fa-arrow-left"></i> 回到找片首頁</button>
+      </div>
+    </div>
+    <div id="favoritesGrid" class="video-grid"></div>
+  </section>
+</main>
+
+<!-- Random Draw Modal -->
+<div id="modal" class="modal-backdrop" onclick="if(event.target===this)closeModal()">
+  <div class="modal-card draw-card">
+    <button class="modal-close" onclick="closeModal()" aria-label="關閉視窗"><i class="fa-solid fa-xmark"></i></button>
+    <span class="draw-tag display" id="modalTag">🎯 今日有緣影片</span>
+    <div class="draw-scope" id="modalScope"></div>
+    <h3 id="modalTitle" class="display">影片標題</h3>
+    <div class="mcover">
+      <img id="modalCover" alt="影片封面">
+      <div id="modalBlackCover" class="ph hidden"><i class="fa-solid fa-video-slash"></i><span>無法載入影片封面</span></div>
+    </div>
+    <div class="draw-meta" id="modalMeta"></div>
+    <div class="draw-actions">
+      <a id="modalLink" class="btn-action btn-go" href="#" target="_blank" rel="noopener">前往觀看 <i class="fa-solid fa-arrow-up-right-from-square" style="font-size:.74rem"></i></a>
+      <button id="modalRerollBtn" class="btn-action btn-reroll" onclick="rerollRandomVideo()"><i class="fa-solid fa-rotate"></i> 再抽一次</button>
+      <button id="modalFavBtn" class="btn-action btn-fav" onclick="toggleModalFavorite()"><i class="fa-regular fa-heart"></i> 收藏</button>
+    </div>
+  </div>
+</div>
+
+<!-- Database Connection Settings Modal -->
+<div id="settingsModal" class="modal-backdrop" onclick="if(event.target===this)closeSettings()">
+  <div class="modal-card">
+    <button class="modal-close" onclick="closeSettings()" aria-label="關閉設定"><i class="fa-solid fa-xmark"></i></button>
+    <h3 class="display" style="margin:0 0 6px;font-size:1.3rem"><i class="fa-solid fa-database" style="color:var(--blue);margin-right:8px"></i>資料庫連線設定</h3>
+    <p style="margin:0;font-size:.82rem;color:var(--mute)">預設已連接共享 Google Apps Script 資料庫，如需切換為自訂來源可於此更新網址。</p>
+    <input type="text" id="scriptUrlInput" class="settings-input"
+      value="https://script.google.com/macros/s/AKfycbwsxqeS3VyQW-nRMvMowoYVTh1OvXv9CShUGWiUdvMIXHSeYKQGBq0xTjOHM4vC8RHd/exec"
+      placeholder="請貼上 Apps Script 網址 (/exec)">
+    <div style="display:flex;justify-content:flex-end;gap:8px">
+      <button class="btn-subtle" onclick="closeSettings()">取消</button>
+      <button id="connectBtn" class="btn-primary-sm" onclick="connectDatabase()">重新連線</button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal 1: v4 更新說明 (Visual Mini-UI Previews) -->
+<div id="changelogModal" class="modal-backdrop show" role="dialog" aria-modal="true" aria-labelledby="changelogTitle" onclick="if(event.target===this)nextWelcomeStep()">
+  <div class="modal-card" style="max-width:540px;text-align:left">
+    <button class="modal-close" onclick="nextWelcomeStep()" aria-label="前往使用說明"><i class="fa-solid fa-xmark"></i></button>
+    <div style="text-align:center;margin-bottom:14px">
+      <span class="draw-tag display" style="background:var(--red);color:var(--red-ink)">✨ 達康找片</span>
+      <h2 id="changelogTitle" class="display" style="margin:6px 0 0;font-size:1.38rem">v4 更新說明</h2>
+    </div>
+
+    <div class="v-grid">
+      <div class="v-card">
+        <div class="v-card-label"><span class="num">1</span>深／淺色介面切換</div>
+        <div class="v-preview">
+          <span class="v-mini-pill"><i class="fa-regular fa-sun"></i> 淺色</span>
+          <i class="fa-solid fa-arrows-left-right" style="font-size:.7rem;color:var(--dim)"></i>
+          <span class="v-mini-pill" style="background:#1e293b;color:#f8fafc"><i class="fa-regular fa-moon"></i> 深色</span>
+        </div>
+      </div>
+
+      <div class="v-card">
+        <div class="v-card-label"><span class="num">2</span>時間及來賓篩選</div>
+        <div class="v-preview">
+          <span class="v-mini-pill"><i class="fa-regular fa-calendar"></i> 30天</span>
+          <span class="v-mini-pill"><i class="fa-solid fa-at"></i> 來賓</span>
+        </div>
+      </div>
+
+      <div class="v-card">
+        <div class="v-card-label"><span class="num">3</span>個人收藏</div>
+        <div class="v-preview">
+          <span class="v-mini-pill" style="background:#fff;color:#e11d48"><i class="fa-regular fa-heart"></i> 收藏</span>
+          <i class="fa-solid fa-arrow-right" style="font-size:.7rem;color:var(--dim)"></i>
+          <span class="v-mini-pill red"><i class="fa-solid fa-heart"></i> 已收藏</span>
+        </div>
+      </div>
+
+      <div class="v-card">
+        <div class="v-card-label"><span class="num">4</span>演出購票連結</div>
+        <div class="v-preview">
+          <span class="v-mini-pill green">未完售</span>
+          <span class="v-mini-pill red"><i class="fa-solid fa-ticket"></i> 購票</span>
+        </div>
+      </div>
+
+      <div class="v-card">
+        <div class="v-card-label"><span class="num">5</span>敲碗語錄</div>
+        <div class="v-preview">
+          <span style="font-size:1.15rem">🥣</span>
+          <span class="v-mini-pill" style="background:var(--ink);color:var(--bg)">藍莓酥!!</span>
+        </div>
+      </div>
+
+      <div class="v-card">
+        <div class="v-card-label"><span class="num">6</span>調整版面配置</div>
+        <div class="v-preview">
+          <span class="v-mini-pill"><i class="fa-solid fa-bullhorn" style="color:var(--red)"></i> 跑馬燈</span>
+          <span class="v-mini-pill"><i class="fa-solid fa-magnifying-glass"></i> 搜尋</span>
+        </div>
+      </div>
+    </div>
+
+    <button class="btn-action btn-go" style="margin-top:16px;width:100%;justify-content:center" onclick="nextWelcomeStep()">下一步：使用說明 <i class="fa-solid fa-arrow-right"></i></button>
+  </div>
+</div>
+
+<!-- Modal 2: 使用說明 (Icon-driven Visual Guide) -->
+<div id="welcome" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="welcomeTitle" onclick="if(event.target===this)closeWelcome()">
+  <div class="modal-card" style="max-width:540px;text-align:left">
+    <button class="modal-close" onclick="closeWelcome()" aria-label="關閉使用說明"><i class="fa-solid fa-xmark"></i></button>
+    <div style="text-align:center;margin-bottom:14px">
+      <span class="draw-tag display" style="background:var(--red);color:var(--red-ink)">📖 達康找片</span>
+      <h2 id="welcomeTitle" class="display" style="margin:6px 0 0;font-size:1.38rem">使用說明</h2>
+    </div>
+
+    <div style="display:flex;flex-direction:column;gap:12px">
+      <div>
+        <div style="font-size:.78rem;font-weight:700;color:var(--mute);margin-bottom:6px">1. 功能導覽</div>
+        <div class="u-tile-grid">
+          <div class="u-tile">
+            <div class="u-ico"><i class="fa-solid fa-ticket"></i></div>
+            <div><b>演出公告</b><small>場次・地點・購票狀態</small></div>
+          </div>
+          <div class="u-tile">
+            <div class="u-ico" style="color:var(--green)"><i class="fa-solid fa-music"></i></div>
+            <div><b>音樂EP</b><small>串流收聽・站內歌詞</small></div>
+          </div>
+          <div class="u-tile">
+            <div class="u-ico"><i class="fa-solid fa-bowl-food"></i></div>
+            <div><b>敲碗</b><small>飄出語錄・自由投稿</small></div>
+          </div>
+          <div class="u-tile">
+            <div class="u-ico"><i class="fa-solid fa-heart"></i></div>
+            <div><b>收藏</b><small>縮圖右下角一鍵加入</small></div>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <div style="font-size:.78rem;font-weight:700;color:var(--mute);margin-bottom:6px">2. 篩選條件（點搜尋框「篩選」）</div>
+        <div class="u-filter-list">
+          <div class="u-filter-row">
+            <span class="u-filter-left"><i class="fa-regular fa-calendar"></i>時間段</span>
+            <span class="u-filter-right">30天 ／ 今年 ／ 自訂範圍</span>
+          </div>
+          <div class="u-filter-row">
+            <span class="u-filter-left"><i class="fa-solid fa-crown"></i>會員</span>
+            <span class="u-filter-right">勾選納入會員限定影片</span>
+          </div>
+          <div class="u-filter-row">
+            <span class="u-filter-left"><i class="fa-solid fa-users"></i>來賓</span>
+            <span class="u-filter-right">點選標籤或手動輸入 <code style="background:var(--panel2);padding:1px 5px;border-radius:4px;color:var(--ink)">@id</code></span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <button class="btn-action btn-go" style="margin-top:16px;width:100%;justify-content:center" onclick="closeWelcome()">開始找片</button>
+  </div>
+</div>
+
+<!-- Lyrics Overlay -->
+<div id="lyricsView" aria-hidden="true">
+  <div class="lv-bar"><button class="btn-subtle" onclick="closeLyrics()"><i class="fa-solid fa-arrow-left"></i> 返回</button></div>
+  <div class="lv-body">
+    <div class="lab" id="lvEp"></div>
+    <h2 id="lvTitle" class="display"></h2>
+    <div class="row" id="lvLinks"></div>
+    <div id="lvText"></div>
+  </div>
+</div>
+
+<div id="toast" role="status" aria-live="polite"></div>
+
+<footer>
+  <div>作者：<b>必思 bisi</b> &nbsp;|&nbsp; 資料更新日期：<span id="latestDate">同步中...</span></div>
+  <div style="font-size:.76rem">此網頁為個人製作之非官方平台，使用公開編輯資料庫。</div>
+  <div class="footer-links">
+    <button onclick="openSettings()">資料庫連線設定</button>
+    <a href="https://docs.google.com/spreadsheets/d/1Va3cEGJC4aDSO8acVAa8DY3MUm9d6p8HwjadrZqmQz4/edit?usp=sharing" target="_blank" rel="noopener">共享資料庫表單</a>
+    <button onclick="openWelcome()">使用說明</button>
+  </div>
+  <div style="font-size:.72rem;color:var(--dim);margin-top:4px">當前版本：v4</div>
+  <div class="tiny">才不是才不對才不是這樣勒菩提薩摩訶</div>
+</footer>
+
+<script>
+/* ===== Unified V4 State ===== */
+let rawDatabase = {};
+let allVideos = [];
+let hasGuestField = false;
+let availableGuests = []; // [{name, count}]
+let showAllCategories = false;
+let isLoadingDb = false;
+let dbErrorMsg = "";
+
+const filters = {
+  category: "全部影片",
+  query: "",
+  datePreset: "all", // 'all' | '30d' | 'year' | 'custom'
+  dateFrom: null,    // 'YYYY-MM-DD'
+  dateTo: null,      // 'YYYY-MM-DD'
+  includeUndated: false,
+  guests: [],
+  includeMember: false,
+  sort: "desc"       // 'desc' | 'asc'
+};
+
+let favorites = [];
+try {
+  favorites = JSON.parse(localStorage.getItem("dacon_v4_favs") || "[]");
+  if (!Array.isArray(favorites)) favorites = [];
+} catch (e) { favorites = []; }
+
+let currentDrawPool = [];
+let lastDrawnVideo = null;
+let currentModalVideo = null;
+
+const EMPTY_LINES = [
+  "找遍後台都找不到⋯⋯該不會在大安森林公園的垃圾桶裡面吧？",
+  "這組條件下沒有符合的影片耶，試著移除幾個篩選條件看看？"
+];
+
+/* ===== Utilities ===== */
+function esc(s) {
+  return String(s ?? "").replace(/[&<>"']/g, c => ({
+    "&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;", "'": "&#39;"
+  }[c]));
+}
+
+function showToast(msg) {
+  const t = document.getElementById("toast");
+  t.textContent = msg;
+  t.classList.add("show");
+  clearTimeout(showToast._timer);
+  showToast._timer = setTimeout(() => t.classList.remove("show"), 2600);
+}
+
+function getYoutubeId(url) {
+  if (!url) return null;
+  const regExp = /(?:youtu\.be\/|youtube\.com\/(?:watch\?(?:.*&)?v=|embed\/|v\/|shorts\/|live\/))([a-zA-Z0-9_-]{11})/;
+  const match = String(url).match(regExp);
+  return match ? match[1] : null;
+}
+
+function isValidWatchUrl(url) {
+  return typeof url === "string" && /^https?:\/\//i.test(url.trim());
+}
+
+function isMemberVideo(v) {
+  return v.是否會員限定 === "是" || String(v.影片標題 || "").includes("會員");
+}
+
+function videoUid(v) {
+  return (v.網址 && v.網址.trim()) ? v.網址.trim() : `${v.影片標題 || ""}__${v.影片日期 || ""}`;
+}
+
+function parseDateParts(s) {
+  const str = String(s || "").trim();
+  if (!str) return { status: "missing", key: null, date: null };
+  const n = str.match(/\d+/g);
+  if (!n || n.length < 3) return { status: "missing", key: null, date: null };
+  const y = Number(n[0]), m = Number(n[1]), d = Number(n[2]);
+  if (y < 1900 || y > 2100 || m < 1 || m > 12 || d < 1 || d > 31) {
+    return { status: "invalid", key: null, date: null };
+  }
+  const dt = new Date(y, m - 1, d);
+  if (dt.getFullYear() !== y || dt.getMonth() !== m - 1 || dt.getDate() !== d) {
+    return { status: "invalid", key: null, date: null };
+  }
+  return { status: "valid", key: y * 10000 + m * 100 + d, date: dt };
+}
+
+function inputDateToKey(str) {
+  if (!str) return null;
+  const [y, m, d] = str.split("-").map(Number);
+  if (!y || !m || !d) return null;
+  return y * 10000 + m * 100 + d;
+}
+
+function formatKeyDate(dt) {
+  const y = dt.getFullYear();
+  const m = String(dt.getMonth() + 1).padStart(2, "0");
+  const d = String(dt.getDate()).padStart(2, "0");
+  return `${y}-${m}-${d}`;
+}
+
+function extractGuests(v) {
+  const dedup = new Map(); // lowercase key -> display name
+  const addGuest = rawName => {
+    const clean = String(rawName || "")
+      .replace(/[\u00A0\u200B-\u200D\uFEFF]/g, " ")
+      .replace(/^[\s「『"'：:.,，、]+|[\s」』"'：:.,，、]+$/g, "")
+      .trim();
+    if (!clean || clean === "@") return;
+    if (!/[a-zA-Z0-9\u4e00-\u9fff\u3040-\u30ff]/.test(clean)) return;
+    if (/達康|康康|阿達|dacondacome/i.test(clean)) return;
+    const key = clean.toLowerCase();
+    if (!dedup.has(key)) dedup.set(key, clean);
+  };
+
+  const parseSegment = seg => {
+    let rest = String(seg || "");
+    // 1. @後的一串id代表一個來賓（遇到下一個 @ 也會自動拆開）
+    const atRe = /@[^\s@、,，&＆+/()（）\[\]【】|｜「」『』"']+/g;
+    const atMatches = rest.match(atRe) || [];
+    atMatches.forEach(addGuest);
+    rest = rest.replace(atRe, " ");
+    // 2. 用頓號（或常見分隔符）分開人名
+    rest.split(/[、,，&＆+/\n]+/).forEach(addGuest);
+  };
+
+  const raw = v.來賓 || v.嘉賓 || v.guests || "";
+  if (raw) parseSegment(raw);
+
+  const title = String(v.影片標題 || "");
+  const re = /(?:feat\.?|ft\.?)\s*([^()（）\[\]【】|｜\-—]+)/gi;
+  let m;
+  while ((m = re.exec(title)) !== null) {
+    parseSegment(m[1]);
+  }
+  return Array.from(dedup.values());
+}
+
+/* ===== View & Drawer Navigation ===== */
+const VIEWS = ["home", "calendar", "music", "bowl", "favorites"];
+function toggleDrawer(open) {
+  document.getElementById("navDrawer").classList.toggle("open", open);
+  document.getElementById("overlay").classList.toggle("show", open);
+}
+function setView(v) {
+  if (!VIEWS.includes(v)) v = "home";
+  document.querySelectorAll(".view-pane").forEach(p => p.classList.toggle("active", p.id === `view-${v}`));
+  document.querySelectorAll("[data-view]").forEach(b => b.classList.toggle("on", b.dataset.view === v));
+  toggleDrawer(false);
+  if (v === "favorites") renderFavorites();
+  window.scrollTo({ top: 0, behavior: "instant" });
+}
+function goView(v) {
+  location.hash = v === "home" ? "" : v;
+  setView(v);
+}
+window.addEventListener("hashchange", () => setView(location.hash.slice(1) || "home"));
+
+/* ===== Filter Pipeline (Single Source of Truth) ===== */
+function getActiveDateBounds() {
+  const today = new Date();
+  today.setHours(0, 0, 0, 0);
+  if (filters.datePreset === "30d") {
+    const start = new Date(today);
+    start.setDate(start.getDate() - 30);
+    return { fromKey: inputDateToKey(formatKeyDate(start)), toKey: inputDateToKey(formatKeyDate(today)) };
+  }
+  if (filters.datePreset === "year") {
+    const y = today.getFullYear();
+    return { fromKey: y * 10000 + 101, toKey: y * 10000 + 1231 };
+  }
+  if (filters.datePreset === "custom") {
+    return { fromKey: inputDateToKey(filters.dateFrom), toKey: inputDateToKey(filters.dateTo) };
+  }
+  return { fromKey: null, toKey: null };
+}
+
+function computeFilteredResults() {
+  const pool = rawDatabase[filters.category] || [];
+  const q = filters.query.toLowerCase().trim();
+  const { fromKey, toKey } = getActiveDateBounds();
+  const hasDateFilter = fromKey !== null || toKey !== null;
+
+  let missingDateCount = 0;
+  let invalidDateCount = 0;
+  let excludedMemberCount = 0;
+  const qTerms = q ? q.split(/\s+/).filter(Boolean) : [];
+
+  // 1. Category -> 2. Query -> 3. Date -> 4. Guests -> 5. Member
+  let list = pool.filter(v => {
+    if (qTerms.length > 0) {
+      const hay = `${v.影片標題 || ""} ${v.關鍵字 || ""} ${v.備註 || ""} ${v.searchIndex || ""}`.toLowerCase();
+      if (!qTerms.every(term => hay.includes(term))) return false;
+    }
+
+    if (hasDateFilter) {
+      const dp = parseDateParts(v.影片日期);
+      if (dp.status === "missing") {
+        missingDateCount++;
+        if (!filters.includeUndated) return false;
+      } else if (dp.status === "invalid") {
+        invalidDateCount++;
+        if (!filters.includeUndated) return false;
+      } else {
+        if (fromKey !== null && dp.key < fromKey) return false;
+        if (toKey !== null && dp.key > toKey) return false;
+      }
+    }
+
+    if (filters.guests.length > 0) {
+      const vGuestKeys = new Set(extractGuests(v).map(g => g.toLowerCase()));
+      if (!filters.guests.some(g => vGuestKeys.has(g.toLowerCase()))) return false;
+    }
+
+    if (!filters.includeMember && isMemberVideo(v)) {
+      excludedMemberCount++;
+      return false;
+    }
+    return true;
+  });
+
+  // 6. Sort (dated videos sorted by date, undated placed at the end)
+  let skippedSortCount = 0;
+  const dir = filters.sort === "asc" ? 1 : -1;
+  const dated = [];
+  const undated = [];
+  for (const v of list) {
+    const dp = parseDateParts(v.影片日期);
+    if (dp.status === "valid") dated.push({ v, key: dp.key });
+    else { undated.push(v); skippedSortCount++; }
+  }
+  dated.sort((a, b) => (a.key - b.key) * dir);
+  list = [...dated.map(x => x.v), ...undated];
+
+  const drawEligible = list.filter(v => isValidWatchUrl(v.網址));
+  return { list, drawEligible, missingDateCount, invalidDateCount, skippedSortCount, hasDateFilter, excludedMemberCount };
+}
+
+/* ===== Rendering UI ===== */
+function renderTabs() {
+  const cats = Object.keys(rawDatabase);
+  const c = document.getElementById("tabs");
+  if (!cats.length) { c.innerHTML = ""; return; }
+
+  const LIMIT = 7;
+  const visibleCats = showAllCategories || cats.length <= LIMIT ? cats : cats.slice(0, LIMIT);
+  c.classList.toggle("expanded", showAllCategories);
+
+  let html = visibleCats.map(cat => {
+    const count = (rawDatabase[cat] || []).length;
+    const isOn = cat === filters.category;
+    return `<button class="cat-chip${isOn ? " on" : ""}" role="tab" aria-selected="${isOn}" data-cat="${esc(cat)}">
+      ${isOn ? '<i class="fa-solid fa-check"></i>' : ""}
+      <span>${esc(cat)}</span>
+      <span class="cnt">${count}</span>
+    </button>`;
+  }).join("");
+
+  if (cats.length > LIMIT) {
+    html += `<button class="cat-more-btn" onclick="toggleMoreCategories()">
+      ${showAllCategories ? "收合分類 ▲" : `更多分類 (${cats.length - LIMIT}) ▾`}
+    </button>`;
+  }
+  c.innerHTML = html;
+  c.querySelectorAll(".cat-chip").forEach(b => {
+    b.addEventListener("click", () => {
+      filters.category = b.dataset.cat;
+      renderTabs();
+      renderVideos();
+    });
+  });
+}
+
+function toggleMoreCategories() {
+  showAllCategories = !showAllCategories;
+  renderTabs();
+}
+
+function renderConditionTags() {
+  const tags = [];
+  if (filters.category !== "全部影片") {
+    tags.push({ label: `分類：${filters.category}`, clear: () => { filters.category = "全部影片"; renderTabs(); } });
+  }
+  if (filters.query.trim()) {
+    tags.push({ label: `搜尋：${filters.query.trim()}`, clear: () => { filters.query = ""; document.getElementById("searchInput").value = ""; syncSearchControls(); } });
+  }
+  if (filters.datePreset !== "all") {
+    let dLab = filters.datePreset === "30d" ? "最近 30 天" : filters.datePreset === "year" ? "今年" : `${filters.dateFrom || "..."} ~ ${filters.dateTo || "..."}`;
+    tags.push({ label: `日期：${dLab}`, clear: () => { filters.datePreset = "all"; filters.dateFrom = null; filters.dateTo = null; syncAdvPanelUI(); } });
+  }
+  if (filters.includeMember) {
+    tags.push({ label: "含會員影片", clear: () => { filters.includeMember = false; syncAdvPanelUI(); } });
+  }
+  filters.guests.forEach(g => {
+    tags.push({ label: `來賓：${g}`, clear: () => { filters.guests = filters.guests.filter(x => x !== g); renderGuestChips(); } });
+  });
+
+  const row = document.getElementById("condRow");
+  const container = document.getElementById("condTags");
+  if (tags.length === 0) {
+    row.classList.add("hidden");
+    container.innerHTML = "";
+  } else {
+    row.classList.remove("hidden");
+    container.innerHTML = tags.map((t, idx) =>
+      `<span class="cond-tag">${esc(t.label)}<button onclick="removeCondTag(${idx})" aria-label="移除條件">×</button></span>`
+    ).join("");
+    window._condTagHandlers = tags.map(t => t.clear);
+  }
+
+  // Update advanced filter badge count
+  let advCount = 0;
+  if (filters.datePreset !== "all") advCount++;
+  if (filters.includeMember) advCount++;
+  advCount += filters.guests.length;
+  const advBadge = document.getElementById("advBadge");
+  advBadge.textContent = advCount;
+  advBadge.classList.toggle("hidden", advCount === 0);
+}
+
+function removeCondTag(idx) {
+  if (window._condTagHandlers && window._condTagHandlers[idx]) {
+    window._condTagHandlers[idx]();
+    renderVideos();
+  }
+}
+
+function clearAllFilters() {
+  filters.category = "全部影片";
+  filters.query = "";
+  filters.datePreset = "all";
+  filters.dateFrom = null;
+  filters.dateTo = null;
+  filters.includeUndated = false;
+  filters.guests = [];
+  filters.includeMember = false;
+  document.getElementById("searchInput").value = "";
+  syncSearchControls();
+  syncAdvPanelUI();
+  renderGuestChips();
+  renderTabs();
+  renderVideos();
+}
+
+function enableMemberInclude() {
+  filters.includeMember = true;
+  syncAdvPanelUI();
+  renderVideos();
+}
+
+function resetAdvFilters() {
+  filters.datePreset = "all";
+  filters.dateFrom = null;
+  filters.dateTo = null;
+  filters.includeUndated = false;
+  filters.guests = [];
+  filters.includeMember = false;
+  syncAdvPanelUI();
+  renderGuestChips();
+  renderVideos();
+}
+
+function buildVideoCardHtml(video, idx) {
+  const ytId = getYoutubeId(video.網址);
+  const validUrl = isValidWatchUrl(video.網址);
+  const uid = videoUid(video);
+  const isFav = favorites.some(f => videoUid(f) === uid);
+  const thumbHtml = ytId
+    ? `<img src="https://img.youtube.com/vi/${ytId}/mqdefault.jpg" alt="${esc(video.影片標題)}" loading="lazy" onerror="handleGridImgError(this)">
+       <div class="ph hidden"><i class="fa-solid fa-video-slash"></i><span>封面暫時無法載入</span></div>`
+    : `<div class="ph"><i class="fa-solid fa-film"></i><span>無縮圖預覽</span></div>`;
+
+  const badges = `
+    <div class="card-badges">
+      <span>${isMemberVideo(video) ? '<span class="badge-member">會員限定</span>' : ""}</span>
+      <span>${!validUrl ? '<span class="badge-nolink">連結待補</span>' : ""}</span>
+    </div>`;
+
+  const titleMarkup = validUrl
+    ? `<a href="${esc(video.網址)}" target="_blank" rel="noopener">${esc(video.影片標題)}</a>`
+    : `<span>${esc(video.影片標題)}</span>`;
+
+  const thumbWrapperStart = validUrl
+    ? `<a class="thumb-wrap" href="${esc(video.網址)}" target="_blank" rel="noopener" style="display:block">`
+    : `<div class="thumb-wrap">`;
+  const thumbWrapperEnd = validUrl ? `</a>` : `</div>`;
+
+  return `<article class="card" style="--i:${idx}">
+    ${thumbWrapperStart}
+      ${thumbHtml}
+      ${badges}
+      <button class="fav-btn${isFav ? " saved" : ""}" data-uid="${esc(uid)}" onclick="event.preventDefault();event.stopPropagation();toggleFavoriteByUid('${esc(uid).replace(/'/g, "\\'")}')" aria-label="收藏影片">
+        <i class="${isFav ? "fa-solid" : "fa-regular"} fa-heart"></i>
+        <span>${isFav ? "已收藏" : "收藏"}</span>
+      </button>
+    ${thumbWrapperEnd}
+    <div class="card-body">
+      <h4>${titleMarkup}</h4>
+      <div class="card-foot">
+        <span class="card-date"><i class="fa-regular fa-calendar"></i>${esc(video.影片日期 || "日期未填")}</span>
+        ${video._cat ? `<span class="card-cat">${esc(video._cat)}</span>` : ""}
+      </div>
+    </div>
+  </article>`;
+}
+
+let swapTimer;
+function renderVideos() {
+  const grid = document.getElementById("videoGrid");
+  renderConditionTags();
+
+  if (isLoadingDb) {
+    document.getElementById("drawBtn").disabled = true;
+    document.getElementById("drawPoolCount").textContent = "…";
+    document.getElementById("resultCount").textContent = "…";
+    document.getElementById("resultNote").textContent = "正在整理影片庫…";
+    grid.innerHTML = '<div class="skel"></div><div class="skel"></div><div class="skel"></div><div class="skel"></div>';
+    return;
+  }
+
+  if (dbErrorMsg && allVideos.length === 0) {
+    document.getElementById("drawBtn").disabled = true;
+    document.getElementById("drawPoolCount").textContent = "0";
+    document.getElementById("resultCount").textContent = "0";
+    document.getElementById("resultNote").textContent = "· 資料庫尚未連線";
+    grid.innerHTML = `<div class="state-box">
+      <span class="state-icon">🙈</span>
+      <h3>連線失敗</h3>
+      <p>${esc(dbErrorMsg)}</p>
+      <div class="state-actions">
+        <button class="btn-action btn-go" onclick="connectDatabase()"><i class="fa-solid fa-rotate"></i> 重新連線</button>
+        <button class="btn-action btn-reroll" onclick="openSettings()">檢查連線網址</button>
+      </div>
+    </div>`;
+    return;
+  }
+
+  const { list, drawEligible, missingDateCount, invalidDateCount, skippedSortCount, hasDateFilter, excludedMemberCount } = computeFilteredResults();
+  currentDrawPool = drawEligible;
+
+  document.getElementById("resultCount").textContent = list.length;
+  document.getElementById("drawPoolCount").textContent = drawEligible.length;
+  document.getElementById("drawBtn").disabled = drawEligible.length === 0;
+
+  const notes = [];
+  if (drawEligible.length !== list.length) {
+    notes.push(`可隨機抽選 ${drawEligible.length} 部（其餘 ${list.length - drawEligible.length} 部缺觀看連結）`);
+  }
+  if (hasDateFilter && (missingDateCount > 0 || invalidDateCount > 0)) {
+    const parts = [];
+    if (missingDateCount > 0) parts.push(`${missingDateCount} 部缺完整日期`);
+    if (invalidDateCount > 0) parts.push(`${invalidDateCount} 部日期格式無法判讀`);
+    notes.push(filters.includeUndated ? `已納入 ${parts.join("、")}` : `已排除 ${parts.join("、")}`);
+  }
+  if (skippedSortCount > 0) {
+    notes.push(`${skippedSortCount} 部無完整日期排於最後`);
+  }
+  const noteEl = document.getElementById("resultNote");
+  let noteHtml = notes.length ? `· ${esc(notes.join("｜"))}` : "";
+  if (excludedMemberCount > 0) {
+    noteHtml += ` <button onclick="enableMemberInclude()" style="color:var(--red);font-weight:700;text-decoration:underline;margin-left:4px">（另有 ${excludedMemberCount} 部會員影片，點此納入）</button>`;
+  }
+  noteEl.innerHTML = noteHtml;
+  document.getElementById("undatedHint").textContent = (missingDateCount + invalidDateCount) > 0 ? `有 ${missingDateCount + invalidDateCount} 部` : "";
+
+  let html = "";
+  if (list.length === 0) {
+    const emptyText = EMPTY_LINES[Math.floor(Math.random() * EMPTY_LINES.length)];
+    html = `<div class="state-box">
+      <span class="state-icon">🗑️</span>
+      <h3>找不到符合條件的影片</h3>
+      <p>${esc(emptyText)}</p>
+      <div class="state-actions">
+        ${excludedMemberCount > 0 ? `<button class="btn-action btn-reroll" onclick="enableMemberInclude()">納入 ${excludedMemberCount} 部會員影片</button>` : ""}
+        ${filters.query.trim() ? `<button class="btn-action btn-reroll" onclick="clearQuery()">清除關鍵字</button>` : ""}
+        <button class="btn-action btn-go" onclick="clearAllFilters()">清除全部條件</button>
+      </div>
+    </div>`;
+  } else {
+    html = list.map((v, i) => buildVideoCardHtml(v, i)).join("");
+  }
+
+  clearTimeout(swapTimer);
+  grid.classList.add("leaving");
+  swapTimer = setTimeout(() => {
+    grid.innerHTML = html;
+    grid.classList.remove("leaving");
+  }, 140);
+}
+
+function handleGridImgError(img) {
+  img.classList.add("hidden");
+  const ph = img.parentElement && img.parentElement.querySelector(".ph");
+  if (ph) ph.classList.remove("hidden");
+}
+
+/* ===== Search & Quick Search ===== */
+let searchDebounce;
+function syncSearchControls() {
+  const val = document.getElementById("searchInput").value;
+  document.getElementById("clearQueryBtn").classList.toggle("hidden", !val);
+  document.querySelectorAll(".q-chip").forEach(b => {
+    b.classList.toggle("on", val.trim() === b.dataset.q);
+  });
+}
+
+document.getElementById("searchInput").addEventListener("input", e => {
+  syncSearchControls();
+  clearTimeout(searchDebounce);
+  searchDebounce = setTimeout(() => {
+    filters.query = e.target.value;
+    renderVideos();
+  }, 240);
+});
+
+function clearQuery() {
+  document.getElementById("searchInput").value = "";
+  filters.query = "";
+  syncSearchControls();
+  renderVideos();
+}
+
+function quickSearch(term) {
+  const input = document.getElementById("searchInput");
+  if (input.value.trim() === term) {
+    clearQuery();
+  } else {
+    input.value = term;
+    filters.query = term;
+    syncSearchControls();
+    renderVideos();
+  }
+}
+
+/* ===== Advanced Panel & Sort Controls ===== */
+function toggleAdvPanel(force) {
+  const panel = document.getElementById("advPanel");
+  const btn = document.getElementById("advToggleBtn");
+  const next = typeof force === "boolean" ? force : !panel.classList.contains("open");
+  panel.classList.toggle("open", next);
+  btn.classList.toggle("open", next);
+}
+
+function syncAdvPanelUI() {
+  document.querySelectorAll("#datePresetSeg button").forEach(b => {
+    b.classList.toggle("on", b.dataset.preset === filters.datePreset);
+  });
+  document.getElementById("customDateWrap").classList.toggle("hidden", filters.datePreset !== "custom");
+  document.getElementById("dateFromInput").value = filters.dateFrom || "";
+  document.getElementById("dateToInput").value = filters.dateTo || "";
+  document.getElementById("includeUndatedChk").checked = filters.includeUndated;
+  document.getElementById("includeMemberChk").checked = filters.includeMember;
+  validateCustomDates();
+}
+
+function validateCustomDates() {
+  const errEl = document.getElementById("dateErrorMsg");
+  const applyBtn = document.getElementById("applyCustomDateBtn");
+  if (filters.datePreset === "custom") {
+    const f = document.getElementById("dateFromInput").value;
+    const t = document.getElementById("dateToInput").value;
+    if (f && t && f > t) {
+      errEl.classList.remove("hidden");
+      applyBtn.disabled = true;
+      return false;
+    }
+  }
+  errEl.classList.add("hidden");
+  applyBtn.disabled = false;
+  return true;
+}
+
+document.getElementById("datePresetSeg").addEventListener("click", e => {
+  const b = e.target.closest("button");
+  if (!b) return;
+  filters.datePreset = b.dataset.preset;
+  if (filters.datePreset !== "custom") {
+    filters.dateFrom = null;
+    filters.dateTo = null;
+    syncAdvPanelUI();
+    renderVideos();
+  } else {
+    syncAdvPanelUI();
+  }
+});
+
+document.getElementById("dateFromInput").addEventListener("change", e => {
+  filters.dateFrom = e.target.value || null;
+  if (validateCustomDates()) renderVideos();
+});
+document.getElementById("dateToInput").addEventListener("change", e => {
+  filters.dateTo = e.target.value || null;
+  if (validateCustomDates()) renderVideos();
+});
+document.getElementById("includeUndatedChk").addEventListener("change", e => {
+  filters.includeUndated = e.target.checked;
+  renderVideos();
+});
+document.getElementById("includeMemberChk").addEventListener("change", e => {
+  filters.includeMember = e.target.checked;
+  renderVideos();
+});
+
+function applyFiltersAndRender() {
+  if (!validateCustomDates()) return;
+  renderVideos();
+  toggleAdvPanel(false);
+}
+
+let guestSearchTerm = "";
+function renderGuestChips() {
+  const container = document.getElementById("guestFilterContainer");
+  if (!hasGuestField || availableGuests.length === 0) {
+    container.innerHTML = `<div class="guest-empty">目前尚未從影片標題偵測到「feat. 來賓」紀錄。</div>`;
+    return;
+  }
+  const q = guestSearchTerm.toLowerCase().trim();
+  const shown = q ? availableGuests.filter(g => g.name.toLowerCase().includes(q)) : availableGuests;
+  container.innerHTML = `
+    <input type="text" id="guestQuickFilter" value="${esc(guestSearchTerm)}" placeholder="輸入來賓名稱快速過濾..." style="width:100%;background:var(--panel);border:1px solid var(--line-strong);border-radius:10px;padding:6px 10px;font-size:.78rem;margin-bottom:8px;color:var(--ink)">
+    <div class="guest-list">` + (shown.length
+      ? shown.map(g => {
+          const isOn = filters.guests.includes(g.name);
+          return `<button class="guest-chip${isOn ? " on" : ""}" data-guest="${esc(g.name)}">${esc(g.name)} (${g.count})</button>`;
+        }).join("")
+      : `<span style="font-size:.76rem;color:var(--dim)">找不到符合「${esc(guestSearchTerm)}」的來賓</span>`
+    ) + `</div>`;
+
+  const gInput = document.getElementById("guestQuickFilter");
+  if (gInput) {
+    gInput.addEventListener("input", e => {
+      guestSearchTerm = e.target.value;
+      const pos = e.target.selectionStart;
+      renderGuestChips();
+      const next = document.getElementById("guestQuickFilter");
+      if (next) { next.focus(); next.setSelectionRange(pos, pos); }
+    });
+  }
+  container.querySelectorAll(".guest-chip").forEach(b => {
+    b.addEventListener("click", () => {
+      const name = b.dataset.guest;
+      if (filters.guests.includes(name)) filters.guests = filters.guests.filter(x => x !== name);
+      else filters.guests = [...filters.guests, name];
+      renderGuestChips();
+      renderVideos();
+    });
+  });
+}
+
+document.getElementById("sortSeg").addEventListener("click", e => {
+  const b = e.target.closest("button");
+  if (!b) return;
+  filters.sort = b.dataset.sort;
+  document.querySelectorAll("#sortSeg button").forEach(x => x.classList.toggle("on", x === b));
+  renderVideos();
+});
+
+/* ===== Random Draw (Uses exact currentDrawPool) ===== */
+let isDrawing = false;
+function openDrawModalWith(lucky) {
+  currentModalVideo = lucky;
+  lastDrawnVideo = lucky;
+  const member = isMemberVideo(lucky);
+  document.getElementById("modalTag").textContent = member ? "🎟️ 會員限定的有緣影片" : "🎯 今日有緣影片";
+  document.getElementById("modalScope").textContent = `從目前條件的 ${currentDrawPool.length} 部可看影片中抽出`;
+  document.getElementById("modalTitle").textContent = lucky.影片標題 || "未命名影片";
+  document.getElementById("modalMeta").textContent = `${lucky._cat || "影片"} · ${lucky.影片日期 || "日期未填"}`;
+
+  document.getElementById("modalBlackCover").classList.add("hidden");
+  const cover = document.getElementById("modalCover");
+  cover.classList.remove("hidden");
+  const ytId = getYoutubeId(lucky.網址);
+  cover.onerror = () => handleModalImgError(cover);
+  cover.src = ytId ? `https://img.youtube.com/vi/${ytId}/maxresdefault.jpg` : "";
+  if (!ytId) {
+    cover.classList.add("hidden");
+    document.getElementById("modalBlackCover").classList.remove("hidden");
+  }
+
+  document.getElementById("modalLink").href = lucky.網址;
+
+  const rerollBtn = document.getElementById("modalRerollBtn");
+  if (currentDrawPool.length <= 1) {
+    rerollBtn.disabled = true;
+    rerollBtn.title = "目前只有 1 部符合條件";
+    rerollBtn.innerHTML = `<i class="fa-solid fa-ban"></i> 僅 1 部符合`;
+  } else {
+    rerollBtn.disabled = false;
+    rerollBtn.title = "從同一份篩選結果再抽一部";
+    rerollBtn.innerHTML = `<i class="fa-solid fa-rotate"></i> 再抽一次`;
+  }
+
+  syncModalFavButton();
+  document.getElementById("modal").classList.add("show");
+}
+
+function drawRandomVideo() {
+  if (isDrawing) return;
+  if (currentDrawPool.length === 0) {
+    showToast("目前條件沒有可抽選的影片，請先調整篩選條件");
+    return;
+  }
+  isDrawing = true;
+  const btn = document.getElementById("drawBtn");
+  btn.disabled = true;
+  setTimeout(() => {
+    const lucky = currentDrawPool[Math.floor(Math.random() * currentDrawPool.length)];
+    openDrawModalWith(lucky);
+    isDrawing = false;
+    btn.disabled = currentDrawPool.length === 0;
+  }, 180);
+}
+
+function rerollRandomVideo() {
+  if (currentDrawPool.length <= 1) return;
+  const prevUid = lastDrawnVideo ? videoUid(lastDrawnVideo) : "";
+  const candidates = currentDrawPool.filter(v => videoUid(v) !== prevUid);
+  const pool = candidates.length > 0 ? candidates : currentDrawPool;
+  const lucky = pool[Math.floor(Math.random() * pool.length)];
+  openDrawModalWith(lucky);
+}
+
+function handleModalImgError(img) {
+  if (img.src.includes("maxresdefault")) img.src = img.src.replace("maxresdefault", "hqdefault");
+  else if (img.src.includes("hqdefault")) img.src = img.src.replace("hqdefault", "mqdefault");
+  else {
+    img.classList.add("hidden");
+    document.getElementById("modalBlackCover").classList.remove("hidden");
+  }
+}
+
+function closeModal() {
+  document.getElementById("modal").classList.remove("show");
+}
+
+/* ===== Favorites ===== */
+function saveFavorites() {
+  try { localStorage.setItem("dacon_v4_favs", JSON.stringify(favorites)); } catch (e) {}
+  document.getElementById("navFavBadge").textContent = favorites.length;
+}
+
+function findVideoByUid(uid) {
+  return allVideos.find(v => videoUid(v) === uid) || favorites.find(v => videoUid(v) === uid);
+}
+
+function syncFavoriteButtons(uid, isSaved) {
+  document.querySelectorAll(".fav-btn").forEach(btn => {
+    if (btn.dataset.uid === uid) {
+      btn.classList.toggle("saved", isSaved);
+      btn.innerHTML = `<i class="${isSaved ? "fa-solid" : "fa-regular"} fa-heart"></i><span>${isSaved ? "已收藏" : "收藏"}</span>`;
+    }
+  });
+}
+
+function toggleFavoriteByUid(uid) {
+  const idx = favorites.findIndex(f => videoUid(f) === uid);
+  let isSaved = false;
+  let titleText = "";
+  if (idx >= 0) {
+    titleText = favorites[idx].影片標題 || "";
+    favorites.splice(idx, 1);
+    isSaved = false;
+  } else {
+    const v = findVideoByUid(uid);
+    if (v) {
+      titleText = v.影片標題 || "";
+      favorites.unshift(v);
+      isSaved = true;
+    }
+  }
+  const shortTitle = titleText.length > 20 ? titleText.slice(0, 20) + "…" : titleText;
+  showToast(isSaved ? `♥ 已收藏「${shortTitle || "此影片"}」` : `已取消收藏「${shortTitle || "此影片"}」`);
+  saveFavorites();
+  syncFavoriteButtons(uid, isSaved);
+  if (document.getElementById("view-favorites").classList.contains("active")) renderFavorites();
+  if (currentModalVideo && videoUid(currentModalVideo) === uid) syncModalFavButton();
+}
+
+function toggleModalFavorite() {
+  if (!currentModalVideo) return;
+  toggleFavoriteByUid(videoUid(currentModalVideo));
+}
+
+function syncModalFavButton() {
+  if (!currentModalVideo) return;
+  const uid = videoUid(currentModalVideo);
+  const saved = favorites.some(f => videoUid(f) === uid);
+  const btn = document.getElementById("modalFavBtn");
+  btn.innerHTML = saved ? `<i class="fa-solid fa-heart" style="color:var(--red)"></i> 已收藏` : `<i class="fa-regular fa-heart"></i> 收藏`;
+}
+
+function clearFavorites() {
+  favorites = [];
+  saveFavorites();
+  renderFavorites();
+  renderVideos();
+  showToast("已清空收藏清單");
+}
+
+function renderFavorites() {
+  const grid = document.getElementById("favoritesGrid");
+  if (favorites.length === 0) {
+    grid.innerHTML = `<div class="state-box">
+      <span class="state-icon">💛</span>
+      <h3>尚未收藏任何影片</h3>
+      <p>在影片卡片或隨機抽籤視窗點擊愛心，即可把想看的影片收進這裡。</p>
+      <button class="btn-action btn-go" onclick="goView('home')">前往找片首頁</button>
+    </div>`;
+    return;
+  }
+  grid.innerHTML = favorites.map((v, i) => buildVideoCardHtml(v, i)).join("");
+}
+
+/* ===== Database Connection ===== */
+function setStatus(state, text) {
+  const pill = document.getElementById("statusPill");
+  pill.className = `status-pill ${state}`;
+  document.getElementById("statusText").textContent = text;
+}
+
+function openSettings() { document.getElementById("settingsModal").classList.add("show"); }
+function closeSettings() { document.getElementById("settingsModal").classList.remove("show"); }
+function openWelcome() {
+  document.getElementById("welcome").classList.remove("show");
+  document.getElementById("changelogModal").classList.add("show");
+}
+function nextWelcomeStep() {
+  document.getElementById("changelogModal").classList.remove("show");
+  document.getElementById("welcome").classList.add("show");
+}
+function closeWelcome() {
+  document.getElementById("changelogModal").classList.remove("show");
+  document.getElementById("welcome").classList.remove("show");
+}
+
+async function connectDatabase() {
+  const urlInput = document.getElementById("scriptUrlInput").value.trim();
+  const connectBtn = document.getElementById("connectBtn");
+  if (!urlInput) {
+    showToast("請先填入 Google Apps Script 網址");
+    return;
+  }
+
+  isLoadingDb = true;
+  dbErrorMsg = "";
+  setStatus("loading", "連線中...");
+  connectBtn.disabled = true;
+  connectBtn.textContent = "讀取中...";
+  renderVideos();
+
+  try {
+    const response = await fetch(urlInput);
+    if (!response.ok) throw new Error(`HTTP ${response.status}`);
+    const result = await response.json();
+
+    const SIDE_ONLY = /音樂|\bEP\b|敲碗/i;
+    const originalCategories = Object.fromEntries(
+      Object.entries(result.categories || {}).filter(([k]) => !SIDE_ONLY.test(k))
+    );
+
+    const pool = [];
+    const guestCounts = new Map(); // lowercase key -> { name, count }
+    let foundGuestCol = false;
+
+    Object.keys(originalCategories).forEach(cat => {
+      (originalCategories[cat] || []).forEach(item => {
+        const tagged = { ...item, _cat: cat };
+        pool.push(tagged);
+        const itemGuests = extractGuests(item);
+        if (itemGuests.length > 0) {
+          foundGuestCol = true;
+          itemGuests.forEach(g => {
+            const k = g.toLowerCase();
+            const cur = guestCounts.get(k);
+            if (cur) cur.count += 1;
+            else guestCounts.set(k, { name: g, count: 1 });
+          });
+        }
+      });
+    });
+
+    allVideos = pool;
+    rawDatabase = { "全部影片": pool, ...originalCategories };
+    hasGuestField = foundGuestCol;
+    availableGuests = Array.from(guestCounts.values())
+      .sort((a, b) => b.count - a.count || a.name.localeCompare(b.name, "zh-Hant"));
+
+    let maxDate = "";
+    let maxDateKey = 0;
+    pool.forEach(v => {
+      const dp = parseDateParts(v.影片日期);
+      if (dp.status === "valid" && dp.key > maxDateKey) {
+        maxDateKey = dp.key;
+        maxDate = String(v.影片日期).trim();
+      }
+    });
+    videoMaxDate = maxDate;
+    if (!boardDateLoaded) document.getElementById("latestDate").textContent = maxDate || "無紀錄";
+
+    if (Array.isArray(result.calendar) && result.calendar.length > 0) {
+      const hasV4Fields = result.calendar.some(e => e.購票連結 || e.演出地點 || e.售票狀態);
+      if (hasV4Fields || !calendarFromSheet) renderCalendar(result.calendar);
+    }
+    if (!musicFromSheet && Array.isArray(result.music) && result.music.length) {
+      musicRows = result.music.map(m => ({ n: "", ep: m.ep, name: m.title, sp: m.spotifyUrl, ym: m.ytMusicUrl, ly: m.lyrics }));
+      renderMusic();
+    }
+    if (typeof result.bowlCount === "number" && !bowlSending && !bowlPending) {
+      bowlTotal = result.bowlCount;
+      showBowl();
+renderBowlQuoteMeta();
+    }
+
+    isLoadingDb = false;
+    setStatus("ok", `已連線 · ${pool.length} 部`);
+    renderGuestChips();
+    renderTabs();
+    renderVideos();
+    closeSettings();
+  } catch (err) {
+    isLoadingDb = false;
+    dbErrorMsg = "無法取得資料庫內容，請確認 Apps Script 網址與存取權限是否已設為「所有人」。";
+    setStatus("err", "連線失敗");
+    renderVideos();
+    showToast("資料庫連線失敗，請檢查設定");
+  } finally {
+    connectBtn.disabled = false;
+    connectBtn.textContent = "重新連線";
+  }
+}
+
+/* ===== Calendar (Reads Direct Sheet '達康演出行事曆': Update=false, Title, Start, Description, Location) ===== */
+const OPENTIX_VERIFIED_SHOWS = [
+  {
+    演出時間: "2026/12/12 (六) 14:30",
+    公告事件: "Manzai In Taiwan 2026 - 漫才特別寄席（午場）",
+    演出地點: "中影八德大樓演講廳（臺北市中山區八德路二段260號3樓）",
+    購票連結: "https://www.opentix.life/event/2122611743645437953",
+    售票狀態: "完售"
+  },
+  {
+    演出時間: "2026/12/12 (六) 19:30",
+    公告事件: "Manzai In Taiwan 2026 - 漫才特別寄席（晚場）",
+    演出地點: "中影八德大樓演講廳（臺北市中山區八德路二段260號3樓）",
+    購票連結: "https://www.opentix.life/event/2122611743645437953",
+    售票狀態: "完售"
+  },
+  {
+    演出時間: "2026/12/25 (五) 19:30",
+    公告事件: "達康.come演唱會《馬鹿と野郎》",
+    演出地點: "Zepp New Taipei（新北市新莊區新北大道四段3號8樓）",
+    購票連結: "https://www.opentix.life/event/2119686746614915073",
+    售票狀態: "完售"
+  },
+  {
+    演出時間: "2026/12/26 (六) 14:30",
+    公告事件: "達康.come演唱會《馬鹿と野郎》",
+    演出地點: "Zepp New Taipei（新北市新莊區新北大道四段3號8樓）",
+    購票連結: "https://www.opentix.life/event/2119686746614915073",
+    售票狀態: "完售"
+  },
+  {
+    演出時間: "2026/12/26 (六) 19:30",
+    公告事件: "達康.come演唱會《馬鹿と野郎》",
+    演出地點: "Zepp New Taipei（新北市新莊區新北大道四段3號8樓）",
+    購票連結: "https://www.opentix.life/event/2119686746614915073",
+    售票狀態: "完售"
+  }
+];
+let calendarFromSheet = false;
+let calendarRows = [...OPENTIX_VERIFIED_SHOWS];
+
+function normalizeCalStatus(rawStatus, textBlob, hasUrl) {
+  const st = String(rawStatus || "").trim();
+  const blob = `${st} ${textBlob || ""}`;
+  if (/未完售|熱賣|開賣|售票中|尚有|可購/i.test(blob)) return "未完售";
+  if (/完售|售罄|已滿|額滿|剩[:：]?\s*0|無可售/i.test(blob)) return "完售";
+  if (hasUrl) return "未完售";
+  return "";
+}
+
+function unwrapGoogleUrl(u) {
+  try {
+    const urlObj = new URL(u);
+    if (urlObj.hostname.includes("google.com") && urlObj.pathname === "/url") {
+      const q = urlObj.searchParams.get("q") || urlObj.searchParams.get("url");
+      if (q && /^https?:\/\//i.test(q)) return q;
+    }
+  } catch (e) {}
+  return u;
+}
+
+function extractTicketUrl(text) {
+  const raw = String(text || "");
+  const urls = [];
+  const hrefRe = /href=["']([^"']+)["']/gi;
+  let m;
+  while ((m = hrefRe.exec(raw)) !== null) {
+    if (/^https?:\/\//i.test(m[1])) urls.push(unwrapGoogleUrl(m[1]));
+  }
+  const plainRe = /https?:\/\/[^\s"'<>]+/gi;
+  while ((m = plainRe.exec(raw)) !== null) {
+    urls.push(unwrapGoogleUrl(m[0]));
+  }
+  if (urls.length === 0) return "";
+  return urls.find(u => /opentix\.life/i.test(u)) || urls[0];
+}
+
+function isCheckedCell(c) {
+  if (!c) return false;
+  if (c.v === true) return true;
+  const s = String(c.v ?? c.f ?? "").trim().toLowerCase();
+  return s === "true" || s === "✓" || s === "是";
+}
+
+function renderCalendar(calendarData) {
+  if (Array.isArray(calendarData) && calendarData.length > 0) {
+    const isCoveredByVerified = item => {
+      const t = String(item.公告事件 || item.Title || "").trim();
+      return /Manzai In Taiwan 2026|馬鹿と野郎/i.test(t);
+    };
+    const extra = calendarData.filter(item => !isCoveredByVerified(item));
+    calendarRows = [...OPENTIX_VERIFIED_SHOWS, ...extra];
+  }
+  const list = calendarRows;
+  const c = document.getElementById("calendarContainer");
+  const badge = document.getElementById("navCalBadge");
+  const track = document.getElementById("marqueeTrack");
+
+  if (!list || list.length === 0) {
+    badge.classList.add("hidden");
+    if (track) track.innerHTML = `<span class="marquee-item">🌙 目前尚無最新公告事件，達康休息中。</span><span class="marquee-item" aria-hidden="true">🌙 目前尚無最新公告事件，達康休息中。</span>`;
+    c.innerHTML = `<div class="state-box" style="grid-column:1/-1"><span class="state-icon">🌙</span><h3>目前尚無公告事件</h3><p>達康休息中，有新演出資訊時會同步於此。</p></div>`;
+    return;
+  }
+
+  badge.textContent = list.length;
+  badge.classList.remove("hidden");
+
+  const normalized = list.map(e => {
+    const date = e.演出時間 || e.Start || e.日期 || e.date || "";
+    const title = e.公告事件 || e.Title || e.演出 || e.名稱 || e.活動 || e.title || "";
+    const venue = e.演出地點 || e.Location || e.地點 || e.場館 || e.場地 || e.venue || "";
+    const rawDesc = e.購票連結 || e.Description || "";
+    const ticketUrl = isValidWatchUrl(rawDesc) ? rawDesc.trim() : extractTicketUrl(rawDesc);
+    const statusText = `${e.售票狀態 || e.狀態 || e.票況 || e.是否完售 || ""} ${rawDesc}`;
+    const status = normalizeCalStatus(statusText, title, !!ticketUrl);
+    return { date, title, venue, ticketUrl, status };
+  });
+
+  if (track) {
+    const itemsHtml = normalized.map(e => {
+      const stTag = e.status
+        ? `<span class="ticket-badge ${e.status === "完售" ? "sold" : "avail"}">${e.status}</span>`
+        : "";
+      const locTxt = e.venue ? `<span>📍 ${esc(e.venue)}</span>` : "";
+      return `<span class="marquee-item">${stTag}<b>${esc(e.date)}</b><span>${esc(e.title)}</span>${locTxt}</span>`;
+    }).join("");
+    track.innerHTML = itemsHtml + itemsHtml.replace(/<span class="marquee-item">/g, '<span class="marquee-item" aria-hidden="true">');
+  }
+
+  c.innerHTML = normalized.map(e => {
+    const statusBadge = e.status
+      ? `<span class="ticket-badge ${e.status === "完售" ? "sold" : "avail"}">${e.status}</span>`
+      : "";
+    const venueHtml = e.venue
+      ? `<div class="cal-venue"><i class="fa-solid fa-location-dot"></i><span>${esc(e.venue)}</span></div>`
+      : "";
+    const btnHtml = (e.status === "未完售" && e.ticketUrl)
+      ? `<div class="cal-foot"><a class="cal-ticket-btn" href="${esc(e.ticketUrl)}" target="_blank" rel="noopener"><i class="fa-solid fa-ticket"></i>前往購票網站</a></div>`
+      : "";
+    return `<article class="cal-card">
+      <div class="cal-card-top">
+        <div class="cal-date"><i class="fa-regular fa-clock"></i>${esc(e.date)}</div>
+        ${statusBadge}
+      </div>
+      <h4>${esc(e.title)}</h4>
+      ${venueHtml}
+      ${btnHtml}
+    </article>`;
+  }).join("");
+}
+
+async function loadCalendarSheet() {
+  try {
+    const t = await gviz("達康演出行事曆", true);
+    let heads = (t.cols || []).map(c => String(c.label || "").trim());
+    let rows = t.rows || [];
+    if (!heads.some(h => /^title$|^start$|^description$|^location$|^update$/i.test(h))) {
+      const hr = rows.findIndex(r => (r.c || []).some(c => c && /^title$|^start$|^description$|^location$|^update$/i.test(String(c.v || "").trim())));
+      if (hr >= 0) {
+        heads = (t.cols || []).map((_, i) => cell(rows[hr], i));
+        rows = rows.slice(hr + 1);
+      }
+    }
+    const findCol = (re, fallback) => {
+      const idx = heads.findIndex(h => re.test(h));
+      return idx >= 0 ? idx : fallback;
+    };
+    const iDelete = findCol(/^delete$/i, 0);
+    const iUpdate = findCol(/^update$/i, 1);
+    const iTitle  = findCol(/^title$/i, 2);
+    const iStart  = findCol(/^start$/i, 3);
+    const iTime   = findCol(/^start\s*time$/i, 5);
+    const iDesc   = findCol(/^description$/i, 12);
+    const iLoc    = findCol(/^location$/i, 13);
+
+    const parsed = rows.filter(r => {
+      const cells = r.c || [];
+      if (isCheckedCell(cells[iDelete])) return false;
+      if (isCheckedCell(cells[iUpdate])) return false; // 只顯示 Update 沒被勾選的
+      const title = cell(r, iTitle);
+      return Boolean(title);
+    }).map(r => {
+      const cells = r.c || [];
+      const startDate = cells[iStart] ? (cells[iStart].f || cell(r, iStart)) : "";
+      const startTime = (iTime >= 0 && cells[iTime]) ? (cells[iTime].f || cell(r, iTime)) : "";
+      const fullStart = startTime ? `${startDate} ${startTime}`.trim() : startDate;
+      const desc = cell(r, iDesc);
+      return {
+        演出時間: fullStart,
+        公告事件: cell(r, iTitle),
+        演出地點: cell(r, iLoc),
+        Description: desc,
+        購票連結: extractTicketUrl(desc)
+      };
+    });
+
+    const hasV4FromApi = Array.isArray(calendarRows) && calendarRows.some(e => e.購票連結 || e.演出地點 || e.售票狀態);
+    if (!hasV4FromApi) {
+      calendarFromSheet = true;
+      renderCalendar(parsed);
+    }
+  } catch (e) {}
+}
+
+/* ===== Music EP & Lyrics ===== */
+const SHEET_ID = "1Va3cEGJC4aDSO8acVAa8DY3MUm9d6p8HwjadrZqmQz4";
+const GID_MUSIC = "687732975";
+const GID_BOWL = "1959071717";
+
+let musicFromSheet = false, musicLoadFailed = false;
+let musicRows = [
+  { ep:"明天初老的我不在你眼裡", n:"1", name:"我不在你的眼裡", sp:"https://open.spotify.com/track/4AzaUgknxoLsSNnRIH5e8s", ym:"https://music.youtube.com/watch?v=_bkDp_MpxH0", ly:"" },
+  { ep:"明天初老的我不在你眼裡", n:"1", name:"初老的證明題", sp:"https://open.spotify.com/track/0IvOA05IMFQNmcHhlPwgio", ym:"https://music.youtube.com/watch?v=TSTcBNIT6Xk", ly:"" },
+  { ep:"明天初老的我不在你眼裡", n:"1", name:"明天我會是更好的人嗎", sp:"https://open.spotify.com/track/4y6O0lAdRBiqulTumnftKt", ym:"https://music.youtube.com/watch?v=iBgcf_xhIzc", ly:"" },
+  { ep:"Baby先生全壘打", n:"2", name:"我只會打全壘打", sp:"https://open.spotify.com/track/4NxNwBnJqh7yJEXhFQeTjO", ym:"https://music.youtube.com/watch?v=M7FR7yfMhSk", ly:"" },
+  { ep:"Baby先生全壘打", n:"2", name:"不放棄先生", sp:"https://open.spotify.com/track/1egyUXz4dlEiwDhwhScEOY", ym:"https://music.youtube.com/watch?v=BnSUQPrwtr0", ly:"" },
+  { ep:"Baby先生全壘打", n:"2", name:"Dirty Baby", sp:"https://open.spotify.com/track/02WL3xETLmvrfs3QavZapd", ym:"https://music.youtube.com/watch?v=32_ugtwLuHI", ly:"" },
+  { ep:"countinue", n:"3", name:"countinue", sp:"", ym:"", ly:"" }
+];
+
+function gviz(gid, byName) {
+  return new Promise((resolve, reject) => {
+    const cb = "gv" + Math.abs([...String(gid)].reduce((h, c) => (h * 31 + c.charCodeAt(0)) | 0, 7)) + "_" + Date.now();
+    const sc = document.createElement("script");
+    const done = () => { delete window[cb]; sc.remove(); };
+    window[cb] = r => { done(); (r && r.status === "ok") ? resolve(r.table) : reject(new Error("sheet error")); };
+    sc.onerror = () => { done(); reject(new Error("load fail")); };
+    const qParam = gid === "" ? "" : (byName ? "sheet=" + encodeURIComponent(gid) + "&" : "gid=" + gid + "&");
+    sc.src = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?${qParam}tqx=responseHandler:${cb}`;
+    document.head.appendChild(sc);
+    setTimeout(() => { if (window[cb]) { done(); reject(new Error("timeout")); } }, 10000);
+  });
+}
+const cell = (r, i) => { const c = r.c && r.c[i]; return c && c.v != null ? String(c.v).trim() : ""; };
+
+async function loadMusicSheet() {
+  try {
+    const t = await gviz(GID_MUSIC);
+    let heads = t.cols.map(c => String(c.label || "").trim());
+    let rows = t.rows;
+    if (!heads.some(h => h.includes("曲名"))) {
+      const hr = rows.findIndex(r => t.cols.some((_, i) => cell(r, i).includes("曲名")));
+      if (hr >= 0) { heads = t.cols.map((_, i) => cell(rows[hr], i)); rows = rows.slice(hr + 1); }
+    }
+    const find = fn => heads.findIndex(h => fn(h.toLowerCase()));
+    const iN = find(h => h === "ep"), iEp = find(h => h.includes("ep名")), iName = find(h => h.includes("曲名")),
+          iSp = find(h => h.includes("spotify")), iYm = find(h => h.includes("youtube")), iLy = find(h => h.includes("歌詞"));
+    if (iName < 0) throw new Error("missing title col");
+    const list = rows.map(r => ({
+      n: iN >= 0 ? cell(r, iN) : "", ep: iEp >= 0 ? cell(r, iEp) : "", name: cell(r, iName),
+      sp: iSp >= 0 ? cell(r, iSp) : "", ym: iYm >= 0 ? cell(r, iYm) : "", ly: iLy >= 0 ? cell(r, iLy) : ""
+    })).filter(x => x.name);
+    if (list.length) { musicRows = list; musicFromSheet = true; musicLoadFailed = false; renderMusic(); }
+  } catch (e) { musicLoadFailed = true; }
+}
+
+function renderMusic() {
+  document.getElementById("musicList").innerHTML = musicRows.map((t, i) => {
+    const idx = musicRows.filter(x => x.ep === t.ep).indexOf(t) + 1;
+    return `<article class="ep-card">
+      <div class="ep-lab">${t.n ? "EP" + esc(t.n) + " · " : ""}${esc(t.ep)}</div>
+      <h4>${idx}. ${esc(t.name)}</h4>
+      <div class="ep-links">
+        <a class="pill sp ${t.sp ? "" : "off"}" href="${esc(t.sp || "#")}" target="_blank" rel="noopener"><i class="fa-brands fa-spotify"></i>Spotify</a>
+        <a class="pill ym ${t.ym ? "" : "off"}" href="${esc(t.ym || "#")}" target="_blank" rel="noopener"><i class="fa-brands fa-youtube"></i>Music</a>
+        <button class="pill ly" onclick="openLyrics(${i})"><i class="fa-solid fa-align-left"></i>歌詞</button>
+      </div>
+    </article>`;
+  }).join("");
+}
+
+function openLyrics(i) {
+  const t = musicRows[i];
+  if (!t) return;
+  document.getElementById("lvEp").textContent = (t.n ? "EP" + t.n + " · " : "") + t.ep;
+  document.getElementById("lvTitle").textContent = t.name;
+  document.getElementById("lvLinks").innerHTML =
+    (t.sp ? `<a class="pill sp" href="${esc(t.sp)}" target="_blank" rel="noopener"><i class="fa-brands fa-spotify"></i>Spotify</a>` : "") +
+    (t.ym ? `<a class="pill ym" href="${esc(t.ym)}" target="_blank" rel="noopener"><i class="fa-brands fa-youtube"></i>Music</a>` : "");
+  const box = document.getElementById("lvText");
+  const ly = (t.ly || "").trim();
+  box.classList.toggle("none", !ly);
+  box.textContent = ly ? (ly.includes("\n") ? ly : ly.replace(/\s{2,}/g, "\n")) : (musicLoadFailed ? "歌詞讀取失敗，請重新整理頁面再試一次" : "歌詞還沒補上，歡迎到共享資料庫補充～");
+  const v = document.getElementById("lyricsView");
+  v.scrollTop = 0;
+  v.classList.add("show");
+  v.setAttribute("aria-hidden", "false");
+  history.pushState({ ly: 1 }, "");
+}
+function hideLyrics() {
+  document.getElementById("lyricsView").classList.remove("show");
+  document.getElementById("lyricsView").setAttribute("aria-hidden", "true");
+}
+function closeLyrics() { if (history.state && history.state.ly) history.back(); else hideLyrics(); }
+window.addEventListener("popstate", hideLyrics);
+
+/* ===== First Sheet Latest Date (Row with "必思", First Column) ===== */
+let boardDateLoaded = false, videoMaxDate = "";
+function parseAnyDate(x) {
+  if (x instanceof Date) return isNaN(x) ? null : x;
+  const s = String(x == null ? "" : x).trim();
+  const gvMatch = s.match(/^Date\((\d{4}),\s*(\d{1,2}),\s*(\d{1,2})/i);
+  if (gvMatch) {
+    const y = +gvMatch[1], mo = +gvMatch[2] + 1, d = +gvMatch[3];
+    return (y >= 2000 && y <= 2100 && mo >= 1 && mo <= 12 && d >= 1 && d <= 31) ? new Date(y, mo - 1, d) : null;
+  }
+  const m = s.match(/(\d{4})[\/\-.年]\s*(\d{1,2})[\/\-.月]\s*(\d{1,2})/);
+  if (!m) return null;
+  const y = +m[1], mo = +m[2], d = +m[3];
+  return (y >= 2000 && y <= 2100 && mo >= 1 && mo <= 12 && d >= 1 && d <= 31) ? new Date(y, mo - 1, d) : null;
+}
+function cellDate(c) {
+  if (!c) return null;
+  return parseAnyDate(c.v) || parseAnyDate(c.f);
+}
+function findBisiDateInTable(t) {
+  let best = null;
+  const take = d => { if (d && (!best || d > best)) best = d; };
+  const rows = (t && t.rows) || [];
+  for (const r of rows) {
+    const cells = r.c || [];
+    const hasBisi = cells.some(c => c && (String(c.v ?? "") + String(c.f ?? "")).includes("必思"));
+    if (hasBisi && cells[0]) {
+      take(cellDate(cells[0]));
+    }
+  }
+  if (!best && t && t.cols && t.cols.some(c => String(c.label || "").includes("必思")) && t.cols[0]) {
+    take(parseAnyDate(t.cols[0].label));
+  }
+  return best;
+}
+
+async function loadBoardDate() {
+  let best = null;
+  try {
+    best = findBisiDateInTable(await gviz(""));
+  } catch (e) {}
+  if (!best) {
+    try {
+      best = findBisiDateInTable(await gviz("留言板", true));
+    } catch (e) {}
+  }
+  if (best) {
+    const pad = n => String(n).padStart(2, "0");
+    document.getElementById("latestDate").textContent = `${best.getFullYear()}/${pad(best.getMonth() + 1)}/${pad(best.getDate())}`;
+    boardDateLoaded = true;
+  } else {
+    document.getElementById("latestDate").textContent = videoMaxDate || "無紀錄";
+  }
+}
+
+/* ===== Bowl Counter ===== */
+let bowlTotal = 329, bowlPending = 0, bowlInflight = 0, bowlSending = false;
+const getBowlApi = () => document.getElementById("scriptUrlInput").value.trim();
+const showBowl = () => {
+  const val = bowlTotal + bowlInflight + bowlPending;
+  document.getElementById("bowlCount").textContent = val;
+};
+
+
+async function loadBowl() {
+  if (bowlSending || bowlPending > 0) return;
+  try {
+    const t = await gviz(GID_BOWL);
+    let v = NaN;
+    for (const r of t.rows) {
+      const x = parseInt(cell(r, 0).replace(/[^\d]/g, ""), 10);
+      if (!isNaN(x)) { v = x; break; }
+    }
+    if (isNaN(v) && t.cols[0]) v = parseInt(String(t.cols[0].label || "").replace(/[^\d]/g, ""), 10);
+    if (!isNaN(v) && !bowlSending && bowlPending === 0) bowlTotal = v;
+  } catch (e) {}
+  showBowl();
+}
+
+async function sendBowl() {
+  if (bowlSending) return;
+  bowlSending = true;
+  while (bowlPending > 0) {
+    bowlPending--;
+    bowlInflight = 1;
+    try {
+      const res = await fetch(getBowlApi(), { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: "bowl" });
+      const j = await res.json();
+      if (j && typeof j.bowlCount === "number") bowlTotal = j.bowlCount; else bowlTotal += 1;
+    } catch (e) {
+      bowlTotal += 1;
+    }
+    bowlInflight = 0;
+    showBowl();
+  }
+  bowlSending = false;
+  setTimeout(loadBowl, 1500);
+}
+
+const BOWL_DEFAULT_QUOTES = [
+  "當你吃完一個便當，你最愛的就不會是便當--而是甜點吧。那當你吃完甜點，你最愛的就不會是甜點了嘛--是女人嘛。",
+  "我也是挺欣賞你的。",
+  "我以前是游泳隊的。",
+  "還是說...你想睡我啊?",
+  "不要笑，他是我搭檔。",
+  "你這個賤奴，跪下!",
+  "皮薄!餡多!滋味好!",
+  "穿這樣子有夠像斷背山的啦!",
+  "什麼靈魂，沒有這種東西好不好。",
+  "搭檔這種事情是什麼?一輩子的事嘛。",
+  "我的球打在對方身上，他會像火一樣燒起來啊。(慾火，沒有錯)",
+  "我以前跟我同學說，我一場最多丟出5顆(躲避曲球)，因為對手腕負荷太大了。",
+  "這個乖乖丟出去，就一點都不乖嘍。",
+  "欸，我超好吃好不好?",
+  "不好意思，你真的提我那句詞好不好?",
+  "不要只會愛愛不懂愛啊。",
+  "你的冷漠和溺愛，是我們老師和學生的苦難啊。",
+  "我跑起來很酷喔。",
+  "藍莓酥!!",
+  "因為害怕再淋濕一次，就可以不洗頭嗎。",
+  "因為害怕再受傷一次，就可以不去愛嗎。",
+  "殺人放",
+  "誰ㄆㄧㄚˊ嘴了",
+  "一條船要載羊跟狼",
+  "我不喜歡我前面有車！",
+  "本人發言不代表本台立場",
+  "才不是才不對才不是這樣勒菩提薩摩訶",
+  "你的愛我丟在大安森林的垃圾桶",
+  "派大星",
+  "你從海底來，我走進愛裡",
+  "翻上天庭的溫床，落入煉獄的毒湯",
+  "裝傻本無相，吐槽都一樣",
+  "燕餃魚餃我的腳",
+  "是因為我是受嗎",
+  "陳彥達給我錢",
+  "爆笑陳彥達",
+  "苦嗚嗚、摳摳摳摳都摳不出來",
+  "不可以在不是笑點的地方笑出來",
+  "達康.come漫才屋 笑口常開好運來 笑屁笑啊",
+  "你是被摀住嘴的零欸",
+  "一號表情",
+  "零號表情",
+  "十塊錢很多",
+  "好深好深的夜總會裡",
+  "訓導主任",
+  "給我錢~給我錢~",
+  "把拔，幫我說好話",
+  "就說這是是一首趕人，趕人的歌~",
+  "尿好急喔，尿好急喔",
+  "我好像在牽一隻狗",
+  "你有罪、你有罪，你快給我懺悔",
+  "剛剛說比我高的觀眾站起來",
+  "我都沒有吐槽到！",
+  "0050丟攏吼去",
+  "你們要調情去後面",
+  "那就許願吧~許願吧",
+  "好事多牛肉",
+  "贏的是裝傻還是吐槽",
+  "Y阿，UBCY",
+  "我們不用說話來說話",
+  "你現在超麻煩的",
+  "蕭靖蓉！蕭靖蓉！",
+  "恭迎何爸何媽上桌用膳~",
+  "波~塞~頓~",
+  "豬油粕仔好吃",
+  "那就投~胎~吧~",
+  "何瑞康演長條狀的食物都長一樣",
+  "掉在地上的冰淇淋"
+];
+
+let userBowlQuotes = [];
+try {
+  userBowlQuotes = JSON.parse(localStorage.getItem("dacon_v4_bowl_quotes") || "[]");
+  if (!Array.isArray(userBowlQuotes)) userBowlQuotes = [];
+} catch (e) { userBowlQuotes = []; }
+
+function getAllBowlQuotes() {
+  return [...BOWL_DEFAULT_QUOTES, ...userBowlQuotes];
+}
+
+function renderBowlQuoteMeta() {
+  const el = document.getElementById("bowlQuoteMeta");
+  if (!el) return;
+  const total = getAllBowlQuotes().length;
+  const chips = userBowlQuotes.map((q, idx) =>
+    `<span class="bowl-user-chip">${esc(q)}<button onclick="removeUserBowlQuote(${idx})" aria-label="移除投稿">×</button></span>`
+  ).join("");
+  el.innerHTML = `<span>目前語錄池共 ${total} 句${userBowlQuotes.length ? `（含你投稿的 ${userBowlQuotes.length} 句）` : ""}</span>${chips}`;
+}
+
+function spawnFloatingQuote(customText) {
+  const pool = getAllBowlQuotes();
+  const text = customText || pool[Math.floor(Math.random() * pool.length)];
+  if (!text) return;
+  const el = document.createElement("div");
+  el.className = "bowl-float-quote";
+  const dx = Math.round((Math.random() - 0.5) * 180);
+  el.style.setProperty("--dx", `${dx}px`);
+  el.textContent = text;
+  document.body.appendChild(el);
+  el.addEventListener("animationend", () => el.remove(), { once: true });
+}
+
+function submitBowlQuote() {
+  const input = document.getElementById("bowlQuoteInput");
+  const val = (input.value || "").trim();
+  if (!val) {
+    showToast("請先輸入要投稿的文句");
+    input.focus();
+    return;
+  }
+  if (!getAllBowlQuotes().includes(val)) {
+    userBowlQuotes.push(val);
+    try { localStorage.setItem("dacon_v4_bowl_quotes", JSON.stringify(userBowlQuotes)); } catch (e) {}
+  }
+  input.value = "";
+  renderBowlQuoteMeta();
+  spawnFloatingQuote(val);
+  showToast("已投稿並加入敲碗語錄池！");
+}
+
+function removeUserBowlQuote(idx) {
+  userBowlQuotes.splice(idx, 1);
+  try { localStorage.setItem("dacon_v4_bowl_quotes", JSON.stringify(userBowlQuotes)); } catch (e) {}
+  renderBowlQuoteMeta();
+}
+
+document.getElementById("bowlQuoteInput").addEventListener("keydown", e => {
+  if (e.key === "Enter") { e.preventDefault(); submitBowlQuote(); }
+});
+
+function bonk() {
+  bowlPending++;
+  showBowl();
+  const b = document.getElementById("bowlBtn");
+  b.classList.remove("hit");
+  void b.offsetWidth;
+  b.classList.add("hit");
+  spawnFloatingQuote();
+  sendBowl();
+}
+
+/* ===== Keyboard Shortcuts ===== */
+document.addEventListener("keydown", e => {
+  if (e.key === "/" && document.activeElement.tagName !== "INPUT" && document.activeElement.tagName !== "TEXTAREA") {
+    e.preventDefault();
+    goView("home");
+    document.getElementById("searchInput").focus();
+  } else if (e.key === "Escape") {
+    closeModal();
+    closeSettings();
+    if (document.getElementById("changelogModal").classList.contains("show")) {
+      nextWelcomeStep();
+    } else {
+      closeWelcome();
+    }
+    toggleDrawer(false);
+    if (document.getElementById("lyricsView").classList.contains("show")) closeLyrics();
+  }
+});
+
+/* ===== Theme (Light Default + Dark Toggle) ===== */
+function applyTheme(theme) {
+  const isDark = theme === "dark";
+  document.documentElement.setAttribute("data-theme", isDark ? "dark" : "light");
+  const btn = document.getElementById("themeToggleBtn");
+  if (btn) {
+    btn.innerHTML = isDark ? '<i class="fa-regular fa-sun"></i>' : '<i class="fa-regular fa-moon"></i>';
+  }
+  try { localStorage.setItem("dacon_v4_theme", isDark ? "dark" : "light"); } catch (e) {}
+}
+function toggleTheme() {
+  const cur = document.documentElement.getAttribute("data-theme") === "dark" ? "dark" : "light";
+  applyTheme(cur === "dark" ? "light" : "dark");
+}
+(function initTheme() {
+  let saved = "light";
+  try { saved = localStorage.getItem("dacon_v4_theme") || "light"; } catch (e) {}
+  applyTheme(saved);
+})();
+
+/* ===== Init ===== */
+saveFavorites();
+renderMusic();
+showBowl();
+loadBowl();
+renderCalendar(OPENTIX_VERIFIED_SHOWS);
+loadCalendarSheet();
+loadMusicSheet();
+loadBoardDate();
+setView(location.hash.slice(1) || "home");
+setInterval(() => { if (!document.hidden) loadBowl(); }, 20000);
+document.addEventListener("DOMContentLoaded", connectDatabase);
+</script>
+</body>
+</html>
