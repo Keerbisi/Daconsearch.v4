@@ -3,8 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<link rel="icon" href="https://imagedelivery.net/2ZL3d_G6ngzAGm3bokMO6A/c433ad0e-b967-49dd-df01-a73622a79500/public">
-<title>達康找片｜搜尋與互動平台</title>
+<title>達康找片| 影片搜尋器</title>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
 <style>
@@ -346,7 +345,7 @@ main{
 }
 
 /* View switching */
-.view-pane{display:none;animation:fadeUp .3s var(--ease) both}
+.view-pane{display:none}
 .view-pane.active{display:block}
 @keyframes fadeUp{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 
@@ -1053,9 +1052,8 @@ main{
   display:grid;
   grid-template-columns:repeat(auto-fill,minmax(272px,1fr));
   gap:20px;
-  transition:opacity .16s ease,transform .16s ease;
+  contain:layout style;
 }
-.video-grid.leaving{opacity:0;transform:translateY(6px)}
 
 .card{
   position:relative;
@@ -1065,9 +1063,9 @@ main{
   border:1px solid var(--line);
   border-radius:var(--radius-lg);
   overflow:hidden;
-  transition:transform .28s var(--ease),border-color .28s,box-shadow .28s;
-  animation:cardIn .42s var(--ease) both;
-  animation-delay:calc(min(var(--i),12)*35ms);
+  transition:transform .18s var(--ease),border-color .18s,box-shadow .18s;
+  content-visibility:auto;
+  contain-intrinsic-size:280px;
 }
 @keyframes cardIn{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
 .card:hover{
@@ -1197,6 +1195,13 @@ main{
   overflow:hidden;
   text-overflow:ellipsis;
   white-space:nowrap;
+}
+
+
+.load-more-wrap{
+  grid-column:1/-1;
+  text-align:center;
+  padding:14px 0 6px;
 }
 
 /* ===== Empty / Error / Loading States ===== */
@@ -1396,6 +1401,256 @@ main{
 }
 .bowl-user-chip button{color:var(--mute);font-size:.7rem;padding:0 2px}
 .bowl-user-chip button:hover{color:var(--red)}
+
+/* ===== Support Freebies View ===== */
+.support-toolbar{
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  margin-bottom:20px;
+  padding:14px 18px;
+  background:var(--panel);
+  border:1px solid var(--line);
+  border-radius:var(--radius-md);
+}
+.support-select-wrap{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  flex:1;
+  min-width:240px;
+}
+.support-select-wrap label{
+  font-size:.84rem;
+  font-weight:700;
+  color:var(--ink);
+  white-space:nowrap;
+}
+.support-select-wrap select{
+  flex:1;
+  max-width:440px;
+  background:var(--bg-elev);
+  border:1px solid var(--line-strong);
+  border-radius:12px;
+  padding:9px 14px;
+  font-size:.88rem;
+  font-weight:600;
+  color:var(--ink);
+  outline:0;
+  cursor:pointer;
+}
+.support-select-wrap select:focus{border-color:var(--blue)}
+.support-count{
+  font-size:.82rem;
+  font-weight:600;
+  color:var(--mute);
+}
+.support-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(280px,1fr));
+  gap:16px;
+}
+.support-card{
+  background:var(--bg-elev);
+  border:1px solid var(--line);
+  border-radius:var(--radius-md);
+  padding:14px;
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+  box-shadow:var(--shadow-card);
+  transition:transform .22s var(--ease),box-shadow .22s var(--ease);
+}
+.support-thumb{
+  position:relative;
+  width:100%;
+  aspect-ratio:4/3;
+  border-radius:12px;
+  overflow:hidden;
+  background:linear-gradient(135deg,var(--panel) 0%,var(--panel2) 100%);
+  border:1px solid var(--line);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+.support-thumb img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  display:block;
+}
+.support-thumb-fallback{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:6px;
+  padding:14px;
+  text-align:center;
+  color:var(--mute);
+}
+.support-thumb-fallback i{
+  font-size:1.65rem;
+  color:var(--red);
+  opacity:.82;
+}
+.support-thumb-fallback span{
+  font-size:.76rem;
+  font-weight:700;
+  letter-spacing:.02em;
+}
+.support-card:hover{
+  transform:translateY(-2px);
+  box-shadow:var(--shadow-hover);
+}
+.support-event-tag{
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  align-self:flex-start;
+  padding:4px 10px;
+  border-radius:999px;
+  background:var(--panel2);
+  color:var(--ink);
+  font-size:.74rem;
+  font-weight:700;
+}
+.support-event-tag i{color:var(--red)}
+.support-title{
+  margin:0;
+  font-size:1.05rem;
+  font-weight:800;
+  color:var(--ink);
+  line-height:1.4;
+}
+.support-author{
+  font-size:.84rem;
+  color:var(--mute);
+  display:flex;
+  align-items:center;
+  gap:6px;
+}
+.support-note{
+  margin:0;
+  font-size:.8rem;
+  line-height:1.45;
+  color:var(--mute);
+  background:var(--panel);
+  border-radius:10px;
+  padding:8px 10px;
+  white-space:pre-wrap;
+  word-break:break-word;
+}
+.support-link{
+  margin-top:auto;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+  padding:9px 14px;
+  border-radius:12px;
+  background:var(--panel);
+  border:1px solid var(--line-strong);
+  font-size:.84rem;
+  font-weight:700;
+  color:var(--ink);
+  transition:background .18s ease,color .18s ease,border-color .18s ease;
+}
+.support-link:hover{
+  background:var(--red);
+  border-color:var(--red);
+  color:var(--red-ink);
+}
+.support-empty{
+  grid-column:1/-1;
+  text-align:center;
+  padding:36px 20px;
+  background:var(--panel);
+  border:1px dashed var(--line-strong);
+  border-radius:var(--radius-md);
+  color:var(--mute);
+  font-size:.9rem;
+}
+.support-submit-card{
+  margin-top:28px;
+  background:var(--panel);
+  border:1px solid var(--line);
+  border-radius:22px;
+  padding:24px;
+}
+.support-submit-card h3{
+  margin:0 0 6px;
+  font-size:1.08rem;
+  display:flex;
+  align-items:center;
+  gap:8px;
+}
+.support-submit-card h3 i{color:var(--red)}
+.support-submit-card > p{
+  margin:0 0 18px;
+  font-size:.84rem;
+  color:var(--mute);
+}
+.support-form-grid{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:14px;
+}
+@media (max-width:680px){
+  .support-form-grid{grid-template-columns:1fr}
+}
+.support-field{
+  display:flex;
+  flex-direction:column;
+  gap:6px;
+}
+.support-field.full{grid-column:1/-1}
+.support-field label{
+  font-size:.8rem;
+  font-weight:700;
+  color:var(--ink);
+}
+.support-req{
+  color:var(--red);
+  margin-left:3px;
+}
+.support-opt{
+  color:var(--mute);
+  font-weight:500;
+  margin-left:4px;
+  font-size:.75rem;
+}
+.support-field input,
+.support-field select,
+.support-field textarea{
+  background:var(--bg-elev);
+  border:1px solid var(--line-strong);
+  border-radius:12px;
+  padding:10px 14px;
+  font-size:.86rem;
+  color:var(--ink);
+  outline:0;
+}
+.support-field input:focus,
+.support-field select:focus,
+.support-field textarea:focus{border-color:var(--blue)}
+.support-field textarea{resize:vertical;min-height:68px;font:inherit}
+.support-form-actions{
+  margin-top:16px;
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  gap:12px;
+}
+.support-submit-status{
+  font-size:.82rem;
+  font-weight:600;
+  color:var(--mute);
+}
+.support-submit-status.ok{color:var(--green)}
+.support-submit-status.err{color:var(--red)}
 .bowl-float-quote{
   position:fixed;
   bottom:90px;
@@ -1423,6 +1678,32 @@ main{
 
 
 /* ===== Visual Guide Cards (Changelog & Welcome Modals) ===== */
+
+.ch-list{display:flex;flex-direction:column;gap:8px}
+.ch-row{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  padding:10px 12px;
+  background:var(--bg-elev);
+  border:1px solid var(--line);
+  border-radius:12px;
+}
+.ch-ico{
+  width:34px;
+  height:34px;
+  border-radius:10px;
+  background:var(--panel);
+  border:1px solid var(--line);
+  display:grid;
+  place-items:center;
+  font-size:.95rem;
+  color:var(--red);
+  flex:none;
+}
+.ch-txt b{display:block;font-size:.84rem;color:var(--ink);line-height:1.25}
+.ch-txt small{display:block;font-size:.73rem;color:var(--mute);margin-top:2px;line-height:1.35}
+
 .v-grid{
   display:grid;
   grid-template-columns:repeat(2,1fr);
@@ -1793,6 +2074,7 @@ footer .tiny{font-size:.66rem;color:#4a435e;letter-spacing:.22em;margin-top:6px;
     <nav class="top-nav" aria-label="主要導覽">
       <button class="on" data-view="home" onclick="goView('home')"><i class="fa-solid fa-magnifying-glass"></i>找片首頁</button>
       <button data-view="calendar" onclick="goView('calendar')"><i class="fa-solid fa-ticket"></i>演出公告 <span id="navCalBadge" class="nav-badge hidden">0</span></button>
+      <button data-view="support" onclick="goView('support')"><i class="fa-solid fa-hand-holding-heart"></i>演出應援</button>
       <button data-view="music" onclick="goView('music')"><i class="fa-solid fa-music"></i>音樂 EP</button>
       <button data-view="bowl" onclick="goView('bowl')"><i class="fa-solid fa-bowl-food"></i>敲碗</button>
       <button data-view="favorites" onclick="goView('favorites')"><i class="fa-solid fa-heart"></i>收藏 <span id="navFavBadge" class="nav-badge">0</span></button>
@@ -1831,6 +2113,7 @@ footer .tiny{font-size:.66rem;color:#4a435e;letter-spacing:.22em;margin-top:6px;
   </div>
   <button class="drawer-item on" data-view="home" onclick="goView('home')"><i class="fa-solid fa-magnifying-glass"></i>找片首頁</button>
   <button class="drawer-item" data-view="calendar" onclick="goView('calendar')"><i class="fa-solid fa-ticket"></i>演出與最新公告</button>
+  <button class="drawer-item" data-view="support" onclick="goView('support')"><i class="fa-solid fa-hand-holding-heart"></i>演出應援區</button>
   <button class="drawer-item" data-view="music" onclick="goView('music')"><i class="fa-solid fa-music"></i>達康.come 音樂 EP</button>
   <button class="drawer-item" data-view="bowl" onclick="goView('bowl')"><i class="fa-solid fa-bowl-food"></i>敲碗專區</button>
   <button class="drawer-item" data-view="favorites" onclick="goView('favorites')"><i class="fa-solid fa-heart"></i>我的收藏清單</button>
@@ -1976,6 +2259,73 @@ footer .tiny{font-size:.66rem;color:#4a435e;letter-spacing:.22em;margin-top:6px;
     <div id="calendarContainer" class="cal-grid"></div>
   </section>
 
+  <!-- View 2.5: Event Support Freebies -->
+  <section id="view-support" class="view-pane">
+    <div class="section-head">
+      <div>
+        <h2 class="display"><i class="fa-solid fa-hand-holding-heart"></i>演出應援區</h2>
+        <p>彙整粉絲製作的演出應援物</p>
+      </div>
+      <button class="btn-subtle" onclick="goView('home')"><i class="fa-solid fa-arrow-left"></i> 回到找片首頁</button>
+    </div>
+
+    <div class="support-toolbar">
+      <div class="support-select-wrap">
+        <label for="supportEventSelect"><i class="fa-solid fa-filter"></i> 選擇演出活動</label>
+        <select id="supportEventSelect" onchange="renderSupport()">
+          <option value="ALL">全部活動</option>
+        </select>
+      </div>
+      <span id="supportCountBadge" class="support-count">載入中...</span>
+    </div>
+
+    <div id="supportGrid" class="support-grid"></div>
+
+    <div class="support-submit-card">
+      <h3><i class="fa-solid fa-paper-plane"></i>應援物投稿</h3>
+      <p>歡迎投稿你製作或整理到的演出應援物！</p>
+      <form id="supportSubmitForm" onsubmit="submitSupportItem(event)">
+        <datalist id="supportEventSuggestions"></datalist>
+        <div class="support-form-grid">
+          <div class="support-field">
+            <label for="supEvent1">活動名稱 1<span class="support-req">*必填</span></label>
+            <select id="supEvent1" required>
+              <option value="" disabled selected>請選擇演出活動...</option>
+            </select>
+          </div>
+          <div class="support-field">
+            <label for="supEvent2">活動名稱 2<span class="support-opt">選填（若有第二場活動）</span></label>
+            <input type="text" id="supEvent2" list="supportEventSuggestions" maxlength="100" placeholder="例如：第十季第三集S10E3 或其他場次">
+          </div>
+          <div class="support-field">
+            <label for="supName">應援物名稱<span class="support-req">*必填</span></label>
+            <input type="text" id="supName" required maxlength="80" placeholder="例如：手繪貼紙、透卡、鑰匙圈...">
+          </div>
+          <div class="support-field">
+            <label for="supAuthor">作者<span class="support-req">*必填</span></label>
+            <input type="text" id="supAuthor" required maxlength="60" placeholder="例如：@threads帳號 或 創作者名稱">
+          </div>
+          <div class="support-field full">
+            <label for="supUrl">貼文連結<span class="support-req">*必填</span></label>
+            <input type="url" id="supUrl" required maxlength="300" placeholder="https://www.threads.net/...">
+          </div>
+          <div class="support-field full">
+            <label for="supThumb">貼文縮圖連結<span class="support-opt">選填</span></label>
+            <input type="url" id="supThumb" maxlength="500" placeholder="https://...（圖片直連網址，選填）">
+          </div>
+          <div class="support-field full">
+            <label for="supNote">備註<span class="support-opt">選填（建議寫詳細場次及時間）</span></label>
+            <textarea id="supNote" maxlength="300" placeholder="建議寫詳細場次及時間，例如：12/12 午場、發放地點或領取方式..."></textarea>
+          </div>
+        </div>
+        <div class="support-form-actions">
+          <button type="submit" id="supSubmitBtn" class="btn-action btn-go"><i class="fa-solid fa-paper-plane"></i> 送出投稿</button>
+          <span id="supSubmitStatus" class="support-submit-status"></span>
+        </div>
+      </form>
+    </div>
+  </section>
+
   <!-- View 3: Music EP -->
   <section id="view-music" class="view-pane">
     <div class="section-head">
@@ -2063,7 +2413,7 @@ footer .tiny{font-size:.66rem;color:#4a435e;letter-spacing:.22em;margin-top:6px;
     <h3 class="display" style="margin:0 0 6px;font-size:1.3rem"><i class="fa-solid fa-database" style="color:var(--blue);margin-right:8px"></i>資料庫連線設定</h3>
     <p style="margin:0;font-size:.82rem;color:var(--mute)">預設已連接共享 Google Apps Script 資料庫，如需切換為自訂來源可於此更新網址。</p>
     <input type="text" id="scriptUrlInput" class="settings-input"
-      value="https://script.google.com/macros/s/AKfycbwsxqeS3VyQW-nRMvMowoYVTh1OvXv9CShUGWiUdvMIXHSeYKQGBq0xTjOHM4vC8RHd/exec"
+      value="https://script.google.com/macros/s/AKfycbwr6EVuvI9qNJ_BVAwwINEodidFl8NF3H1DgInCEa8-rk6YbuzwzqC16UrMuilSOKFR/exec"
       placeholder="請貼上 Apps Script 網址 (/exec)">
     <div style="display:flex;justify-content:flex-end;gap:8px">
       <button class="btn-subtle" onclick="closeSettings()">取消</button>
@@ -2072,68 +2422,46 @@ footer .tiny{font-size:.66rem;color:#4a435e;letter-spacing:.22em;margin-top:6px;
   </div>
 </div>
 
-<!-- Modal 1: v4 更新說明 (Visual Mini-UI Previews) -->
+<!-- Modal 1: v4 更新說明 (Intuitive Icon + Actionable Location List) -->
 <div id="changelogModal" class="modal-backdrop show" role="dialog" aria-modal="true" aria-labelledby="changelogTitle" onclick="if(event.target===this)nextWelcomeStep()">
-  <div class="modal-card" style="max-width:540px;text-align:left">
-    <button class="modal-close" onclick="nextWelcomeStep()" aria-label="前往使用說明"><i class="fa-solid fa-xmark"></i></button>
+  <div class="modal-card" style="max-width:480px;text-align:left">
+    <button class="modal-close" onclick="closeWelcome()" aria-label="關閉視窗"><i class="fa-solid fa-xmark"></i></button>
     <div style="text-align:center;margin-bottom:14px">
       <span class="draw-tag display" style="background:var(--red);color:var(--red-ink)">✨ 達康找片</span>
-      <h2 id="changelogTitle" class="display" style="margin:6px 0 0;font-size:1.38rem">v4 更新說明</h2>
+      <h2 id="changelogTitle" class="display" style="margin:6px 0 2px;font-size:1.36rem">v4 更新重點</h2>
     </div>
 
-    <div class="v-grid">
-      <div class="v-card">
-        <div class="v-card-label"><span class="num">1</span>深／淺色介面切換</div>
-        <div class="v-preview">
-          <span class="v-mini-pill"><i class="fa-regular fa-sun"></i> 淺色</span>
-          <i class="fa-solid fa-arrows-left-right" style="font-size:.7rem;color:var(--dim)"></i>
-          <span class="v-mini-pill" style="background:#1e293b;color:#f8fafc"><i class="fa-regular fa-moon"></i> 深色</span>
-        </div>
+    <div class="ch-list">
+      <div class="ch-row">
+        <div class="ch-ico"><i class="fa-regular fa-moon"></i></div>
+        <div class="ch-txt"><b>深／淺色介面切換</b><small>點右上角月亮圖示，隨時切換護眼深色或清爽淺色</small></div>
       </div>
-
-      <div class="v-card">
-        <div class="v-card-label"><span class="num">2</span>時間及來賓篩選</div>
-        <div class="v-preview">
-          <span class="v-mini-pill"><i class="fa-regular fa-calendar"></i> 30天</span>
-          <span class="v-mini-pill"><i class="fa-solid fa-at"></i> 來賓</span>
-        </div>
+      <div class="ch-row">
+        <div class="ch-ico"><i class="fa-solid fa-sliders"></i></div>
+        <div class="ch-txt"><b>時間段與來賓篩選</b><small>點搜尋框「篩選」，可依日期區間或 @id 來賓找片</small></div>
       </div>
-
-      <div class="v-card">
-        <div class="v-card-label"><span class="num">3</span>個人收藏</div>
-        <div class="v-preview">
-          <span class="v-mini-pill" style="background:#fff;color:#e11d48"><i class="fa-regular fa-heart"></i> 收藏</span>
-          <i class="fa-solid fa-arrow-right" style="font-size:.7rem;color:var(--dim)"></i>
-          <span class="v-mini-pill red"><i class="fa-solid fa-heart"></i> 已收藏</span>
-        </div>
+      <div class="ch-row">
+        <div class="ch-ico"><i class="fa-solid fa-heart"></i></div>
+        <div class="ch-txt"><b>個人待看收藏</b><small>點影片縮圖右下角「收藏」，集中收進上方收藏分頁</small></div>
       </div>
-
-      <div class="v-card">
-        <div class="v-card-label"><span class="num">4</span>演出購票連結</div>
-        <div class="v-preview">
-          <span class="v-mini-pill green">未完售</span>
-          <span class="v-mini-pill red"><i class="fa-solid fa-ticket"></i> 購票</span>
-        </div>
+      <div class="ch-row">
+        <div class="ch-ico"><i class="fa-solid fa-ticket"></i></div>
+        <div class="ch-txt"><b>演出公告與購票連結</b><small>上方跑馬燈與演出公告頁，同步顯示地點與完售狀態</small></div>
       </div>
-
-      <div class="v-card">
-        <div class="v-card-label"><span class="num">5</span>敲碗語錄</div>
-        <div class="v-preview">
-          <span style="font-size:1.15rem">🥣</span>
-          <span class="v-mini-pill" style="background:var(--ink);color:var(--bg)">藍莓酥!!</span>
-        </div>
+      <div class="ch-row">
+        <div class="ch-ico"><i class="fa-solid fa-bowl-food"></i></div>
+        <div class="ch-txt"><b>敲碗語錄與投稿</b><small>敲碗隨機飄出達康經典台詞，下方還可自由投稿</small></div>
       </div>
-
-      <div class="v-card">
-        <div class="v-card-label"><span class="num">6</span>調整版面配置</div>
-        <div class="v-preview">
-          <span class="v-mini-pill"><i class="fa-solid fa-bullhorn" style="color:var(--red)"></i> 跑馬燈</span>
-          <span class="v-mini-pill"><i class="fa-solid fa-magnifying-glass"></i> 搜尋</span>
-        </div>
+      <div class="ch-row">
+        <div class="ch-ico"><i class="fa-solid fa-hand-holding-heart"></i></div>
+        <div class="ch-txt"><b>演出應援區</b><small>依演出活動瀏覽粉絲應援物，也可直接投稿分享</small></div>
       </div>
     </div>
 
-    <button class="btn-action btn-go" style="margin-top:16px;width:100%;justify-content:center" onclick="nextWelcomeStep()">下一步：使用說明 <i class="fa-solid fa-arrow-right"></i></button>
+    <div style="display:flex;gap:8px;margin-top:16px">
+      <button class="btn-action btn-reroll" style="flex:1;justify-content:center" onclick="closeWelcome()">直接開始找片</button>
+      <button class="btn-action btn-go" style="flex:1.2;justify-content:center" onclick="nextWelcomeStep()">看使用說明 <i class="fa-solid fa-arrow-right"></i></button>
+    </div>
   </div>
 </div>
 
@@ -2153,6 +2481,10 @@ footer .tiny{font-size:.66rem;color:#4a435e;letter-spacing:.22em;margin-top:6px;
           <div class="u-tile">
             <div class="u-ico"><i class="fa-solid fa-ticket"></i></div>
             <div><b>演出公告</b><small>場次・地點・購票狀態</small></div>
+          </div>
+          <div class="u-tile">
+            <div class="u-ico"><i class="fa-solid fa-hand-holding-heart"></i></div>
+            <div><b>演出應援</b><small>活動篩選・瀏覽與投稿</small></div>
           </div>
           <div class="u-tile">
             <div class="u-ico" style="color:var(--green)"><i class="fa-solid fa-music"></i></div>
@@ -2356,7 +2688,7 @@ function extractGuests(v) {
 }
 
 /* ===== View & Drawer Navigation ===== */
-const VIEWS = ["home", "calendar", "music", "bowl", "favorites"];
+const VIEWS = ["home", "calendar", "support", "music", "bowl", "favorites"];
 function toggleDrawer(open) {
   document.getElementById("navDrawer").classList.toggle("open", open);
   document.getElementById("overlay").classList.toggle("show", open);
@@ -2367,6 +2699,7 @@ function setView(v) {
   document.querySelectorAll("[data-view]").forEach(b => b.classList.toggle("on", b.dataset.view === v));
   toggleDrawer(false);
   if (v === "favorites") renderFavorites();
+  if (v === "support") { rebuildSupportDropdown(); renderSupport(); }
   window.scrollTo({ top: 0, behavior: "instant" });
 }
 function goView(v) {
@@ -2623,12 +2956,41 @@ function buildVideoCardHtml(video, idx) {
   </article>`;
 }
 
-let swapTimer;
+const PAGE_BATCH = 30;
+let currentRenderedList = [];
+let renderedCount = 0;
+let gridObserver = null;
+
+function appendNextVideoBatch() {
+  const grid = document.getElementById("videoGrid");
+  const oldSentinel = document.getElementById("loadMoreSentinel");
+  if (oldSentinel) oldSentinel.remove();
+  if (renderedCount >= currentRenderedList.length) return;
+
+  const nextSlice = currentRenderedList.slice(renderedCount, renderedCount + PAGE_BATCH);
+  const fragHtml = nextSlice.map((v, idx) => buildVideoCardHtml(v, renderedCount + idx)).join("");
+  renderedCount += nextSlice.length;
+  grid.insertAdjacentHTML("beforeend", fragHtml);
+
+  if (renderedCount < currentRenderedList.length) {
+    const remain = currentRenderedList.length - renderedCount;
+    grid.insertAdjacentHTML("beforeend", `<div id="loadMoreSentinel" class="load-more-wrap"><button class="btn-subtle" onclick="appendNextVideoBatch()">顯示更多影片（尚餘 ${remain} 部）</button></div>`);
+    const sentinel = document.getElementById("loadMoreSentinel");
+    if (gridObserver && sentinel) gridObserver.observe(sentinel);
+  }
+}
+
+if ("IntersectionObserver" in window) {
+  gridObserver = new IntersectionObserver(entries => {
+    if (entries.some(e => e.isIntersecting)) appendNextVideoBatch();
+  }, { rootMargin: "320px" });
+}
+
 function renderVideos() {
   const grid = document.getElementById("videoGrid");
   renderConditionTags();
 
-  if (isLoadingDb) {
+  if (isLoadingDb && allVideos.length === 0) {
     document.getElementById("drawBtn").disabled = true;
     document.getElementById("drawPoolCount").textContent = "…";
     document.getElementById("resultCount").textContent = "…";
@@ -2682,10 +3044,11 @@ function renderVideos() {
   noteEl.innerHTML = noteHtml;
   document.getElementById("undatedHint").textContent = (missingDateCount + invalidDateCount) > 0 ? `有 ${missingDateCount + invalidDateCount} 部` : "";
 
-  let html = "";
   if (list.length === 0) {
+    currentRenderedList = [];
+    renderedCount = 0;
     const emptyText = EMPTY_LINES[Math.floor(Math.random() * EMPTY_LINES.length)];
-    html = `<div class="state-box">
+    grid.innerHTML = `<div class="state-box">
       <span class="state-icon">🗑️</span>
       <h3>找不到符合條件的影片</h3>
       <p>${esc(emptyText)}</p>
@@ -2695,16 +3058,13 @@ function renderVideos() {
         <button class="btn-action btn-go" onclick="clearAllFilters()">清除全部條件</button>
       </div>
     </div>`;
-  } else {
-    html = list.map((v, i) => buildVideoCardHtml(v, i)).join("");
+    return;
   }
 
-  clearTimeout(swapTimer);
-  grid.classList.add("leaving");
-  swapTimer = setTimeout(() => {
-    grid.innerHTML = html;
-    grid.classList.remove("leaving");
-  }, 140);
+  currentRenderedList = list;
+  renderedCount = 0;
+  grid.innerHTML = "";
+  appendNextVideoBatch();
 }
 
 function handleGridImgError(img) {
@@ -3052,6 +3412,85 @@ function closeWelcome() {
   document.getElementById("welcome").classList.remove("show");
 }
 
+const DB_CACHE_KEY = "dacon_v4_db_cache";
+
+function hydrateDatabase(result) {
+  const SIDE_ONLY = /音樂|\bEP\b|敲碗|演出應援區/i;
+  const originalCategories = Object.fromEntries(
+    Object.entries(result.categories || {}).filter(([k]) => !SIDE_ONLY.test(k))
+  );
+
+  const pool = [];
+  const guestCounts = new Map();
+  let foundGuestCol = false;
+
+  Object.keys(originalCategories).forEach(cat => {
+    (originalCategories[cat] || []).forEach(item => {
+      const tagged = { ...item, _cat: cat };
+      pool.push(tagged);
+      const itemGuests = extractGuests(item);
+      if (itemGuests.length > 0) {
+        foundGuestCol = true;
+        itemGuests.forEach(g => {
+          const k = g.toLowerCase();
+          const cur = guestCounts.get(k);
+          if (cur) cur.count += 1;
+          else guestCounts.set(k, { name: g, count: 1 });
+        });
+      }
+    });
+  });
+
+  allVideos = pool;
+  rawDatabase = { "全部影片": pool, ...originalCategories };
+  hasGuestField = foundGuestCol;
+  availableGuests = Array.from(guestCounts.values())
+    .sort((a, b) => b.count - a.count || a.name.localeCompare(b.name, "zh-Hant"));
+
+  let maxDate = "";
+  let maxDateKey = 0;
+  pool.forEach(v => {
+    const dp = parseDateParts(v.影片日期);
+    if (dp.status === "valid" && dp.key > maxDateKey) {
+      maxDateKey = dp.key;
+      maxDate = String(v.影片日期).trim();
+    }
+  });
+  videoMaxDate = maxDate;
+  if (!boardDateLoaded) document.getElementById("latestDate").textContent = maxDate || "無紀錄";
+
+  if (Array.isArray(result.support) && result.support.length > 0 && !supportFromSheet) {
+    hydrateSupportRows(result.support);
+  }
+  if (Array.isArray(result.calendar) && result.calendar.length > 0) {
+    const hasV4Fields = result.calendar.some(e => e.購票連結 || e.演出地點 || e.售票狀態);
+    if (hasV4Fields || !calendarFromSheet) renderCalendar(result.calendar);
+  }
+  if (!musicFromSheet && Array.isArray(result.music) && result.music.length) {
+    musicRows = result.music.map(m => ({ n: "", ep: m.ep, name: m.title, sp: m.spotifyUrl, ym: m.ytMusicUrl, ly: m.lyrics }));
+    renderMusic();
+  }
+  if (typeof result.bowlCount === "number" && !bowlSending && !bowlPending) {
+    bowlTotal = result.bowlCount;
+    showBowl();
+  }
+
+  setStatus("ok", `已連線 · ${pool.length} 部`);
+  renderGuestChips();
+  renderTabs();
+  renderVideos();
+}
+
+(function loadCachedDbFirst() {
+  try {
+    const cached = localStorage.getItem(DB_CACHE_KEY);
+    if (cached) {
+      const parsed = JSON.parse(cached);
+      if (parsed && parsed.categories) hydrateDatabase(parsed);
+    }
+  } catch (e) {}
+})();
+
 async function connectDatabase() {
   const urlInput = document.getElementById("scriptUrlInput").value.trim();
   const connectBtn = document.getElementById("connectBtn");
@@ -3062,86 +3501,29 @@ async function connectDatabase() {
 
   isLoadingDb = true;
   dbErrorMsg = "";
-  setStatus("loading", "連線中...");
+  setStatus("loading", allVideos.length ? `同步中 · ${allVideos.length} 部` : "連線中...");
   connectBtn.disabled = true;
   connectBtn.textContent = "讀取中...";
-  renderVideos();
+  if (allVideos.length === 0) renderVideos();
 
   try {
     const response = await fetch(urlInput);
     if (!response.ok) throw new Error(`HTTP ${response.status}`);
     const result = await response.json();
-
-    const SIDE_ONLY = /音樂|\bEP\b|敲碗/i;
-    const originalCategories = Object.fromEntries(
-      Object.entries(result.categories || {}).filter(([k]) => !SIDE_ONLY.test(k))
-    );
-
-    const pool = [];
-    const guestCounts = new Map(); // lowercase key -> { name, count }
-    let foundGuestCol = false;
-
-    Object.keys(originalCategories).forEach(cat => {
-      (originalCategories[cat] || []).forEach(item => {
-        const tagged = { ...item, _cat: cat };
-        pool.push(tagged);
-        const itemGuests = extractGuests(item);
-        if (itemGuests.length > 0) {
-          foundGuestCol = true;
-          itemGuests.forEach(g => {
-            const k = g.toLowerCase();
-            const cur = guestCounts.get(k);
-            if (cur) cur.count += 1;
-            else guestCounts.set(k, { name: g, count: 1 });
-          });
-        }
-      });
-    });
-
-    allVideos = pool;
-    rawDatabase = { "全部影片": pool, ...originalCategories };
-    hasGuestField = foundGuestCol;
-    availableGuests = Array.from(guestCounts.values())
-      .sort((a, b) => b.count - a.count || a.name.localeCompare(b.name, "zh-Hant"));
-
-    let maxDate = "";
-    let maxDateKey = 0;
-    pool.forEach(v => {
-      const dp = parseDateParts(v.影片日期);
-      if (dp.status === "valid" && dp.key > maxDateKey) {
-        maxDateKey = dp.key;
-        maxDate = String(v.影片日期).trim();
-      }
-    });
-    videoMaxDate = maxDate;
-    if (!boardDateLoaded) document.getElementById("latestDate").textContent = maxDate || "無紀錄";
-
-    if (Array.isArray(result.calendar) && result.calendar.length > 0) {
-      const hasV4Fields = result.calendar.some(e => e.購票連結 || e.演出地點 || e.售票狀態);
-      if (hasV4Fields || !calendarFromSheet) renderCalendar(result.calendar);
-    }
-    if (!musicFromSheet && Array.isArray(result.music) && result.music.length) {
-      musicRows = result.music.map(m => ({ n: "", ep: m.ep, name: m.title, sp: m.spotifyUrl, ym: m.ytMusicUrl, ly: m.lyrics }));
-      renderMusic();
-    }
-    if (typeof result.bowlCount === "number" && !bowlSending && !bowlPending) {
-      bowlTotal = result.bowlCount;
-      showBowl();
-renderBowlQuoteMeta();
-    }
-
     isLoadingDb = false;
-    setStatus("ok", `已連線 · ${pool.length} 部`);
-    renderGuestChips();
-    renderTabs();
-    renderVideos();
+    hydrateDatabase(result);
+    try { localStorage.setItem(DB_CACHE_KEY, JSON.stringify(result)); } catch (e) {}
     closeSettings();
   } catch (err) {
     isLoadingDb = false;
-    dbErrorMsg = "無法取得資料庫內容，請確認 Apps Script 網址與存取權限是否已設為「所有人」。";
-    setStatus("err", "連線失敗");
-    renderVideos();
-    showToast("資料庫連線失敗，請檢查設定");
+    if (allVideos.length > 0) {
+      setStatus("ok", `快取 · ${allVideos.length} 部`);
+    } else {
+      dbErrorMsg = "無法取得資料庫內容，請確認 Apps Script 網址與存取權限是否已設為「所有人」。";
+      setStatus("err", "連線失敗");
+      renderVideos();
+      showToast("資料庫連線失敗，請檢查設定");
+    }
   } finally {
     connectBtn.disabled = false;
     connectBtn.textContent = "重新連線";
@@ -3256,6 +3638,8 @@ function renderCalendar(calendarData) {
   badge.textContent = list.length;
   badge.classList.remove("hidden");
 
+  if (typeof rebuildSupportDropdown === "function") rebuildSupportDropdown();
+
   const normalized = list.map(e => {
     const date = e.演出時間 || e.Start || e.日期 || e.date || "";
     const title = e.公告事件 || e.Title || e.演出 || e.名稱 || e.活動 || e.title || "";
@@ -3351,6 +3735,266 @@ async function loadCalendarSheet() {
       renderCalendar(parsed);
     }
   } catch (e) {}
+}
+
+/* ===== Event Support Freebies (演出應援區) ===== */
+const DEFAULT_SUPPORT_EVENTS = [];
+let supportFromSheet = false;
+let supportEvents = [];
+let supportRows = [];
+
+function normSupportStr(s) {
+  return String(s || "")
+    .toLowerCase()
+    .replace(/[\s\-_《》「」【】()（）·・,.，。!！?？]/g, "");
+}
+
+function doesSupportEventMatch(selectedEvent, rowEvent) {
+  if (!selectedEvent || selectedEvent === "ALL") return true;
+  const selNorm = normSupportStr(selectedEvent);
+  const rowNorm = normSupportStr(rowEvent);
+  if (!rowNorm) return false;
+  if (selNorm.includes(rowNorm) || rowNorm.includes(selNorm)) return true;
+  const selEp = selNorm.match(/s\d+e\d+/i);
+  const rowEp = rowNorm.match(/s\d+e\d+/i);
+  if (selEp && rowEp && selEp[0].toLowerCase() === rowEp[0].toLowerCase()) return true;
+  return false;
+}
+
+function getAnnouncementEventTitles() {
+  const titles = [];
+  const seen = new Set();
+  const pushUnique = raw => {
+    const clean = String(raw || "")
+      .replace(/[（(](?:午場|晚場|加演場|日場|夜場)[）)]$/g, "")
+      .trim();
+    if (!clean) return;
+    const key = normSupportStr(clean);
+    if (!key || seen.has(key)) return;
+    seen.add(key);
+    titles.push(clean);
+  };
+  (typeof calendarRows !== "undefined" && Array.isArray(calendarRows) ? calendarRows : []).forEach(e => {
+    pushUnique(e.公告事件 || e.Title || e.演出 || e.名稱 || e.活動 || e.title || "");
+  });
+  return titles;
+}
+
+function rebuildSupportDropdown() {
+  const sel = document.getElementById("supportEventSelect");
+  const sel1 = document.getElementById("supEvent1");
+  const dl = document.getElementById("supportEventSuggestions");
+
+  const canonical = getAnnouncementEventTitles();
+  supportEvents.forEach(ev => {
+    const clean = String(ev || "").trim();
+    if (!clean) return;
+    const isCovered = canonical.some(c => normSupportStr(c) === normSupportStr(clean) || normSupportStr(c).includes(normSupportStr(clean)) || normSupportStr(clean).includes(normSupportStr(c)));
+    if (!isCovered) canonical.push(clean);
+  });
+
+  if (sel) {
+    const prev = sel.value || "ALL";
+    sel.innerHTML = `<option value="ALL">全部活動</option>` +
+      canonical.map(ev => `<option value="${esc(ev)}">${esc(ev)}</option>`).join("");
+    if ([...sel.options].some(o => o.value === prev)) sel.value = prev;
+  }
+
+  if (sel1) {
+    const prev1 = sel1.value || "";
+    const announcementList = getAnnouncementEventTitles();
+    const formOptions = [...announcementList];
+    canonical.forEach(ev => {
+      if (!formOptions.some(x => normSupportStr(x) === normSupportStr(ev))) formOptions.push(ev);
+    });
+    sel1.innerHTML = `<option value="" disabled ${prev1 ? "" : "selected"}>請選擇演出活動...</option>` +
+      formOptions.map(ev => `<option value="${esc(ev)}">${esc(ev)}</option>`).join("");
+    if (prev1 && [...sel1.options].some(o => o.value === prev1)) sel1.value = prev1;
+  }
+
+  if (dl) {
+    const sug = [...new Set([...canonical, ...DEFAULT_SUPPORT_EVENTS])];
+    dl.innerHTML = sug.map(ev => `<option value="${esc(ev)}"></option>`).join("");
+  }
+}
+
+function hydrateSupportRows(list) {
+  const eventsFound = [];
+  const items = [];
+  (list || []).forEach(r => {
+    const ev = String(r.活動名稱 || r.event || "").trim();
+    const nm = String(r.應援物名稱 || r.name || "").trim();
+    const au = String(r.作者 || r.author || "").trim();
+    const ur = String(r.threads連結 || r.貼文連結 || r.url || "").trim();
+    const th = String(r.縮圖連結 || r.縮圖 || r.圖片 || r.thumb || "").trim();
+    const nt = String(r.備註 || r.說明 || r.note || "").trim();
+    if (ev) eventsFound.push(ev);
+    if (nm || au || ur) {
+      items.push({ event: ev || "未指定活動", name: nm || "未命名應援物", author: au || "匿名", url: ur, thumb: th, note: nt });
+    }
+  });
+  supportEvents = eventsFound;
+  supportRows = items;
+  rebuildSupportDropdown();
+  renderSupport();
+}
+
+function renderSupport() {
+  const grid = document.getElementById("supportGrid");
+  const sel = document.getElementById("supportEventSelect");
+  const badge = document.getElementById("supportCountBadge");
+  if (!grid) return;
+  const chosen = sel ? sel.value : "ALL";
+  const filtered = supportRows.filter(item => doesSupportEventMatch(chosen, item.event));
+
+  if (badge) {
+    badge.textContent = chosen === "ALL"
+      ? `共 ${filtered.length} 件應援物`
+      : `符合此活動共 ${filtered.length} 件應援物`;
+  }
+
+  if (filtered.length === 0) {
+    grid.innerHTML = `<div class="support-empty">目前「${esc(chosen === "ALL" ? "全部活動" : chosen)}」還沒有已登錄的應援物，歡迎在下方表單投稿分享！</div>`;
+    return;
+  }
+
+  grid.innerHTML = filtered.map(item => {
+    const safeUrl = /^https?:\/\//i.test(item.url) ? item.url : "";
+    const safeThumb = /^https?:\/\//i.test(item.thumb || "") ? item.thumb : "";
+    const isThreads = /threads\.(net|com)/i.test(safeUrl);
+    const fallbackHtml = `<div class="support-thumb-fallback"><i class="${isThreads ? "fa-brands fa-threads" : "fa-solid fa-gift"}"></i><span>${esc(item.name)}</span></div>`;
+    return `
+      <article class="support-card">
+        <div class="support-thumb">
+          ${safeThumb
+            ? `<img src="${esc(safeThumb)}" alt="${esc(item.name)}" loading="lazy" referrerpolicy="no-referrer" onerror="this.outerHTML='<div class=\'support-thumb-fallback\'><i class=\'${isThreads ? "fa-brands fa-threads" : "fa-solid fa-gift"}\'></i><span>${esc(item.name)}</span></div>'">`
+            : fallbackHtml}
+        </div>
+        <span class="support-event-tag"><i class="fa-solid fa-ticket"></i> ${esc(item.event)}</span>
+        <h3 class="support-title">${esc(item.name)}</h3>
+        <div class="support-author">${esc(item.author)}</div>
+        ${item.note ? `<p class="support-note">${esc(item.note)}</p>` : ""}
+        ${safeUrl
+          ? `<a class="support-link" href="${esc(safeUrl)}" target="_blank" rel="noopener"><i class="${isThreads ? "fa-brands fa-threads" : "fa-solid fa-link"}"></i> ${isThreads ? "前往 Threads 貼文" : "前往貼文連結"} <i class="fa-solid fa-arrow-up-right-from-square" style="font-size:.75rem"></i></a>`
+          : `<span class="support-link" style="opacity:.55;cursor:default">未提供連結</span>`}
+      </article>
+    `;
+  }).join("");
+}
+
+async function loadSupportSheet() {
+  try {
+    const t = await gviz("演出應援區", true);
+    let heads = (t.cols || []).map(c => String(c.label || "").trim());
+    let rows = t.rows || [];
+    if (!heads.some(h => h.includes("活動名稱") || h.includes("應援物"))) {
+      const hr = rows.findIndex(r => (r.c || []).some(c => c && (String(c.v || "").includes("活動名稱") || String(c.v || "").includes("應援物"))));
+      if (hr >= 0) {
+        heads = (t.cols || []).map((_, i) => cell(rows[hr], i));
+        rows = rows.slice(hr + 1);
+      }
+    }
+    const findCol = (fn, fallback) => {
+      const idx = heads.findIndex(h => fn(h.toLowerCase()));
+      return idx >= 0 ? idx : fallback;
+    };
+    const iEv = findCol(h => h.includes("活動"), 0);
+    const iNm = findCol(h => h.includes("應援物"), 1);
+    const iAu = findCol(h => h.includes("作者"), 2);
+    const iUr = findCol(h => (h.includes("連結") || h.includes("threads") || h.includes("url")) && !h.includes("縮圖") && !h.includes("圖片"), 3);
+    const iTh = findCol(h => h.includes("縮圖") || h.includes("圖片") || h.includes("image"), 4);
+    const iNt = findCol(h => h.includes("備註") || h.includes("說明") || h.includes("note"), 5);
+
+    const parsed = rows.map(r => ({
+      活動名稱: cell(r, iEv),
+      應援物名稱: cell(r, iNm),
+      作者: cell(r, iAu),
+      threads連結: cell(r, iUr),
+      縮圖連結: iTh >= 0 ? cell(r, iTh) : "",
+      備註: iNt >= 0 ? cell(r, iNt) : ""
+    })).filter(r => r.活動名稱 || r.應援物名稱 || r.作者 || r.threads連結);
+
+    supportFromSheet = true;
+    hydrateSupportRows(parsed);
+  } catch (e) {
+    rebuildSupportDropdown();
+    renderSupport();
+  }
+}
+
+async function submitSupportItem(e) {
+  e.preventDefault();
+  const ev1 = document.getElementById("supEvent1").value.trim();
+  const ev2 = document.getElementById("supEvent2").value.trim();
+  const name = document.getElementById("supName").value.trim();
+  const author = document.getElementById("supAuthor").value.trim();
+  const url = document.getElementById("supUrl").value.trim();
+  const thumbInput = document.getElementById("supThumb");
+  let thumb = thumbInput ? thumbInput.value.trim() : "";
+  const noteInput = document.getElementById("supNote");
+  const note = noteInput ? noteInput.value.trim() : "";
+  const btn = document.getElementById("supSubmitBtn");
+  const statusEl = document.getElementById("supSubmitStatus");
+
+  const setStatus = (msg, cls) => {
+    if (!statusEl) return;
+    statusEl.textContent = msg;
+    statusEl.className = "support-submit-status" + (cls ? " " + cls : "");
+  };
+
+  if (!ev1 || !name || !author || !url) {
+    setStatus("請填寫所有必填欄位。", "err");
+    return;
+  }
+  if (!/^https?:\/\//i.test(url)) {
+    setStatus("貼文連結請以 http:// 或 https:// 開頭。", "err");
+    return;
+  }
+
+  const events = [ev1];
+  if (ev2 && normSupportStr(ev2) !== normSupportStr(ev1)) events.push(ev2);
+
+  btn.disabled = true;
+  const origHtml = btn.innerHTML;
+  btn.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i> 送出中...`;
+  setStatus("正在寫入試算表...", "");
+
+  try {
+    const res = await fetch(getApiUrl(), {
+      method: "POST",
+      headers: { "Content-Type": "text/plain;charset=utf-8" },
+      body: JSON.stringify({ action: "submitSupport", events, name, author, url, thumb, note })
+    });
+    const text = await res.text();
+    let ok = res.ok;
+    try {
+      const json = JSON.parse(text);
+      if (json && json.ok === false) throw new Error(json.error || "寫入失敗");
+      if (json && json.ok === true) ok = true;
+      if (json && json.thumb && !thumb) thumb = json.thumb;
+    } catch (parseErr) {
+      if (!res.ok) throw parseErr;
+    }
+
+    if (!ok) throw new Error("無法連線至試算表寫入服務");
+
+    events.forEach(ev => {
+      supportEvents.push(ev);
+      supportRows.push({ event: ev, name, author, url, thumb, note });
+    });
+    rebuildSupportDropdown();
+    renderSupport();
+    document.getElementById("supportSubmitForm").reset();
+    setStatus(events.length > 1
+      ? `已成功送出，並依「${events.join("」、「")}」分開記錄至工作表！`
+      : "已成功送出並記錄至「演出應援區」工作表！", "ok");
+    showToast("應援物投稿成功！");
+  } catch (err) {
+    setStatus("送出失敗：" + (err.message || "請確認 Apps Script 已更新並重新部署"), "err");
+  } finally {
+    btn.disabled = false;
+    btn.innerHTML = origHtml;
+  }
 }
 
 /* ===== Music EP & Lyrics ===== */
@@ -3733,11 +4377,30 @@ showBowl();
 loadBowl();
 renderCalendar(OPENTIX_VERIFIED_SHOWS);
 loadCalendarSheet();
+loadSupportSheet();
 loadMusicSheet();
 loadBoardDate();
 setView(location.hash.slice(1) || "home");
 setInterval(() => { if (!document.hidden) loadBowl(); }, 20000);
-document.addEventListener("DOMContentLoaded", connectDatabase);
+async function tryLoadStaticSnapshot() {
+  if (!/^https?:$/i.test(location.protocol)) return false;
+  try {
+    const res = await fetch(`./data.json?t=${Math.floor(Date.now() / 60000)}`, { cache: "no-cache" });
+    if (!res.ok) return false;
+    const data = await res.json();
+    if (data && data.categories && Object.keys(data.categories).length > 0) {
+      hydrateDatabase(data);
+      try { localStorage.setItem(DB_CACHE_KEY, JSON.stringify(data)); } catch (e) {}
+      return true;
+    }
+  } catch (e) {}
+  return false;
+}
+
+document.addEventListener("DOMContentLoaded", async () => {
+  await tryLoadStaticSnapshot();
+  connectDatabase();
+});
 </script>
 </body>
 </html>
