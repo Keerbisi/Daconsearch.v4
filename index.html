@@ -1728,11 +1728,7 @@ main{
   border:1px solid var(--line-strong);
   background:var(--bg-elev);
 }
-#outdoorMapBox{
-  width:100%;
-  height:390px;
-  z-index:1;
-}
+#outdoorMapBox,
 #indoorMapBox{
   position:relative;
   width:100%;
@@ -1742,6 +1738,7 @@ main{
   cursor:crosshair;
   user-select:none;
 }
+#outdoorMapBox svg,
 #indoorMapBox svg{
   width:100%;
   height:100%;
@@ -2460,8 +2457,72 @@ footer .tiny{font-size:.66rem;color:#4a435e;letter-spacing:.22em;margin-top:6px;
         </div>
 
         <div class="map-stage">
-          <div id="outdoorMapBox"></div>
-          <div id="indoorMapBox" class="hidden" onclick="onIndoorMapClick(event)">
+          <div id="outdoorMapBox" onclick="onSchematicMapClick(event, '場館外', 'outdoorMapBox')">
+            <svg viewBox="0 0 960 540" xmlns="http://www.w3.org/2000/svg" aria-label="宏匯廣場與 Zepp New Taipei 周邊街道區塊示意圖">
+              <defs>
+                <pattern id="outGridPat" width="40" height="40" patternUnits="userSpaceOnUse">
+                  <path d="M 40 0 L 0 0 0 40" fill="none" stroke="rgba(148,163,184,0.14)" stroke-width="1"/>
+                </pattern>
+                <marker id="outArrowHead" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto">
+                  <path d="M0,0 L8,4 L0,8 Z" fill="#64748b"/>
+                </marker>
+              </defs>
+              <rect width="960" height="540" fill="url(#outGridPat)"/>
+
+              <!-- 上方：新北大道四段 -->
+              <rect x="24" y="18" width="912" height="56" rx="10" fill="rgba(148,163,184,0.14)" stroke="rgba(148,163,184,0.35)"/>
+              <text x="480" y="52" text-anchor="middle" font-size="15" font-weight="800" fill="currentColor">新北大道四段（宏匯廣場正門朝北・往新莊／五股方向）</text>
+
+              <!-- 左上：機捷 A4 新莊副都心站 -->
+              <rect x="24" y="92" width="186" height="148" rx="14" fill="rgba(139,92,246,0.10)" stroke="rgba(139,92,246,0.42)" stroke-width="2"/>
+              <text x="117" y="138" text-anchor="middle" font-size="14" font-weight="800" fill="currentColor">機捷 A4 站</text>
+              <text x="117" y="160" text-anchor="middle" font-size="12" font-weight="700" fill="currentColor">新莊副都心站 2 號出口</text>
+              <text x="117" y="184" text-anchor="middle" font-size="11" fill="#64748b">步行約 5 分鐘至宏匯</text>
+              <line x1="210" y1="166" x2="246" y2="166" stroke="#64748b" stroke-width="2.5" stroke-dasharray="5 4" marker-end="url(#outArrowHead)"/>
+
+              <!-- 左下：中央路側人行道 -->
+              <rect x="24" y="256" width="186" height="196" rx="14" fill="rgba(148,163,184,0.10)" stroke="rgba(148,163,184,0.35)"/>
+              <text x="117" y="336" text-anchor="middle" font-size="14" font-weight="800" fill="currentColor">中央路側人行道</text>
+              <text x="117" y="360" text-anchor="middle" font-size="11" fill="#64748b">公車站牌・YouBike</text>
+              <text x="117" y="380" text-anchor="middle" font-size="11" fill="#64748b">側面電梯入口側</text>
+
+              <!-- 中央：宏匯廣場 HONHUI PLAZA -->
+              <rect x="230" y="92" width="460" height="360" rx="18" fill="rgba(37,99,235,0.06)" stroke="rgba(37,99,235,0.42)" stroke-width="2"/>
+              <text x="460" y="122" text-anchor="middle" font-size="16" font-weight="800" fill="currentColor">宏匯廣場 HONHUI PLAZA（新北大道四段 3 號）</text>
+
+              <rect x="252" y="138" width="416" height="86" rx="12" fill="rgba(245,158,11,0.12)" stroke="rgba(245,158,11,0.45)" stroke-dasharray="6 4"/>
+              <text x="460" y="174" text-anchor="middle" font-size="14" font-weight="800" fill="currentColor">1F 北側正門廣場 / 咖啡廊道</text>
+              <text x="460" y="196" text-anchor="middle" font-size="11" fill="#64748b">星巴克外・正門階梯（面新北大道四段）</text>
+
+              <rect x="252" y="238" width="248" height="106" rx="12" fill="rgba(37,99,235,0.10)" stroke="rgba(37,99,235,0.35)"/>
+              <text x="376" y="284" text-anchor="middle" font-size="13" font-weight="800" fill="currentColor">宏匯 1F 商場 / 側面手扶梯</text>
+              <text x="376" y="306" text-anchor="middle" font-size="11" fill="#64748b">搭電梯／手扶梯直達 8F Zepp</text>
+
+              <rect x="514" y="238" width="154" height="106" rx="12" fill="rgba(225,29,72,0.10)" stroke="rgba(225,29,72,0.4)"/>
+              <text x="591" y="284" text-anchor="middle" font-size="13" font-weight="800" fill="currentColor">8F Zepp 棟</text>
+              <text x="591" y="306" text-anchor="middle" font-size="11" fill="#64748b">點上方切「場館內」</text>
+
+              <rect x="252" y="356" width="416" height="78" rx="12" fill="rgba(5,150,105,0.10)" stroke="rgba(5,150,105,0.38)"/>
+              <text x="460" y="390" text-anchor="middle" font-size="14" font-weight="800" fill="currentColor">1F 戶外廣場 / 整隊與集合區</text>
+              <text x="460" y="412" text-anchor="middle" font-size="11" fill="#64748b">開演前常在此處發放應援物與面交</text>
+
+              <!-- 右側：願景公園與東側 -->
+              <rect x="710" y="92" width="226" height="218" rx="14" fill="rgba(16,185,129,0.10)" stroke="rgba(16,185,129,0.42)" stroke-width="2"/>
+              <text x="823" y="182" text-anchor="middle" font-size="15" font-weight="800" fill="currentColor">願景公園綠地</text>
+              <text x="823" y="206" text-anchor="middle" font-size="12" fill="#64748b">宏匯東側公園樹蔭區</text>
+              <text x="823" y="228" text-anchor="middle" font-size="11" fill="#64748b">長椅・涼爽發放聚集點</text>
+
+              <rect x="710" y="326" width="226" height="126" rx="14" fill="rgba(148,163,184,0.10)" stroke="rgba(148,163,184,0.35)"/>
+              <text x="823" y="384" text-anchor="middle" font-size="13" font-weight="700" fill="currentColor">東側停車場出入口</text>
+              <text x="823" y="406" text-anchor="middle" font-size="11" fill="#64748b">汽車／機車停放側</text>
+
+              <!-- 下方：昌平街／中原路側 -->
+              <rect x="24" y="468" width="912" height="54" rx="10" fill="rgba(148,163,184,0.12)" stroke="rgba(148,163,184,0.32)"/>
+              <text x="480" y="500" text-anchor="middle" font-size="14" font-weight="700" fill="currentColor">昌平街 / 中原路側人行道（宏匯廣場南側）</text>
+            </svg>
+            <div id="outdoorPinsLayer" class="indoor-pins-layer"></div>
+          </div>
+          <div id="indoorMapBox" class="hidden" onclick="onSchematicMapClick(event, '場館內', 'indoorMapBox')">
             <svg viewBox="0 0 960 540" xmlns="http://www.w3.org/2000/svg" aria-label="Zepp New Taipei 8F 真實相對位置示意圖">
               <defs>
                 <pattern id="gridPat" width="40" height="40" patternUnits="userSpaceOnUse">
@@ -4381,41 +4442,7 @@ function initLiveMapView() {
   if (!open) return;
 
   rebuildCheckinSupportSelect();
-  if (activeMapArea === "場館外") {
-    ensureOutdoorMap();
-    setTimeout(() => { if (outdoorMap) outdoorMap.invalidateSize(); }, 120);
-  }
   renderCheckins();
-}
-
-function ensureOutdoorMap() {
-  if (outdoorMap || typeof L === "undefined") return;
-  const box = document.getElementById("outdoorMapBox");
-  if (!box) return;
-  outdoorMap = L.map(box, { zoomControl: true }).setView(ZEPP_CENTER, 17);
-  L.tileLayer("https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png", {
-    maxZoom: 19,
-    attribution: "&copy; OpenStreetMap"
-  }).addTo(outdoorMap);
-
-  L.circleMarker(ZEPP_CENTER, {
-    radius: 8,
-    color: "#0f172a",
-    fillColor: "#f59e0b",
-    fillOpacity: 0.95,
-    weight: 2
-  }).addTo(outdoorMap).bindTooltip("Zepp New Taipei / 宏匯廣場", { permanent: false });
-
-  outdoorMarkersLayer = L.layerGroup().addTo(outdoorMap);
-
-  outdoorMap.on("click", ev => {
-    draftCoords = {
-      area: "場館外",
-      x: ev.latlng.lng.toFixed(6),
-      y: ev.latlng.lat.toFixed(6)
-    };
-    updateDraftPinDisplay();
-  });
 }
 
 function switchMapArea(area) {
@@ -4425,22 +4452,18 @@ function switchMapArea(area) {
   const inBox = document.getElementById("indoorMapBox");
   if (outBox) outBox.classList.toggle("hidden", area !== "場館外");
   if (inBox) inBox.classList.toggle("hidden", area !== "場館內");
-  if (area === "場館外") {
-    ensureOutdoorMap();
-    setTimeout(() => { if (outdoorMap) outdoorMap.invalidateSize(); }, 80);
-  }
   renderCheckins();
 }
 
-function onIndoorMapClick(ev) {
+function onSchematicMapClick(ev, area, boxId) {
   if (ev.target && ev.target.closest(".map-pin-chip")) return;
-  const box = document.getElementById("indoorMapBox");
+  const box = document.getElementById(boxId);
   if (!box) return;
   const rect = box.getBoundingClientRect();
   const xPct = Math.max(3, Math.min(97, ((ev.clientX - rect.left) / rect.width) * 100));
   const yPct = Math.max(5, Math.min(95, ((ev.clientY - rect.top) / rect.height) * 100));
   draftCoords = {
-    area: "場館內",
+    area: area,
     x: xPct.toFixed(1),
     y: yPct.toFixed(1)
   };
@@ -4454,18 +4477,7 @@ function updateDraftPinDisplay() {
       ? `<i class="fa-solid fa-check-circle" style="color:var(--green)"></i> 已選定：<b>${esc(draftCoords.area)}</b>（${esc(draftCoords.x)}, ${esc(draftCoords.y)}）`
       : "尚未點擊地圖定位";
   }
-  if (outdoorDraftMarker && outdoorMap) {
-    outdoorMap.removeLayer(outdoorDraftMarker);
-    outdoorDraftMarker = null;
-  }
-  if (draftCoords && draftCoords.area === "場館外" && outdoorMap && typeof L !== "undefined") {
-    const icon = L.divIcon({
-      className: "",
-      html: `<div class="leaflet-pin-label draft">📍 預選位置</div>`,
-      iconAnchor: [45, 16]
-    });
-    outdoorDraftMarker = L.marker([Number(draftCoords.y), Number(draftCoords.x)], { icon }).addTo(outdoorMap);
-  }
+  renderOutdoorPins();
   renderIndoorPins();
 }
 
@@ -4501,19 +4513,34 @@ function formatShortTime(dtStr) {
   return m ? m[1] : String(dtStr || "");
 }
 
-function renderIndoorPins() {
-  const layer = document.getElementById("indoorPinsLayer");
+function renderSchematicPins(layerId, area, list) {
+  const layer = document.getElementById(layerId);
   if (!layer) return;
-  const active = getActiveCheckins().filter(c => c.area === "場館內");
-  let html = active.map(c => `
-    <button type="button" class="map-pin-chip" style="left:${esc(c.x)}%;top:${esc(c.y)}%" onclick="openCheckinDetail('${esc(c.id)}')">
-      <i class="fa-solid fa-gift"></i> ${esc(c.author)}｜${esc(c.name)}｜至 ${esc(formatShortTime(c.expiresAt))}
-    </button>
-  `).join("");
-  if (draftCoords && draftCoords.area === "場館內") {
+  let html = list.map(c => {
+    const nx = Number(c.x);
+    const ny = Number(c.y);
+    const px = (!isNaN(nx) && nx >= 0 && nx <= 100) ? nx : 50;
+    const py = (!isNaN(ny) && ny >= 0 && ny <= 100) ? ny : 50;
+    return `
+      <button type="button" class="map-pin-chip" style="left:${px}%;top:${py}%" onclick="openCheckinDetail('${esc(c.id)}')">
+        <i class="fa-solid fa-gift"></i> ${esc(c.author)}｜${esc(c.name)}｜至 ${esc(formatShortTime(c.expiresAt))}
+      </button>
+    `;
+  }).join("");
+  if (draftCoords && draftCoords.area === area) {
     html += `<div class="map-pin-chip draft" style="left:${esc(draftCoords.x)}%;top:${esc(draftCoords.y)}%">📍 預選位置</div>`;
   }
   layer.innerHTML = html;
+}
+
+function renderOutdoorPins() {
+  const outList = getActiveCheckins().filter(c => c.area !== "場館內");
+  renderSchematicPins("outdoorPinsLayer", "場館外", outList);
+}
+
+function renderIndoorPins() {
+  const inList = getActiveCheckins().filter(c => c.area === "場館內");
+  renderSchematicPins("indoorPinsLayer", "場館內", inList);
 }
 
 function renderCheckins() {
@@ -4526,23 +4553,8 @@ function renderCheckins() {
   if (cntOut) cntOut.textContent = `(${outList.length})`;
   if (cntIn) cntIn.textContent = `(${inList.length})`;
 
+  renderOutdoorPins();
   renderIndoorPins();
-
-  if (outdoorMap && outdoorMarkersLayer && typeof L !== "undefined") {
-    outdoorMarkersLayer.clearLayers();
-    outList.forEach(c => {
-      const lat = Number(c.y);
-      const lng = Number(c.x);
-      if (isNaN(lat) || isNaN(lng)) return;
-      const icon = L.divIcon({
-        className: "",
-        html: `<div class="leaflet-pin-label">🎁 ${esc(c.author)}｜${esc(c.name)}｜至 ${esc(formatShortTime(c.expiresAt))}</div>`,
-        iconAnchor: [65, 16]
-      });
-      const marker = L.marker([lat, lng], { icon }).addTo(outdoorMarkersLayer);
-      marker.on("click", () => openCheckinDetail(c.id));
-    });
-  }
 }
 
 function openCheckinDetail(id) {
