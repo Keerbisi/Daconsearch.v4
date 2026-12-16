@@ -2547,66 +2547,82 @@ footer .tiny{font-size:.66rem;color:#4a435e;letter-spacing:.22em;margin-top:6px;
             <div id="outdoorPinsLayer" class="indoor-pins-layer"></div>
           </div>
           <div id="indoorMapBox" class="hidden" onclick="onSchematicMapClick(event, '場館內', 'indoorMapBox')">
-            <svg viewBox="0 0 960 540" xmlns="http://www.w3.org/2000/svg" aria-label="Zepp New Taipei 8F 真實相對位置示意圖">
+            <svg viewBox="0 0 960 540" xmlns="http://www.w3.org/2000/svg" aria-label="Zepp New Taipei 8F 實景相對位置示意圖">
               <defs>
                 <pattern id="gridPat" width="40" height="40" patternUnits="userSpaceOnUse">
                   <path d="M 40 0 L 0 0 0 40" fill="none" stroke="rgba(148,163,184,0.14)" stroke-width="1"/>
                 </pattern>
-                <marker id="arrowHead" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto">
-                  <path d="M0,0 L8,4 L0,8 Z" fill="#64748b"/>
+                <pattern id="elevHatch" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+                  <line x1="0" y1="0" x2="0" y2="12" stroke="rgba(100,116,139,0.45)" stroke-width="2"/>
+                </pattern>
+                <marker id="redArrow" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto">
+                  <path d="M0,0 L8,4 L0,8 Z" fill="#e11d48"/>
                 </marker>
               </defs>
               <rect width="960" height="540" fill="url(#gridPat)"/>
 
-              <!-- 左側：1F 上樓與 8F 影城走廊入口 -->
-              <rect x="24" y="24" width="230" height="230" rx="14" fill="rgba(37,99,235,0.08)" stroke="rgba(37,99,235,0.35)" stroke-width="2"/>
-              <text x="42" y="54" font-size="15" font-weight="800" fill="currentColor">1F 廣場 → 上 8F</text>
-              <rect x="42" y="72" width="194" height="76" rx="10" fill="rgba(37,99,235,0.10)" stroke="rgba(37,99,235,0.3)" stroke-dasharray="5 4"/>
-              <text x="139" y="106" text-anchor="middle" font-size="13" font-weight="700" fill="currentColor">1F 戶外廣場 / 整隊區</text>
-              <text x="139" y="126" text-anchor="middle" font-size="11" fill="#64748b">側面電梯・手扶梯上樓</text>
-              <rect x="42" y="162" width="194" height="72" rx="10" fill="rgba(5,150,105,0.10)" stroke="rgba(5,150,105,0.35)"/>
-              <text x="139" y="196" text-anchor="middle" font-size="13" font-weight="700" fill="currentColor">8F 電梯 / 手扶梯出口</text>
-              <text x="139" y="216" text-anchor="middle" font-size="11" fill="#64748b">出來沿走廊往內走</text>
+              <!-- 左側：餐酒 / Café 側 -->
+              <rect x="20" y="20" width="154" height="360" rx="14" fill="rgba(148,163,184,0.10)" stroke="rgba(148,163,184,0.35)" stroke-width="2"/>
+              <text x="97" y="190" text-anchor="middle" font-size="16" font-weight="800" fill="currentColor">餐酒 / Café</text>
+              <text x="97" y="216" text-anchor="middle" font-size="11" fill="#64748b">8F 左側通道旁</text>
 
-              <!-- 左下：8F 影城＆走廊動線 -->
-              <rect x="24" y="274" width="230" height="242" rx="14" fill="rgba(148,163,184,0.10)" stroke="rgba(148,163,184,0.35)" stroke-width="2"/>
-              <text x="139" y="382" text-anchor="middle" font-size="14" font-weight="800" fill="currentColor">8F 美麗新影城側</text>
-              <text x="139" y="404" text-anchor="middle" font-size="12" fill="#64748b">美食街 / 影城大廳走廊</text>
-              <text x="139" y="426" text-anchor="middle" font-size="11" fill="#64748b">（往角落走見 Zepp 燈牌）</text>
+              <!-- 上方左：置物櫃區（含直條隔間示意） -->
+              <rect x="192" y="20" width="194" height="162" rx="14" fill="rgba(245,158,11,0.12)" stroke="rgba(245,158,11,0.48)" stroke-width="2"/>
+              <line x1="230" y1="104" x2="230" y2="182" stroke="rgba(245,158,11,0.45)" stroke-width="2"/>
+              <line x1="270" y1="104" x2="270" y2="182" stroke="rgba(245,158,11,0.45)" stroke-width="2"/>
+              <line x1="310" y1="104" x2="310" y2="182" stroke="rgba(245,158,11,0.45)" stroke-width="2"/>
+              <line x1="350" y1="104" x2="350" y2="182" stroke="rgba(245,158,11,0.45)" stroke-width="2"/>
+              <text x="289" y="56" text-anchor="middle" font-size="15" font-weight="800" fill="currentColor">置物櫃區</text>
+              <text x="289" y="80" text-anchor="middle" font-size="11" fill="#64748b">793 個投幣式寄物櫃・旁有兌幣機</text>
 
-              <!-- 中央橫向主走廊 -->
-              <rect x="274" y="182" width="380" height="110" rx="12" fill="rgba(148,163,184,0.08)" stroke="rgba(148,163,184,0.3)" stroke-dasharray="6 4"/>
-              <text x="464" y="232" text-anchor="middle" font-size="14" font-weight="800" fill="currentColor">8F 主走廊動線</text>
-              <text x="464" y="254" text-anchor="middle" font-size="11" fill="#64748b">往右直走為 Zepp 入場口，斜對面即為置物櫃區</text>
-              <line x1="254" y1="210" x2="318" y2="210" stroke="#64748b" stroke-width="2.5" marker-end="url(#arrowHead)"/>
-              <line x1="590" y1="236" x2="656" y2="290" stroke="#64748b" stroke-width="2.5" marker-end="url(#arrowHead)"/>
+              <!-- 上方中：電梯（斜線區） -->
+              <rect x="398" y="20" width="84" height="162" rx="12" fill="url(#elevHatch)" stroke="rgba(100,116,139,0.55)" stroke-width="2"/>
+              <rect x="408" y="76" width="64" height="32" rx="8" fill="rgba(15,23,42,0.75)"/>
+              <text x="440" y="97" text-anchor="middle" font-size="13" font-weight="800" fill="#ffffff">電梯</text>
 
-              <!-- 右上／斜對面：8F 置物櫃區 -->
-              <rect x="274" y="24" width="380" height="138" rx="14" fill="rgba(245,158,11,0.12)" stroke="rgba(245,158,11,0.45)" stroke-width="2"/>
-              <text x="464" y="68" text-anchor="middle" font-size="15" font-weight="800" fill="currentColor">8F 置物櫃區（入場口斜對面）</text>
-              <text x="464" y="92" text-anchor="middle" font-size="12" fill="#64748b">793 個投幣式寄物櫃・旁有兌幣機</text>
-              <text x="464" y="114" text-anchor="middle" font-size="11" fill="#64748b">寄物前後常約在此處或走廊側牆面交</text>
+              <!-- 上方右：施工圍起來了 -->
+              <rect x="496" y="20" width="444" height="162" rx="14" fill="rgba(148,163,184,0.08)" stroke="rgba(148,163,184,0.45)" stroke-width="2" stroke-dasharray="8 6"/>
+              <text x="718" y="94" text-anchor="middle" font-size="16" font-weight="800" fill="#64748b">施工，圍起來了</text>
+              <text x="718" y="120" text-anchor="middle" font-size="12" fill="#64748b">目前圍籬封閉中</text>
 
-              <!-- 右上角：廁所／飲水區 -->
-              <rect x="674" y="24" width="262" height="138" rx="14" fill="rgba(148,163,184,0.10)" stroke="rgba(148,163,184,0.35)"/>
-              <text x="805" y="88" text-anchor="middle" font-size="13" font-weight="700" fill="currentColor">8F 商場洗手間 / 通道</text>
-              <text x="805" y="110" text-anchor="middle" font-size="11" fill="#64748b">置物櫃區旁側</text>
+              <!-- 中央橫向主走廊動線 -->
+              <rect x="192" y="196" width="632" height="122" rx="12" fill="rgba(148,163,184,0.07)" stroke="rgba(148,163,184,0.28)" stroke-dasharray="6 4"/>
+              <text x="510" y="284" text-anchor="middle" font-size="13" font-weight="700" fill="#64748b">8F 主走廊動線（手扶梯上來左轉直走 → 左側轉入 Zepp 入口）</text>
 
-              <!-- 下方右側：Zepp New Taipei 燈牌入口 → 前廳大廳 → 驗票口 -->
-              <rect x="274" y="314" width="662" height="202" rx="16" fill="rgba(225,29,72,0.06)" stroke="rgba(225,29,72,0.42)" stroke-width="2"/>
-              <text x="296" y="344" font-size="15" font-weight="800" fill="currentColor">Zepp New Taipei 場館區（走廊角落燈牌處）</text>
+              <!-- 動線紅箭頭：右下手扶梯上來 → 左轉沿走廊 → 向下轉入 A 入口 -->
+              <path d="M 888 450 L 888 242 L 775 242" fill="none" stroke="#e11d48" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#redArrow)"/>
+              <path d="M 630 242 L 254 242 L 254 388" fill="none" stroke="#e11d48" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#redArrow)"/>
 
-              <rect x="296" y="362" width="160" height="134" rx="12" fill="rgba(225,29,72,0.10)" stroke="rgba(225,29,72,0.38)"/>
-              <text x="376" y="422" text-anchor="middle" font-size="13" font-weight="800" fill="currentColor">Zepp 燈牌入口</text>
-              <text x="376" y="444" text-anchor="middle" font-size="11" fill="#64748b">正門外廊道</text>
+              <!-- 參考點標記 C 與 B -->
+              <circle cx="289" cy="212" r="14" fill="#0f172a" stroke="#ffffff" stroke-width="2"/>
+              <text x="289" y="217" text-anchor="middle" font-size="13" font-weight="800" fill="#ffffff">C</text>
+              <text x="310" y="216" font-size="11" font-weight="700" fill="#64748b">置物櫃前</text>
 
-              <rect x="474" y="362" width="256" height="134" rx="12" fill="rgba(225,29,72,0.08)" stroke="rgba(225,29,72,0.38)" stroke-dasharray="6 4"/>
-              <text x="602" y="420" text-anchor="middle" font-size="14" font-weight="800" fill="currentColor">Zepp 前廳大廳</text>
-              <text x="602" y="442" text-anchor="middle" font-size="11" fill="#64748b">物販區・應援物集中領取處</text>
+              <circle cx="705" cy="212" r="14" fill="#0f172a" stroke="#ffffff" stroke-width="2"/>
+              <text x="705" y="217" text-anchor="middle" font-size="13" font-weight="800" fill="#ffffff">B</text>
+              <text x="726" y="216" font-size="11" font-weight="700" fill="#64748b">走廊中後段</text>
 
-              <rect x="748" y="362" width="168" height="134" rx="12" fill="rgba(15,23,42,0.12)" stroke="rgba(148,163,184,0.45)"/>
-              <text x="832" y="422" text-anchor="middle" font-size="14" font-weight="800" fill="currentColor">驗票口 ＆ 廳內</text>
-              <text x="832" y="444" text-anchor="middle" font-size="11" fill="#64748b">入場後區域</text>
+              <!-- 下方左：A 入口通道 -->
+              <rect x="192" y="334" width="124" height="186" rx="14" fill="rgba(225,29,72,0.08)" stroke="rgba(225,29,72,0.42)" stroke-width="2"/>
+              <circle cx="254" cy="436" r="16" fill="#e11d48" stroke="#ffffff" stroke-width="2"/>
+              <text x="254" y="442" text-anchor="middle" font-size="14" font-weight="800" fill="#ffffff">A</text>
+              <text x="254" y="476" text-anchor="middle" font-size="12" font-weight="800" fill="currentColor">Zepp 入口</text>
+              <text x="254" y="496" text-anchor="middle" font-size="10.5" fill="#64748b">轉角燈牌處</text>
+
+              <!-- 下方中：Zepp New Taipei 正門 ＆ 場館區 -->
+              <rect x="332" y="334" width="492" height="186" rx="16" fill="rgba(225,29,72,0.06)" stroke="rgba(225,29,72,0.42)" stroke-width="2"/>
+              <text x="578" y="370" text-anchor="middle" font-size="16" font-weight="800" fill="currentColor">Zepp New Taipei 正門</text>
+              <rect x="352" y="388" width="236" height="114" rx="12" fill="rgba(225,29,72,0.08)" stroke="rgba(225,29,72,0.35)" stroke-dasharray="6 4"/>
+              <text x="470" y="442" text-anchor="middle" font-size="13" font-weight="800" fill="currentColor">前廳大廳 / 物販區</text>
+              <text x="470" y="464" text-anchor="middle" font-size="11" fill="#64748b">應援物集中領取處</text>
+              <rect x="604" y="388" width="200" height="114" rx="12" fill="rgba(15,23,42,0.10)" stroke="rgba(148,163,184,0.45)"/>
+              <text x="704" y="442" text-anchor="middle" font-size="13" font-weight="800" fill="currentColor">驗票口 ＆ 廳內</text>
+              <text x="704" y="464" text-anchor="middle" font-size="11" fill="#64748b">入場後區域</text>
+
+              <!-- 下方右：手扶梯 -->
+              <rect x="838" y="334" width="102" height="186" rx="14" fill="rgba(37,99,235,0.10)" stroke="rgba(37,99,235,0.42)" stroke-width="2"/>
+              <text x="889" y="486" text-anchor="middle" font-size="14" font-weight="800" fill="currentColor">手扶梯</text>
+              <text x="889" y="505" text-anchor="middle" font-size="10.5" fill="#64748b">上 8F 出口</text>
             </svg>
             <div id="indoorPinsLayer" class="indoor-pins-layer"></div>
           </div>
