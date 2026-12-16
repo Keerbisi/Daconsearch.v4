@@ -3922,6 +3922,11 @@ async function loadSupportSheet() {
   }
 }
 
+function getApiUrl() {
+  const el = document.getElementById("scriptUrlInput");
+  return el ? el.value.trim() : "";
+}
+
 async function submitSupportItem(e) {
   e.preventDefault();
   const ev1 = document.getElementById("supEvent1").value.trim();
