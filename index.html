@@ -3884,7 +3884,7 @@ function renderSupport() {
 
 async function loadSupportSheet() {
   try {
-    const t = await gviz("演出應援區", true);
+    const t = await gviz("演出應援區", true, 1);
     let heads = (t.cols || []).map(c => String(c.label || "").trim());
     let rows = t.rows || [];
     if (!heads.some(h => h.includes("活動名稱") || h.includes("應援物"))) {
@@ -4018,7 +4018,7 @@ let musicRows = [
   { ep:"countinue", n:"3", name:"countinue", sp:"", ym:"", ly:"" }
 ];
 
-function gviz(gid, byName) {
+function gviz(gid, byName, headersCount) {
   return new Promise((resolve, reject) => {
     const cb = "gv" + Math.abs([...String(gid)].reduce((h, c) => (h * 31 + c.charCodeAt(0)) | 0, 7)) + "_" + Date.now();
     const sc = document.createElement("script");
@@ -4026,6 +4026,8 @@ function gviz(gid, byName) {
     window[cb] = r => { done(); (r && r.status === "ok") ? resolve(r.table) : reject(new Error("sheet error")); };
     sc.onerror = () => { done(); reject(new Error("load fail")); };
     const qParam = gid === "" ? "" : (byName ? "sheet=" + encodeURIComponent(gid) + "&" : "gid=" + gid + "&");
+    const hParam = headersCount != null ? `headers=${headersCount}&` : "";
+    sc.src = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?${qParam}${hParam}tqx=responseHandler:${cb}`;
     sc.src = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?${qParam}tqx=responseHandler:${cb}`;
     document.head.appendChild(sc);
     setTimeout(() => { if (window[cb]) { done(); reject(new Error("timeout")); } }, 10000);
