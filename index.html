@@ -5,6 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>達康找片| 影片搜尋器</title>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
 <style>
 :root{
@@ -1651,6 +1653,165 @@ main{
 }
 .support-submit-status.ok{color:var(--green)}
 .support-submit-status.err{color:var(--red)}
+
+/* ===== Zepp Live Check-in Map (12/25-12/26) ===== */
+.live-map-card{
+  margin-bottom:26px;
+  background:var(--panel);
+  border:1px solid var(--line);
+  border-radius:22px;
+  padding:20px;
+}
+.live-map-head{
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  margin-bottom:14px;
+}
+.live-map-head h3{
+  margin:0;
+  font-size:1.12rem;
+  display:flex;
+  align-items:center;
+  gap:8px;
+}
+.live-map-head h3 i{color:var(--red)}
+.live-map-sub{
+  margin:4px 0 0;
+  font-size:.82rem;
+  color:var(--mute);
+}
+.live-map-gate{
+  padding:16px 18px;
+  border-radius:14px;
+  background:var(--bg-elev);
+  border:1px dashed var(--line-strong);
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  font-size:.86rem;
+  color:var(--mute);
+}
+.map-mode-tabs{
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  gap:8px;
+  margin-bottom:12px;
+}
+.map-mode-btn{
+  display:inline-flex;
+  align-items:center;
+  gap:7px;
+  padding:8px 14px;
+  border-radius:999px;
+  background:var(--bg-elev);
+  border:1px solid var(--line-strong);
+  font-size:.83rem;
+  font-weight:700;
+  color:var(--ink);
+  transition:all .18s ease;
+}
+.map-mode-btn.on{
+  background:var(--red);
+  border-color:var(--red);
+  color:var(--red-ink);
+}
+.map-stage{
+  position:relative;
+  border-radius:16px;
+  overflow:hidden;
+  border:1px solid var(--line-strong);
+  background:var(--bg-elev);
+}
+#outdoorMapBox{
+  width:100%;
+  height:390px;
+  z-index:1;
+}
+#indoorMapBox{
+  position:relative;
+  width:100%;
+  aspect-ratio:16/9;
+  min-height:320px;
+  background:var(--bg-elev);
+  cursor:crosshair;
+  user-select:none;
+}
+#indoorMapBox svg{
+  width:100%;
+  height:100%;
+  display:block;
+}
+.indoor-pins-layer{
+  position:absolute;
+  inset:0;
+  pointer-events:none;
+}
+.map-pin-chip{
+  position:absolute;
+  transform:translate(-50%,-100%);
+  pointer-events:auto;
+  display:inline-flex;
+  align-items:center;
+  gap:5px;
+  padding:5px 10px;
+  border-radius:999px;
+  background:var(--red);
+  color:var(--red-ink);
+  font-size:.74rem;
+  font-weight:700;
+  white-space:nowrap;
+  box-shadow:0 4px 12px rgba(0,0,0,.28);
+  border:2px solid #fff;
+  cursor:pointer;
+  transition:transform .15s ease;
+}
+.map-pin-chip:hover{transform:translate(-50%,-106%) scale(1.04);z-index:10}
+.map-pin-chip.draft{
+  background:var(--blue);
+  color:#fff;
+  animation:pulsePin 1.4s infinite;
+}
+@keyframes pulsePin{
+  0%,100%{box-shadow:0 0 0 0 rgba(37,99,235,.45)}
+  50%{box-shadow:0 0 0 8px rgba(37,99,235,0)}
+}
+.leaflet-pin-label{
+  background:var(--red);
+  color:#fff;
+  border:2px solid #fff;
+  border-radius:999px;
+  padding:4px 10px;
+  font-size:12px;
+  font-weight:700;
+  white-space:nowrap;
+  box-shadow:0 4px 12px rgba(0,0,0,.28);
+  cursor:pointer;
+}
+.leaflet-pin-label.draft{
+  background:var(--blue);
+}
+.checkin-form{
+  margin-top:16px;
+  padding-top:16px;
+  border-top:1px solid var(--line);
+}
+.checkin-coords-pill{
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  padding:6px 12px;
+  border-radius:10px;
+  background:var(--bg-elev);
+  border:1px solid var(--line-strong);
+  font-size:.8rem;
+  color:var(--ink);
+}
 .bowl-float-quote{
   position:fixed;
   bottom:90px;
@@ -2269,6 +2430,132 @@ footer .tiny{font-size:.66rem;color:#4a435e;letter-spacing:.22em;margin-top:6px;
       <button class="btn-subtle" onclick="goView('home')"><i class="fa-solid fa-arrow-left"></i> 回到找片首頁</button>
     </div>
 
+    <!-- Zepp New Taipei 場館內外應援定點地圖 (12/25-12/26 限定) -->
+    <div class="live-map-card" id="liveMapCard">
+      <div class="live-map-head">
+        <div>
+          <h3><i class="fa-solid fa-location-dot"></i>現場應援定點地圖（12/25–12/26 限定）</h3>
+          <p class="live-map-sub">Zepp New Taipei 場館內外即時發放位置回報，超過預計停留時間將自動移除</p>
+        </div>
+        <div style="display:flex;gap:8px;align-items:center">
+          <button type="button" class="btn-subtle" onclick="loadCheckinsSheet()" title="重新整理定位"><i class="fa-solid fa-rotate"></i> 重新整理</button>
+          <button type="button" id="mapPreviewToggleBtn" class="btn-subtle hidden" onclick="toggleMapPreviewMode()">預覽測試模式</button>
+        </div>
+      </div>
+
+      <div id="liveMapGate" class="live-map-gate hidden">
+        <span><i class="fa-regular fa-clock"></i> 此定點回報地圖僅於 <b>2026/12/25 – 12/26</b> 演唱會當日開放使用。</span>
+        <button type="button" class="btn-subtle" onclick="toggleMapPreviewMode()"><i class="fa-solid fa-flask"></i> 開啟預覽測試</button>
+      </div>
+
+      <div id="liveMapBody">
+        <div class="map-mode-tabs">
+          <button type="button" class="map-mode-btn on" data-area="場館外" onclick="switchMapArea('場館外')">
+            <i class="fa-solid fa-map-location-dot"></i> 場館外・宏匯周邊街道 <span id="cntOutdoor">(0)</span>
+          </button>
+          <button type="button" class="map-mode-btn" data-area="場館內" onclick="switchMapArea('場館內')">
+            <i class="fa-solid fa-building"></i> 場館內・Zepp 8F 廳外與樓層 <span id="cntIndoor">(0)</span>
+          </button>
+          <span style="font-size:.78rem;color:var(--mute);margin-left:auto"><i class="fa-solid fa-hand-pointer"></i> 點擊地圖即可設定你的發放位置，點擊圖釘可看詳細資訊</span>
+        </div>
+
+        <div class="map-stage">
+          <div id="outdoorMapBox"></div>
+          <div id="indoorMapBox" class="hidden" onclick="onIndoorMapClick(event)">
+            <svg viewBox="0 0 960 540" xmlns="http://www.w3.org/2000/svg" aria-label="Zepp New Taipei 8F 真實相對位置示意圖">
+              <defs>
+                <pattern id="gridPat" width="40" height="40" patternUnits="userSpaceOnUse">
+                  <path d="M 40 0 L 0 0 0 40" fill="none" stroke="rgba(148,163,184,0.14)" stroke-width="1"/>
+                </pattern>
+                <marker id="arrowHead" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto">
+                  <path d="M0,0 L8,4 L0,8 Z" fill="#64748b"/>
+                </marker>
+              </defs>
+              <rect width="960" height="540" fill="url(#gridPat)"/>
+
+              <!-- 左側：1F 上樓與 8F 影城走廊入口 -->
+              <rect x="24" y="24" width="230" height="230" rx="14" fill="rgba(37,99,235,0.08)" stroke="rgba(37,99,235,0.35)" stroke-width="2"/>
+              <text x="42" y="54" font-size="15" font-weight="800" fill="currentColor">1F 廣場 → 上 8F</text>
+              <rect x="42" y="72" width="194" height="76" rx="10" fill="rgba(37,99,235,0.10)" stroke="rgba(37,99,235,0.3)" stroke-dasharray="5 4"/>
+              <text x="139" y="106" text-anchor="middle" font-size="13" font-weight="700" fill="currentColor">1F 戶外廣場 / 整隊區</text>
+              <text x="139" y="126" text-anchor="middle" font-size="11" fill="#64748b">側面電梯・手扶梯上樓</text>
+              <rect x="42" y="162" width="194" height="72" rx="10" fill="rgba(5,150,105,0.10)" stroke="rgba(5,150,105,0.35)"/>
+              <text x="139" y="196" text-anchor="middle" font-size="13" font-weight="700" fill="currentColor">8F 電梯 / 手扶梯出口</text>
+              <text x="139" y="216" text-anchor="middle" font-size="11" fill="#64748b">出來沿走廊往內走</text>
+
+              <!-- 左下：8F 影城＆走廊動線 -->
+              <rect x="24" y="274" width="230" height="242" rx="14" fill="rgba(148,163,184,0.10)" stroke="rgba(148,163,184,0.35)" stroke-width="2"/>
+              <text x="139" y="382" text-anchor="middle" font-size="14" font-weight="800" fill="currentColor">8F 美麗新影城側</text>
+              <text x="139" y="404" text-anchor="middle" font-size="12" fill="#64748b">美食街 / 影城大廳走廊</text>
+              <text x="139" y="426" text-anchor="middle" font-size="11" fill="#64748b">（往角落走見 Zepp 燈牌）</text>
+
+              <!-- 中央橫向主走廊 -->
+              <rect x="274" y="182" width="380" height="110" rx="12" fill="rgba(148,163,184,0.08)" stroke="rgba(148,163,184,0.3)" stroke-dasharray="6 4"/>
+              <text x="464" y="232" text-anchor="middle" font-size="14" font-weight="800" fill="currentColor">8F 主走廊動線</text>
+              <text x="464" y="254" text-anchor="middle" font-size="11" fill="#64748b">往右直走為 Zepp 入場口，斜對面即為置物櫃區</text>
+              <line x1="254" y1="210" x2="318" y2="210" stroke="#64748b" stroke-width="2.5" marker-end="url(#arrowHead)"/>
+              <line x1="590" y1="236" x2="656" y2="290" stroke="#64748b" stroke-width="2.5" marker-end="url(#arrowHead)"/>
+
+              <!-- 右上／斜對面：8F 置物櫃區 -->
+              <rect x="274" y="24" width="380" height="138" rx="14" fill="rgba(245,158,11,0.12)" stroke="rgba(245,158,11,0.45)" stroke-width="2"/>
+              <text x="464" y="68" text-anchor="middle" font-size="15" font-weight="800" fill="currentColor">8F 置物櫃區（入場口斜對面）</text>
+              <text x="464" y="92" text-anchor="middle" font-size="12" fill="#64748b">793 個投幣式寄物櫃・旁有兌幣機</text>
+              <text x="464" y="114" text-anchor="middle" font-size="11" fill="#64748b">寄物前後常約在此處或走廊側牆面交</text>
+
+              <!-- 右上角：廁所／飲水區 -->
+              <rect x="674" y="24" width="262" height="138" rx="14" fill="rgba(148,163,184,0.10)" stroke="rgba(148,163,184,0.35)"/>
+              <text x="805" y="88" text-anchor="middle" font-size="13" font-weight="700" fill="currentColor">8F 商場洗手間 / 通道</text>
+              <text x="805" y="110" text-anchor="middle" font-size="11" fill="#64748b">置物櫃區旁側</text>
+
+              <!-- 下方右側：Zepp New Taipei 燈牌入口 → 前廳大廳 → 驗票口 -->
+              <rect x="274" y="314" width="662" height="202" rx="16" fill="rgba(225,29,72,0.06)" stroke="rgba(225,29,72,0.42)" stroke-width="2"/>
+              <text x="296" y="344" font-size="15" font-weight="800" fill="currentColor">Zepp New Taipei 場館區（走廊角落燈牌處）</text>
+
+              <rect x="296" y="362" width="160" height="134" rx="12" fill="rgba(225,29,72,0.10)" stroke="rgba(225,29,72,0.38)"/>
+              <text x="376" y="422" text-anchor="middle" font-size="13" font-weight="800" fill="currentColor">Zepp 燈牌入口</text>
+              <text x="376" y="444" text-anchor="middle" font-size="11" fill="#64748b">正門外廊道</text>
+
+              <rect x="474" y="362" width="256" height="134" rx="12" fill="rgba(225,29,72,0.08)" stroke="rgba(225,29,72,0.38)" stroke-dasharray="6 4"/>
+              <text x="602" y="420" text-anchor="middle" font-size="14" font-weight="800" fill="currentColor">Zepp 前廳大廳</text>
+              <text x="602" y="442" text-anchor="middle" font-size="11" fill="#64748b">物販區・應援物集中領取處</text>
+
+              <rect x="748" y="362" width="168" height="134" rx="12" fill="rgba(15,23,42,0.12)" stroke="rgba(148,163,184,0.45)"/>
+              <text x="832" y="422" text-anchor="middle" font-size="14" font-weight="800" fill="currentColor">驗票口 ＆ 廳內</text>
+              <text x="832" y="444" text-anchor="middle" font-size="11" fill="#64748b">入場後區域</text>
+            </svg>
+            <div id="indoorPinsLayer" class="indoor-pins-layer"></div>
+          </div>
+        </div>
+
+        <form id="checkinForm" class="checkin-form" onsubmit="submitCheckin(event)">
+          <div class="support-form-grid">
+            <div class="support-field">
+              <label for="chkSupportSelect">選擇你的應援物<span class="support-req">*必填</span></label>
+              <select id="chkSupportSelect" required>
+                <option value="" disabled selected>請先選擇已登記的應援物...</option>
+              </select>
+            </div>
+            <div class="support-field">
+              <label>已選地圖位置<span class="support-req">*請點上方地圖</span></label>
+              <div id="chkCoordsDisplay" class="checkin-coords-pill">尚未點擊地圖定位</div>
+            </div>
+            <div class="support-field">
+              <label for="chkSpotNote">位置補充說明<span class="support-opt">選填（例如：穿灰色外套、置物櫃旁）</span></label>
+              <input type="text" id="chkSpotNote" maxlength="80" placeholder="例如：8F 置物櫃旁、手拿牛皮紙袋...">
+            </div>
+            <div class="support-field">
+              <label for="chkExpiresTime">預計停留至（自動帶入當前時間：<span id="chkNowClock">--:--</span>）<span class="support-req">*必填</span></label>
+              <input type="time" id="chkExpiresTime" required>
+            </div>
+          </div>
+          <div class="support-form-actions">
+            <button type="submit" id="chkSubmitBtn" class="btn-action btn-go"><i class="fa-solid fa-location-crosshairs"></i> 發佈現場定位</button>
+            <span id="chkSubmitStatus" class="support-submit-status"></span>
+          </div>
+        </form>
+      </div>
+    </div>
+
     <div class="support-toolbar">
       <div class="support-select-wrap">
         <label for="supportEventSelect"><i class="fa-solid fa-filter"></i> 選擇演出活動</label>
@@ -2419,6 +2706,14 @@ footer .tiny{font-size:.66rem;color:#4a435e;letter-spacing:.22em;margin-top:6px;
       <button class="btn-subtle" onclick="closeSettings()">取消</button>
       <button id="connectBtn" class="btn-primary-sm" onclick="connectDatabase()">重新連線</button>
     </div>
+  </div>
+</div>
+
+<!-- Checkin Detail Modal -->
+<div id="checkinDetailModal" class="modal-backdrop" role="dialog" aria-modal="true" onclick="if(event.target===this)closeCheckinModal()">
+  <div class="modal-card" style="max-width:440px;text-align:left">
+    <button class="modal-close" onclick="closeCheckinModal()" aria-label="關閉視窗"><i class="fa-solid fa-xmark"></i></button>
+    <div id="checkinDetailBody"></div>
   </div>
 </div>
 
@@ -2699,7 +2994,7 @@ function setView(v) {
   document.querySelectorAll("[data-view]").forEach(b => b.classList.toggle("on", b.dataset.view === v));
   toggleDrawer(false);
   if (v === "favorites") renderFavorites();
-  if (v === "support") { rebuildSupportDropdown(); renderSupport(); }
+  if (v === "support") { rebuildSupportDropdown(); renderSupport(); initLiveMapView(); }
   window.scrollTo({ top: 0, behavior: "instant" });
 }
 function goView(v) {
@@ -3415,7 +3710,7 @@ function closeWelcome() {
 const DB_CACHE_KEY = "dacon_v4_db_cache";
 
 function hydrateDatabase(result) {
-  const SIDE_ONLY = /音樂|\bEP\b|敲碗|演出應援區/i;
+  const SIDE_ONLY = /音樂|\bEP\b|敲碗|演出應援區|現場定位/i;
   const originalCategories = Object.fromEntries(
     Object.entries(result.categories || {}).filter(([k]) => !SIDE_ONLY.test(k))
   );
@@ -3461,6 +3756,9 @@ function hydrateDatabase(result) {
 
   if (Array.isArray(result.support) && result.support.length > 0 && !supportFromSheet) {
     hydrateSupportRows(result.support);
+  }
+  if (Array.isArray(result.checkins) && !checkinsFromSheet) {
+    hydrateCheckinRows(result.checkins);
   }
   if (Array.isArray(result.calendar) && result.calendar.length > 0) {
     const hasV4Fields = result.calendar.some(e => e.購票連結 || e.演出地點 || e.售票狀態);
@@ -3837,6 +4135,7 @@ function hydrateSupportRows(list) {
   supportRows = items;
   rebuildSupportDropdown();
   renderSupport();
+  rebuildCheckinSupportSelect();
 }
 
 function renderSupport() {
@@ -3884,7 +4183,7 @@ function renderSupport() {
 
 async function loadSupportSheet() {
   try {
-    const t = await gviz("演出應援區", true);
+    const t = await gviz("演出應援區", true, 1);
     let heads = (t.cols || []).map(c => String(c.label || "").trim());
     let rows = t.rows || [];
     if (!heads.some(h => h.includes("活動名稱") || h.includes("應援物"))) {
@@ -3920,6 +4219,11 @@ async function loadSupportSheet() {
     rebuildSupportDropdown();
     renderSupport();
   }
+}
+
+function getApiUrl() {
+  const el = document.getElementById("scriptUrlInput");
+  return el ? el.value.trim() : "";
 }
 
 async function submitSupportItem(e) {
@@ -3997,6 +4301,415 @@ async function submitSupportItem(e) {
   }
 }
 
+/* ===== Zepp New Taipei Live Check-in Map ===== */
+const ZEPP_CENTER = [25.05985, 121.44945];
+let checkinsFromSheet = false;
+let checkinRows = [];
+let mapPreviewMode = /[?&]previewMap=1/i.test(location.search);
+let activeMapArea = "場館外";
+let draftCoords = null; // { area, x, y }
+let outdoorMap = null;
+let outdoorMarkersLayer = null;
+let outdoorDraftMarker = null;
+
+function getTaipeiDateStr() {
+  return new Intl.DateTimeFormat("en-CA", {
+    timeZone: "Asia/Taipei",
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit"
+  }).format(new Date());
+}
+
+function getTaipeiTimeHM(offsetMin = 0) {
+  const d = new Date(Date.now() + offsetMin * 60000);
+  return new Intl.DateTimeFormat("en-GB", {
+    timeZone: "Asia/Taipei",
+    hour: "2-digit",
+    minute: "2-digit",
+    hour12: false
+  }).format(d);
+}
+
+function isCheckinEventDay() {
+  const d = getTaipeiDateStr();
+  return d === "2026-12-25" || d === "2026-12-26";
+}
+
+function parseCheckinExpiryMs(str) {
+  const s = String(str || "").trim();
+  const m = s.match(/^(\d{4})[\/\-](\d{1,2})[\/\-](\d{1,2})\s+(\d{1,2}):(\d{2})/);
+  if (m) {
+    const iso = `${m[1]}-${m[2].padStart(2, "0")}-${m[3].padStart(2, "0")}T${m[4].padStart(2, "0")}:${m[5]}:00+08:00`;
+    return new Date(iso).getTime();
+  }
+  const t = Date.parse(s);
+  return isNaN(t) ? 0 : t;
+}
+
+function getActiveCheckins() {
+  const now = Date.now();
+  return checkinRows.filter(c => {
+    const ms = parseCheckinExpiryMs(c.expiresAt);
+    return ms > now;
+  });
+}
+
+function toggleMapPreviewMode() {
+  mapPreviewMode = !mapPreviewMode;
+  initLiveMapView();
+}
+
+function initLiveMapView() {
+  const gate = document.getElementById("liveMapGate");
+  const body = document.getElementById("liveMapBody");
+  const prevBtn = document.getElementById("mapPreviewToggleBtn");
+  const open = isCheckinEventDay() || mapPreviewMode;
+
+  if (gate) gate.classList.toggle("hidden", open);
+  if (body) body.classList.toggle("hidden", !open);
+  if (prevBtn) {
+    prevBtn.classList.toggle("hidden", isCheckinEventDay());
+    prevBtn.textContent = mapPreviewMode ? "關閉預覽測試" : "開啟預覽測試";
+  }
+
+  const clock = document.getElementById("chkNowClock");
+  if (clock) clock.textContent = getTaipeiTimeHM(0);
+  const expInput = document.getElementById("chkExpiresTime");
+  if (expInput && !expInput.value) expInput.value = getTaipeiTimeHM(60);
+
+  if (!open) return;
+
+  rebuildCheckinSupportSelect();
+  if (activeMapArea === "場館外") {
+    ensureOutdoorMap();
+    setTimeout(() => { if (outdoorMap) outdoorMap.invalidateSize(); }, 120);
+  }
+  renderCheckins();
+}
+
+function ensureOutdoorMap() {
+  if (outdoorMap || typeof L === "undefined") return;
+  const box = document.getElementById("outdoorMapBox");
+  if (!box) return;
+  outdoorMap = L.map(box, { zoomControl: true }).setView(ZEPP_CENTER, 17);
+  L.tileLayer("https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png", {
+    maxZoom: 19,
+    attribution: "&copy; OpenStreetMap"
+  }).addTo(outdoorMap);
+
+  L.circleMarker(ZEPP_CENTER, {
+    radius: 8,
+    color: "#0f172a",
+    fillColor: "#f59e0b",
+    fillOpacity: 0.95,
+    weight: 2
+  }).addTo(outdoorMap).bindTooltip("Zepp New Taipei / 宏匯廣場", { permanent: false });
+
+  outdoorMarkersLayer = L.layerGroup().addTo(outdoorMap);
+
+  outdoorMap.on("click", ev => {
+    draftCoords = {
+      area: "場館外",
+      x: ev.latlng.lng.toFixed(6),
+      y: ev.latlng.lat.toFixed(6)
+    };
+    updateDraftPinDisplay();
+  });
+}
+
+function switchMapArea(area) {
+  activeMapArea = area;
+  document.querySelectorAll(".map-mode-btn").forEach(b => b.classList.toggle("on", b.dataset.area === area));
+  const outBox = document.getElementById("outdoorMapBox");
+  const inBox = document.getElementById("indoorMapBox");
+  if (outBox) outBox.classList.toggle("hidden", area !== "場館外");
+  if (inBox) inBox.classList.toggle("hidden", area !== "場館內");
+  if (area === "場館外") {
+    ensureOutdoorMap();
+    setTimeout(() => { if (outdoorMap) outdoorMap.invalidateSize(); }, 80);
+  }
+  renderCheckins();
+}
+
+function onIndoorMapClick(ev) {
+  if (ev.target && ev.target.closest(".map-pin-chip")) return;
+  const box = document.getElementById("indoorMapBox");
+  if (!box) return;
+  const rect = box.getBoundingClientRect();
+  const xPct = Math.max(3, Math.min(97, ((ev.clientX - rect.left) / rect.width) * 100));
+  const yPct = Math.max(5, Math.min(95, ((ev.clientY - rect.top) / rect.height) * 100));
+  draftCoords = {
+    area: "場館內",
+    x: xPct.toFixed(1),
+    y: yPct.toFixed(1)
+  };
+  updateDraftPinDisplay();
+}
+
+function updateDraftPinDisplay() {
+  const pill = document.getElementById("chkCoordsDisplay");
+  if (pill) {
+    pill.innerHTML = draftCoords
+      ? `<i class="fa-solid fa-check-circle" style="color:var(--green)"></i> 已選定：<b>${esc(draftCoords.area)}</b>（${esc(draftCoords.x)}, ${esc(draftCoords.y)}）`
+      : "尚未點擊地圖定位";
+  }
+  if (outdoorDraftMarker && outdoorMap) {
+    outdoorMap.removeLayer(outdoorDraftMarker);
+    outdoorDraftMarker = null;
+  }
+  if (draftCoords && draftCoords.area === "場館外" && outdoorMap && typeof L !== "undefined") {
+    const icon = L.divIcon({
+      className: "",
+      html: `<div class="leaflet-pin-label draft">📍 預選位置</div>`,
+      iconAnchor: [45, 16]
+    });
+    outdoorDraftMarker = L.marker([Number(draftCoords.y), Number(draftCoords.x)], { icon }).addTo(outdoorMap);
+  }
+  renderIndoorPins();
+}
+
+function rebuildCheckinSupportSelect() {
+  const sel = document.getElementById("chkSupportSelect");
+  if (!sel) return;
+  const prev = sel.value;
+  sel.innerHTML = `<option value="" disabled ${prev ? "" : "selected"}>請先選擇已登記的應援物...</option>` +
+    supportRows.map((item, idx) => `<option value="${idx}">${esc(item.name)} — ${esc(item.author)}</option>`).join("");
+  if (prev !== "" && supportRows[Number(prev)]) sel.value = prev;
+}
+
+function hydrateCheckinRows(list) {
+  checkinRows = (list || []).map(r => ({
+    id: String(r.id || r.定位ID || "").trim(),
+    area: String(r.area || r.區域 || "場館外").trim(),
+    x: String(r.x || r.X或經度 || "").trim(),
+    y: String(r.y || r.Y或緯度 || "").trim(),
+    spotNote: String(r.spotNote || r.位置補充 || "").trim(),
+    name: String(r.name || r.應援物名稱 || "").trim(),
+    author: String(r.author || r.作者 || "").trim(),
+    url: String(r.url || r.threads連結 || "").trim(),
+    thumb: String(r.thumb || r.縮圖連結 || "").trim(),
+    note: String(r.note || r.備註 || "").trim(),
+    reportedAt: String(r.reportedAt || r.回報時間 || "").trim(),
+    expiresAt: String(r.expiresAt || r.預計停留至 || "").trim()
+  }));
+  renderCheckins();
+}
+
+function formatShortTime(dtStr) {
+  const m = String(dtStr || "").match(/(\d{1,2}:\d{2})$/);
+  return m ? m[1] : String(dtStr || "");
+}
+
+function renderIndoorPins() {
+  const layer = document.getElementById("indoorPinsLayer");
+  if (!layer) return;
+  const active = getActiveCheckins().filter(c => c.area === "場館內");
+  let html = active.map(c => `
+    <button type="button" class="map-pin-chip" style="left:${esc(c.x)}%;top:${esc(c.y)}%" onclick="openCheckinDetail('${esc(c.id)}')">
+      <i class="fa-solid fa-gift"></i> ${esc(c.author)}｜${esc(c.name)}｜至 ${esc(formatShortTime(c.expiresAt))}
+    </button>
+  `).join("");
+  if (draftCoords && draftCoords.area === "場館內") {
+    html += `<div class="map-pin-chip draft" style="left:${esc(draftCoords.x)}%;top:${esc(draftCoords.y)}%">📍 預選位置</div>`;
+  }
+  layer.innerHTML = html;
+}
+
+function renderCheckins() {
+  const active = getActiveCheckins();
+  const outList = active.filter(c => c.area !== "場館內");
+  const inList = active.filter(c => c.area === "場館內");
+
+  const cntOut = document.getElementById("cntOutdoor");
+  const cntIn = document.getElementById("cntIndoor");
+  if (cntOut) cntOut.textContent = `(${outList.length})`;
+  if (cntIn) cntIn.textContent = `(${inList.length})`;
+
+  renderIndoorPins();
+
+  if (outdoorMap && outdoorMarkersLayer && typeof L !== "undefined") {
+    outdoorMarkersLayer.clearLayers();
+    outList.forEach(c => {
+      const lat = Number(c.y);
+      const lng = Number(c.x);
+      if (isNaN(lat) || isNaN(lng)) return;
+      const icon = L.divIcon({
+        className: "",
+        html: `<div class="leaflet-pin-label">🎁 ${esc(c.author)}｜${esc(c.name)}｜至 ${esc(formatShortTime(c.expiresAt))}</div>`,
+        iconAnchor: [65, 16]
+      });
+      const marker = L.marker([lat, lng], { icon }).addTo(outdoorMarkersLayer);
+      marker.on("click", () => openCheckinDetail(c.id));
+    });
+  }
+}
+
+function openCheckinDetail(id) {
+  const item = getActiveCheckins().find(c => c.id === id);
+  if (!item) return;
+  const msLeft = Math.max(0, Math.round((parseCheckinExpiryMs(item.expiresAt) - Date.now()) / 60000));
+  const safeThumb = /^https?:\/\//i.test(item.thumb || "") ? item.thumb : "";
+  const safeUrl = /^https?:\/\//i.test(item.url || "") ? item.url : "";
+  const body = document.getElementById("checkinDetailBody");
+  if (body) {
+    body.innerHTML = `
+      ${safeThumb ? `<div class="support-thumb" style="margin-bottom:12px"><img src="${esc(safeThumb)}" alt="${esc(item.name)}" referrerpolicy="no-referrer"></div>` : ""}
+      <span class="support-event-tag" style="margin-bottom:8px"><i class="fa-solid fa-location-dot"></i> ${esc(item.area)}${item.spotNote ? " ・ " + esc(item.spotNote) : ""}</span>
+      <h3 class="display" style="margin:4px 0 6px;font-size:1.2rem">${esc(item.name)}</h3>
+      <div style="font-size:.88rem;color:var(--mute);margin-bottom:10px">創作者：<b>${esc(item.author)}</b></div>
+      <div style="font-size:.82rem;background:var(--panel);padding:10px 12px;border-radius:12px;margin-bottom:12px;line-height:1.6">
+        <div><i class="fa-regular fa-clock"></i> 回報時間：${esc(item.reportedAt)}</div>
+        <div><i class="fa-solid fa-hourglass-half" style="color:var(--red)"></i> 預計停留至：<b>${esc(formatShortTime(item.expiresAt))}</b>（約剩 ${msLeft} 分鐘）</div>
+      </div>
+      ${item.note ? `<p class="support-note" style="margin-bottom:12px">${esc(item.note)}</p>` : ""}
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        ${safeUrl ? `<a class="btn-action btn-go" style="flex:1;justify-content:center" href="${esc(safeUrl)}" target="_blank" rel="noopener"><i class="fa-brands fa-threads"></i> 前往 Threads 貼文</a>` : ""}
+        <button type="button" class="btn-subtle" onclick="deleteCheckinPin('${esc(item.id)}')"><i class="fa-solid fa-trash"></i> 提前撤除</button>
+      </div>
+    `;
+  }
+  const modal = document.getElementById("checkinDetailModal");
+  if (modal) modal.classList.add("show");
+}
+
+function closeCheckinModal() {
+  const modal = document.getElementById("checkinDetailModal");
+  if (modal) modal.classList.remove("show");
+}
+
+async function loadCheckinsSheet() {
+  try {
+    const t = await gviz("現場定位", true, 1);
+    const rows = t.rows || [];
+    const parsed = rows.map(r => ({
+      id: cell(r, 0),
+      area: cell(r, 1),
+      x: cell(r, 2),
+      y: cell(r, 3),
+      spotNote: cell(r, 4),
+      name: cell(r, 5),
+      author: cell(r, 6),
+      url: cell(r, 7),
+      thumb: cell(r, 8),
+      note: cell(r, 9),
+      reportedAt: cell(r, 10),
+      expiresAt: cell(r, 11)
+    })).filter(r => r.id && r.name);
+    checkinsFromSheet = true;
+    hydrateCheckinRows(parsed);
+  } catch (e) {}
+}
+
+async function submitCheckin(e) {
+  e.preventDefault();
+  const sel = document.getElementById("chkSupportSelect");
+  const spotNote = document.getElementById("chkSpotNote").value.trim();
+  const expTime = document.getElementById("chkExpiresTime").value.trim();
+  const statusEl = document.getElementById("chkSubmitStatus");
+  const btn = document.getElementById("chkSubmitBtn");
+
+  const setStatus = (msg, cls) => {
+    if (!statusEl) return;
+    statusEl.textContent = msg;
+    statusEl.className = "support-submit-status" + (cls ? " " + cls : "");
+  };
+
+  if (!sel || sel.value === "" || !supportRows[Number(sel.value)]) {
+    setStatus("請先選擇應援物。", "err");
+    return;
+  }
+  if (!draftCoords) {
+    setStatus("請先在上方地圖點選你的發放位置。", "err");
+    return;
+  }
+  if (!expTime) {
+    setStatus("請選擇預計停留時間。", "err");
+    return;
+  }
+
+  const todayStr = getTaipeiDateStr().replace(/-/g, "/");
+  const expiresAt = `${todayStr} ${expTime}`;
+  if (parseCheckinExpiryMs(expiresAt) <= Date.now()) {
+    setStatus("預計停留時間必須晚於目前時間。", "err");
+    return;
+  }
+
+  const item = supportRows[Number(sel.value)];
+  btn.disabled = true;
+  const origHtml = btn.innerHTML;
+  btn.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i> 發佈中...`;
+  setStatus("正在同步現場定位...", "");
+
+  try {
+    const res = await fetch(getApiUrl(), {
+      method: "POST",
+      headers: { "Content-Type": "text/plain;charset=utf-8" },
+      body: JSON.stringify({
+        action: "submitCheckin",
+        previewMode: mapPreviewMode,
+        area: draftCoords.area,
+        x: draftCoords.x,
+        y: draftCoords.y,
+        spotNote,
+        name: item.name,
+        author: item.author,
+        url: item.url,
+        thumb: item.thumb,
+        note: item.note,
+        expiresAt
+      })
+    });
+    const text = await res.text();
+    const json = JSON.parse(text);
+    if (!json || json.ok !== true) throw new Error((json && json.error) || "定位寫入失敗");
+
+    if (Array.isArray(json.checkins)) {
+      hydrateCheckinRows(json.checkins);
+    } else {
+      checkinRows.push({
+        id: json.id || ("chk_" + Date.now()),
+        area: draftCoords.area,
+        x: draftCoords.x,
+        y: draftCoords.y,
+        spotNote,
+        name: item.name,
+        author: item.author,
+        url: item.url,
+        thumb: item.thumb,
+        note: item.note,
+        reportedAt: json.reportedAt || `${todayStr} ${getTaipeiTimeHM(0)}`,
+        expiresAt
+      });
+      renderCheckins();
+    }
+    draftCoords = null;
+    updateDraftPinDisplay();
+    document.getElementById("chkSpotNote").value = "";
+    setStatus("現場定位已發佈！", "ok");
+    showToast("現場定位發佈成功！");
+  } catch (err) {
+    setStatus("發佈失敗：" + (err.message || "請確認 Apps Script 已更新並重新部署"), "err");
+  } finally {
+    btn.disabled = false;
+    btn.innerHTML = origHtml;
+  }
+}
+
+async function deleteCheckinPin(id) {
+  checkinRows = checkinRows.filter(c => c.id !== id);
+  renderCheckins();
+  closeCheckinModal();
+  showToast("已撤除現場定位");
+  try {
+    await fetch(getApiUrl(), {
+      method: "POST",
+      headers: { "Content-Type": "text/plain;charset=utf-8" },
+      body: JSON.stringify({ action: "deleteCheckin", id })
+    });
+  } catch (e) {}
+}
+
 /* ===== Music EP & Lyrics ===== */
 const SHEET_ID = "1Va3cEGJC4aDSO8acVAa8DY3MUm9d6p8HwjadrZqmQz4";
 const GID_MUSIC = "687732975";
@@ -4013,7 +4726,7 @@ let musicRows = [
   { ep:"countinue", n:"3", name:"countinue", sp:"", ym:"", ly:"" }
 ];
 
-function gviz(gid, byName) {
+function gviz(gid, byName, headersCount) {
   return new Promise((resolve, reject) => {
     const cb = "gv" + Math.abs([...String(gid)].reduce((h, c) => (h * 31 + c.charCodeAt(0)) | 0, 7)) + "_" + Date.now();
     const sc = document.createElement("script");
@@ -4021,7 +4734,8 @@ function gviz(gid, byName) {
     window[cb] = r => { done(); (r && r.status === "ok") ? resolve(r.table) : reject(new Error("sheet error")); };
     sc.onerror = () => { done(); reject(new Error("load fail")); };
     const qParam = gid === "" ? "" : (byName ? "sheet=" + encodeURIComponent(gid) + "&" : "gid=" + gid + "&");
-    sc.src = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?${qParam}tqx=responseHandler:${cb}`;
+    const hParam = headersCount != null ? `headers=${headersCount}&` : "";
+    sc.src = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?${qParam}${hParam}tqx=responseHandler:${cb}`;
     document.head.appendChild(sc);
     setTimeout(() => { if (window[cb]) { done(); reject(new Error("timeout")); } }, 10000);
   });
@@ -4378,7 +5092,16 @@ loadBowl();
 renderCalendar(OPENTIX_VERIFIED_SHOWS);
 loadCalendarSheet();
 loadSupportSheet();
+loadCheckinsSheet();
 loadMusicSheet();
+setInterval(() => {
+  const clock = document.getElementById("chkNowClock");
+  if (clock) clock.textContent = getTaipeiTimeHM(0);
+  if (document.getElementById("view-support")?.classList.contains("active")) renderCheckins();
+}, 15000);
+setInterval(() => {
+  if (!document.hidden && document.getElementById("view-support")?.classList.contains("active")) loadCheckinsSheet();
+}, 30000);
 loadBoardDate();
 setView(location.hash.slice(1) || "home");
 setInterval(() => { if (!document.hidden) loadBowl(); }, 20000);
