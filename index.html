@@ -1751,28 +1751,52 @@ main{
 }
 .map-pin-chip{
   position:absolute;
-  transform:translate(-50%,-100%);
+  transform:translate(-50%, calc(-100% - 7px));
   pointer-events:auto;
   display:inline-flex;
   align-items:center;
-  gap:5px;
-  padding:5px 10px;
+  gap:4px;
+  padding:3px 8px;
   border-radius:999px;
   background:var(--red);
   color:var(--red-ink);
-  font-size:.74rem;
+  font-size:.68rem;
   font-weight:700;
+  line-height:1.25;
   white-space:nowrap;
-  box-shadow:0 4px 12px rgba(0,0,0,.28);
-  border:2px solid #fff;
+  box-shadow:0 3px 10px rgba(0,0,0,.28);
+  border:1.5px solid #fff;
   cursor:pointer;
   transition:transform .15s ease;
 }
-.map-pin-chip:hover{transform:translate(-50%,-106%) scale(1.04);z-index:10}
+.map-pin-chip::before{
+  content:"";
+  position:absolute;
+  left:50%;
+  top:100%;
+  transform:translateX(-50%);
+  border-left:6px solid transparent;
+  border-right:6px solid transparent;
+  border-top:8px solid #fff;
+}
+.map-pin-chip::after{
+  content:"";
+  position:absolute;
+  left:50%;
+  top:100%;
+  transform:translateX(-50%);
+  border-left:4.5px solid transparent;
+  border-right:4.5px solid transparent;
+  border-top:6px solid var(--red);
+}
+.map-pin-chip:hover{transform:translate(-50%, calc(-100% - 9px)) scale(1.05);z-index:10}
 .map-pin-chip.draft{
   background:var(--blue);
   color:#fff;
   animation:pulsePin 1.4s infinite;
+}
+.map-pin-chip.draft::after{
+  border-top-color:var(--blue);
 }
 @keyframes pulsePin{
   0%,100%{box-shadow:0 0 0 0 rgba(37,99,235,.45)}
@@ -2431,8 +2455,8 @@ footer .tiny{font-size:.66rem;color:#4a435e;letter-spacing:.22em;margin-top:6px;
     <div class="live-map-card" id="liveMapCard">
       <div class="live-map-head">
         <div>
-          <h3><i class="fa-solid fa-location-dot"></i>【測試中】現場應援定點地圖（12/25–12/26 限定）</h3>
-          <p class="live-map-sub">Zepp New Taipei 場館內外應援位置回報，超過預計停留時間將自動移除</p>
+          <h3><i class="fa-solid fa-location-dot"></i>現場應援定點地圖（12/25–12/26 限定）</h3>
+          <p class="live-map-sub">Zepp New Taipei 場館內外即時發放位置回報，超過預計停留時間將自動移除</p>
         </div>
         <div style="display:flex;gap:8px;align-items:center">
           <button type="button" class="btn-subtle" onclick="loadCheckinsSheet()" title="重新整理定位"><i class="fa-solid fa-rotate"></i> 重新整理</button>
@@ -2503,14 +2527,14 @@ footer .tiny{font-size:.66rem;color:#4a435e;letter-spacing:.22em;margin-top:6px;
               <text x="591" y="306" text-anchor="middle" font-size="11" fill="#64748b">點上方切「場館內」</text>
 
               <rect x="252" y="356" width="416" height="78" rx="12" fill="rgba(5,150,105,0.10)" stroke="rgba(5,150,105,0.38)"/>
-              <text x="460" y="390" text-anchor="middle" font-size="14" font-weight="800" fill="currentColor">1F 戶外廣場</text>
-              <text x="460" y="412" text-anchor="middle" font-size="11" fill="#64748b">  </text>
+              <text x="460" y="390" text-anchor="middle" font-size="14" font-weight="800" fill="currentColor">1F 戶外廣場 / 整隊與集合區</text>
+              <text x="460" y="412" text-anchor="middle" font-size="11" fill="#64748b">開演前常在此處發放應援物與面交</text>
 
               <!-- 右側：願景公園與東側 -->
               <rect x="710" y="92" width="226" height="218" rx="14" fill="rgba(16,185,129,0.10)" stroke="rgba(16,185,129,0.42)" stroke-width="2"/>
               <text x="823" y="182" text-anchor="middle" font-size="15" font-weight="800" fill="currentColor">願景公園綠地</text>
               <text x="823" y="206" text-anchor="middle" font-size="12" fill="#64748b">宏匯東側公園樹蔭區</text>
-              <text x="823" y="228" text-anchor="middle" font-size="11" fill="#64748b">長椅</text>
+              <text x="823" y="228" text-anchor="middle" font-size="11" fill="#64748b">長椅・涼爽發放聚集點</text>
 
               <rect x="710" y="326" width="226" height="126" rx="14" fill="rgba(148,163,184,0.10)" stroke="rgba(148,163,184,0.35)"/>
               <text x="823" y="384" text-anchor="middle" font-size="13" font-weight="700" fill="currentColor">東側停車場出入口</text>
@@ -2578,7 +2602,7 @@ footer .tiny{font-size:.66rem;color:#4a435e;letter-spacing:.22em;margin-top:6px;
 
               <rect x="474" y="362" width="256" height="134" rx="12" fill="rgba(225,29,72,0.08)" stroke="rgba(225,29,72,0.38)" stroke-dasharray="6 4"/>
               <text x="602" y="420" text-anchor="middle" font-size="14" font-weight="800" fill="currentColor">Zepp 前廳大廳</text>
-              <text x="602" y="442" text-anchor="middle" font-size="11" fill="#64748b">物販區</text>
+              <text x="602" y="442" text-anchor="middle" font-size="11" fill="#64748b">物販區・應援物集中領取處</text>
 
               <rect x="748" y="362" width="168" height="134" rx="12" fill="rgba(15,23,42,0.12)" stroke="rgba(148,163,184,0.45)"/>
               <text x="832" y="422" text-anchor="middle" font-size="14" font-weight="800" fill="currentColor">驗票口 ＆ 廳內</text>
@@ -4399,6 +4423,14 @@ function isCheckinEventDay() {
 
 function parseCheckinExpiryMs(str) {
   const s = String(str || "").trim();
+  const g = s.match(/^Date\((\d{4}),\s*(\d{1,2}),\s*(\d{1,2})(?:,\s*(\d{1,2}),\s*(\d{1,2}))?/);
+  if (g) {
+    const mo = String(Number(g[2]) + 1).padStart(2, "0");
+    const dy = String(g[3]).padStart(2, "0");
+    const hr = String(g[4] || "0").padStart(2, "0");
+    const mn = String(g[5] || "0").padStart(2, "0");
+    return new Date(`${g[1]}-${mo}-${dy}T${hr}:${mn}:00+08:00`).getTime();
+  }
   const m = s.match(/^(\d{4})[\/\-](\d{1,2})[\/\-](\d{1,2})\s+(\d{1,2}):(\d{2})/);
   if (m) {
     const iso = `${m[1]}-${m[2].padStart(2, "0")}-${m[3].padStart(2, "0")}T${m[4].padStart(2, "0")}:${m[5]}:00+08:00`;
@@ -4470,6 +4502,12 @@ function onSchematicMapClick(ev, area, boxId) {
   updateDraftPinDisplay();
 }
 
+function clearDraftPin(ev) {
+  if (ev) ev.stopPropagation();
+  draftCoords = null;
+  updateDraftPinDisplay();
+}
+
 function updateDraftPinDisplay() {
   const pill = document.getElementById("chkCoordsDisplay");
   if (pill) {
@@ -4509,8 +4547,11 @@ function hydrateCheckinRows(list) {
 }
 
 function formatShortTime(dtStr) {
-  const m = String(dtStr || "").match(/(\d{1,2}:\d{2})$/);
-  return m ? m[1] : String(dtStr || "");
+  const s = String(dtStr || "").trim();
+  const g = s.match(/^Date\(\d{4},\s*\d{1,2},\s*\d{1,2},\s*(\d{1,2}),\s*(\d{1,2})/);
+  if (g) return `${String(g[1]).padStart(2, "0")}:${String(g[2]).padStart(2, "0")}`;
+  const m = s.match(/(\d{1,2}:\d{2})(?::\d{2})?$/);
+  return m ? m[1] : s;
 }
 
 function renderSchematicPins(layerId, area, list) {
@@ -4528,7 +4569,7 @@ function renderSchematicPins(layerId, area, list) {
     `;
   }).join("");
   if (draftCoords && draftCoords.area === area) {
-    html += `<div class="map-pin-chip draft" style="left:${esc(draftCoords.x)}%;top:${esc(draftCoords.y)}%">📍 預選位置</div>`;
+    html += `<button type="button" class="map-pin-chip draft" title="點擊移除預選位置" style="left:${esc(draftCoords.x)}%;top:${esc(draftCoords.y)}%" onclick="clearDraftPin(event)">📍 預選位置 ✕</button>`;
   }
   layer.innerHTML = html;
 }
@@ -4594,6 +4635,7 @@ async function loadCheckinsSheet() {
   try {
     const t = await gviz("現場定位", true, 1);
     const rows = t.rows || [];
+    const cellFmt = (r, i) => (r.c && r.c[i] && r.c[i].f) ? String(r.c[i].f).trim() : cell(r, i);
     const parsed = rows.map(r => ({
       id: cell(r, 0),
       area: cell(r, 1),
@@ -4605,8 +4647,8 @@ async function loadCheckinsSheet() {
       url: cell(r, 7),
       thumb: cell(r, 8),
       note: cell(r, 9),
-      reportedAt: cell(r, 10),
-      expiresAt: cell(r, 11)
+      reportedAt: cellFmt(r, 10),
+      expiresAt: cellFmt(r, 11)
     })).filter(r => r.id && r.name);
     checkinsFromSheet = true;
     hydrateCheckinRows(parsed);
