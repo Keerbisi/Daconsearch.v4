@@ -2284,7 +2284,6 @@ footer .tiny{font-size:.66rem;color:#4a435e;letter-spacing:.22em;margin-top:6px;
     <div class="support-submit-card">
       <h3><i class="fa-solid fa-paper-plane"></i>應援物投稿</h3>
       <p>歡迎投稿你製作或整理到的演出應援物！</p>
-      <p>目前僅上架有完整發放資訊的應援貼文，以貼文篇數上架。</p>
       <form id="supportSubmitForm" onsubmit="submitSupportItem(event)">
         <datalist id="supportEventSuggestions"></datalist>
         <div class="support-form-grid">
@@ -2546,7 +2545,7 @@ footer .tiny{font-size:.66rem;color:#4a435e;letter-spacing:.22em;margin-top:6px;
     <a href="https://docs.google.com/spreadsheets/d/1Va3cEGJC4aDSO8acVAa8DY3MUm9d6p8HwjadrZqmQz4/edit?usp=sharing" target="_blank" rel="noopener">共享資料庫表單</a>
     <button onclick="openWelcome()">使用說明</button>
   </div>
-  <div style="font-size:.72rem;color:var(--dim);margin-top:4px">當前版本：v4.2</div>
+  <div style="font-size:.72rem;color:var(--dim);margin-top:4px">當前版本：v4</div>
   <div class="tiny">才不是才不對才不是這樣勒菩提薩摩訶</div>
 </footer>
 
@@ -3885,7 +3884,7 @@ function renderSupport() {
 
 async function loadSupportSheet() {
   try {
-    const t = await gviz("演出應援區", true, 1);
+    const t = await gviz("演出應援區", true);
     let heads = (t.cols || []).map(c => String(c.label || "").trim());
     let rows = t.rows || [];
     if (!heads.some(h => h.includes("活動名稱") || h.includes("應援物"))) {
@@ -3921,11 +3920,6 @@ async function loadSupportSheet() {
     rebuildSupportDropdown();
     renderSupport();
   }
-}
-
-function getApiUrl() {
-  const el = document.getElementById("scriptUrlInput");
-  return el ? el.value.trim() : "";
 }
 
 async function submitSupportItem(e) {
@@ -4019,7 +4013,7 @@ let musicRows = [
   { ep:"countinue", n:"3", name:"countinue", sp:"", ym:"", ly:"" }
 ];
 
-function gviz(gid, byName, headersCount) {
+function gviz(gid, byName) {
   return new Promise((resolve, reject) => {
     const cb = "gv" + Math.abs([...String(gid)].reduce((h, c) => (h * 31 + c.charCodeAt(0)) | 0, 7)) + "_" + Date.now();
     const sc = document.createElement("script");
@@ -4027,8 +4021,7 @@ function gviz(gid, byName, headersCount) {
     window[cb] = r => { done(); (r && r.status === "ok") ? resolve(r.table) : reject(new Error("sheet error")); };
     sc.onerror = () => { done(); reject(new Error("load fail")); };
     const qParam = gid === "" ? "" : (byName ? "sheet=" + encodeURIComponent(gid) + "&" : "gid=" + gid + "&");
-    const hParam = headersCount != null ? `headers=${headersCount}&` : "";
-    sc.src = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?${qParam}${hParam}tqx=responseHandler:${cb}`;
+    sc.src = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?${qParam}tqx=responseHandler:${cb}`;
     document.head.appendChild(sc);
     setTimeout(() => { if (window[cb]) { done(); reject(new Error("timeout")); } }, 10000);
   });
@@ -4221,7 +4214,7 @@ const BOWL_DEFAULT_QUOTES = [
   "誰ㄆㄧㄚˊ嘴了",
   "一條船要載羊跟狼",
   "我不喜歡我前面有車！",
-  "本人發言不代表本人立場",
+  "本人發言不代表本台立場",
   "才不是才不對才不是這樣勒菩提薩摩訶",
   "你的愛我丟在大安森林的垃圾桶",
   "派大星",
